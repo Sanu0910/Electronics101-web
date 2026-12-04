@@ -551,7 +551,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             <p className="text-lg text-faint line-through tabular">US${tier.standardPriceUsd}</p>
                           ) : null}
                           {tier.standardPriceUsd ? (
-                            <Badge tone="ok">Save US${tier.standardPriceUsd - tier.priceUsd}</Badge>
+                            <Badge tone="ok">Save US${Math.round(tier.standardPriceUsd - tier.priceUsd)}</Badge>
                           ) : null}
                         </div>
                       ) : null}

@@ -321,10 +321,14 @@ const airfDec: Workshop = {
       forWho: "Students, PhD scholars and researchers.",
       priceInr: 1499,
       standardPriceInr: 1999,
-      priceUsd: 19,
-      standardPriceUsd: 25,
+      /* USD = the PayPal prices, fees and conversion included (user, 2026-12-04; were 19 / 25). */
+      priceUsd: 21.99,
+      standardPriceUsd: 27.99,
       /* Razorpay page for the 12–13 Dec batch (user, 2026-11-23). */
       href: "https://rzp.io/rzp/x0l8F4vr",
+      /* PayPal early-bird link until 5 Dec; the US$27.99 link replaces it after. */
+      paypalHref: "https://www.paypal.com/ncp/payment/CBF2RBJADWU4U",
+      paypalUsd: 21.99,
       note: "Early bird",
     },
     {
@@ -333,8 +337,9 @@ const airfDec: Workshop = {
       forWho: "Working engineers, faculty and company-sponsored participants.",
       priceInr: 2999,
       standardPriceInr: 3999,
-      priceUsd: 39,
-      standardPriceUsd: 49,
+      /* USD = the PayPal prices, fees and conversion included (user, 2026-12-04; were 39 / 49). */
+      priceUsd: 41.99,
+      standardPriceUsd: 54.99,
       /* Razorpay page for the 12–13 Dec batch (user, 2026-11-23). */
       href: "https://rzp.io/rzp/kkBadvV",
       note: "Early bird",
