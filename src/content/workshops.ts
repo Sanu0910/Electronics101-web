@@ -141,6 +141,9 @@ const antenna101: Workshop = {
       priceInr: 2499,
       standardPriceInr: 2999,
       href: "https://rzp.io/rzp/XlSQZcl",
+      /* PayPal early-bird link (US$34.99) until 23 Dec; the US$39.99 regular link replaces it after. */
+      paypalHref: "https://www.paypal.com/ncp/payment/HKXB5KNZTM9ZN",
+      paypalUsd: 34.99,
       note: "Early bird",
     },
     {
