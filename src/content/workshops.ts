@@ -152,6 +152,8 @@ const antenna101: Workshop = {
       forWho: "Working engineers on the standard plan.",
       priceInr: 3999,
       href: "https://rzp.io/rzp/F92ASzv",
+      paypalHref: "https://www.paypal.com/ncp/payment/2WNJ2FZU6DZQJ",
+      paypalUsd: 54.99,
     },
     {
       id: "premium",
