@@ -653,6 +653,13 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             ? priceLabel(null)
                             : `+ ${formatInr(tier.priceInr)}`}
                         </p>
+                        {tier.paypalHref && tier.paypalUsd ? (
+                          <div className="w-full border-t border-line pt-3 text-right">
+                            <ButtonLink href={tier.paypalHref} external variant="secondary" size="sm">
+                              Outside India? Add for US${tier.paypalUsd.toFixed(2)} with PayPal
+                            </ButtonLink>
+                          </div>
+                        ) : null}
                       </Card>
                     </Reveal>
                   ))}

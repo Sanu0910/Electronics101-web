@@ -176,6 +176,9 @@ const antenna101: Workshop = {
         "Add-on to a Student or Professional seat: a Certificate of Completion carrying a unique ID. Already included with Premium.",
       priceInr: 500,
       href: null,
+      /* PayPal for buyers outside India; Razorpay buyers arrange it on top of a seat. */
+      paypalHref: "https://www.paypal.com/ncp/payment/NW4Z93KW6YM5E",
+      paypalUsd: 6.99,
       addOn: true,
     },
   ],
