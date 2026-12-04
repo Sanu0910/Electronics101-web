@@ -342,6 +342,9 @@ const airfDec: Workshop = {
       standardPriceUsd: 54.99,
       /* Razorpay page for the 12–13 Dec batch (user, 2026-11-23). */
       href: "https://rzp.io/rzp/kkBadvV",
+      /* PayPal early-bird link until 5 Dec; the US$54.99 link replaces it after. */
+      paypalHref: "https://www.paypal.com/ncp/payment/J35CNGXXEQVJA",
+      paypalUsd: 41.99,
       note: "Early bird",
     },
   ],
