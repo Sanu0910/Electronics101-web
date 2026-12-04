@@ -239,7 +239,7 @@ const antenna101Slot2: Workshop = {
 /*
  * Announced before registration opens (user, 2026-11-22). The tiers have no
  * payment links yet, so the page offers an enquiry instead of Register.
- * Timings are not fixed: `timeTba` keeps the site from showing an hour.
+ * Timings fixed 2026-12-04 (user): 7–9 pm IST both evenings.
  * HFSS is an instructor demo; the hands-on parts use free tools.
  */
 const airfDec: Workshop = {
@@ -250,11 +250,11 @@ const airfDec: Workshop = {
     "Two days, live and online: HFSS with PyAEDT scripting, openEMS, scikit-rf, Qucs-S and KiCad, with AI used to write and debug the engineering scripts.",
   description:
     "A two-day masterclass on the modern RF workflow. You design a 2.4 GHz patch antenna, watch it built and swept in Ansys HFSS and driven from Python through PyAEDT, then simulate it yourself in openEMS. Day two moves to circuits and boards: S-parameters and Smith charts, matching networks and a filter in Qucs-S and ngspice, network analysis in scikit-rf, and an RF board in KiCad with a 50 Ω line and an SMA launch. Throughout, AI assistants are used the way an engineer would use them: to draft scripts, check calculations and find bugs, with every result checked against the physics.",
-  startsAt: "2026-12-12T10:00:00+05:30",
-  timeTba: true,
-  endsAt: "2026-12-13T17:00:00+05:30",
+  /* Two 2-hour evening sessions, 7–9 pm IST on consecutive days. */
+  startsAt: "2026-12-12T19:00:00+05:30",
+  endsAt: "2026-12-13T21:00:00+05:30",
   earlyBirdUntil: "2026-12-05T23:59:00+05:30",
-  durationLabel: "2 days · timings to be announced",
+  durationLabel: "2 days · 7–9 pm IST each evening",
   mode: "Live Online",
   level: "Advanced",
   domains: ["RF", "Antenna", "Simulation", "PCB", "AI"],
@@ -374,6 +374,9 @@ const airfJan: Workshop = {
   summary:
     "Start the new year with new skills: two days, live and online, with HFSS and PyAEDT, openEMS, scikit-rf, Qucs-S and KiCad, and AI to write and debug the engineering scripts.",
   startsAt: "2027-01-02T10:00:00+05:30",
+  /* January timings not fixed yet (only December's were, 2026-12-04). */
+  timeTba: true,
+  durationLabel: "2 days · timings to be announced",
   endsAt: "2027-01-03T17:00:00+05:30",
   earlyBirdUntil: "2026-12-26T23:59:00+05:30",
   /* The December payment links must not carry over: no January links yet. */
