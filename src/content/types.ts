@@ -123,6 +123,13 @@ export type RegistrationTier = {
    * anchor that goes nowhere, which is the same rule the social links follow.
    */
   href?: string | null;
+  /**
+   * PayPal payment link for buyers outside India, priced in USD with PayPal's
+   * international fees and conversion added (2026-12-04). The card shows it as
+   * a second, quieter button only when both this and `priceUsd` are set.
+   */
+  paypalHref?: string | null;
+  priceUsd?: number | null;
   note?: string;
   /** Bought alongside a seat rather than instead of one, e.g. a certificate. */
   addOn?: boolean;

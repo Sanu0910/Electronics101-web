@@ -611,6 +611,25 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             </p>
                           </>
                         )}
+                        {tier.paypalHref && tier.priceUsd ? (
+                          <div className="mt-4 border-t border-line pt-4">
+                            <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-faint">
+                              Outside India?
+                            </p>
+                            <ButtonLink
+                              href={tier.paypalHref}
+                              external
+                              variant="secondary"
+                              size="lg"
+                              className="w-full"
+                            >
+                              Pay US${tier.priceUsd.toFixed(2)} with PayPal
+                            </ButtonLink>
+                            <p className="mt-2 text-center text-xs text-faint">
+                              International card, PayPal or Apple Pay · fees included
+                            </p>
+                          </div>
+                        ) : null}
                       </div>
                     </Card>
                   </Reveal>

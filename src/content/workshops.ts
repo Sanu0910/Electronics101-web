@@ -424,6 +424,8 @@ export const workshops: Workshop[] = [
         priceInr: 299,
         standardPriceInr: 499,
         href: "https://rzp.io/rzp/M61v0Gt",
+        paypalHref: "https://www.paypal.com/ncp/payment/K5NE3E6PWMSWS",
+        priceUsd: 6.99,
         note: "Early bird",
       },
       {
