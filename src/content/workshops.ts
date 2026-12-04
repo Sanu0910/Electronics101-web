@@ -162,6 +162,8 @@ const antenna101: Workshop = {
         "Professional and research batch — every resource above, with the Certificate of Completion included, plus post-workshop Q&A and updates.",
       priceInr: 4999,
       href: "https://rzp.io/rzp/ZgRxDLXe",
+      paypalHref: "https://www.paypal.com/ncp/payment/N9N8GAFEXMLZ6",
+      paypalUsd: 64.99,
       note: "Best value",
       highlight: true,
     },
