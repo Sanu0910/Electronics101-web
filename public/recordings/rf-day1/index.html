@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' blob: https://pub-1b230b4ef16a4aa08525b09c0428ed64.r2.dev; media-src 'self' blob:; worker-src 'self' blob:; form-action 'self'">
+<title>Workshop recording · RF &amp; Microwave Antenna Design, Day 1 · Electronics 101</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bg:#070b14; --raised:#0e1626; --line:rgb(255 255 255 / .1); --fg:#fff; --muted:#c7d2de; --subtle:#94a3b8; --accent:#22d3ee; --err:#f87171; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg);
+    font-family: Sora, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px clamp(16px,4vw,48px); border-bottom:1px solid var(--line); }
+  .brand { font-weight:700; letter-spacing:.02em; color:var(--fg); }
+  .brand span { color: var(--accent); }
+  main { max-width:1100px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px); }
+  .eyebrow { color:var(--accent); font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(26px,4vw,40px); line-height:1.15; margin:10px 0 8px; }
+  .sub { color:var(--muted); margin:0 0 28px; font-size:17px; }
+  .card { background:var(--raised); border:1px solid var(--line); border-radius:14px; padding:28px; max-width:460px; }
+  label { display:block; font-size:14px; color:var(--muted); margin-bottom:8px; }
+  .row { display:flex; gap:10px; }
+  input { flex:1; min-width:0; background:var(--bg); color:var(--fg); border:1px solid rgb(255 255 255 / .18); border-radius:10px; padding:12px 14px; font:inherit; }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  button { background:var(--accent); color:var(--bg); border:0; border-radius:10px; padding:12px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .msg { min-height:22px; margin-top:12px; font-size:14px; color:var(--subtle); }
+  .msg.err { color:var(--err); }
+  .player { display:none; }
+  .player.on { display:block; }
+  .frame { position:relative; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9; }
+  video { width:100%; height:100%; display:block; background:#000; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:16px; color:var(--subtle); font-size:14px; }
+  .note { margin-top:28px; color:var(--subtle); font-size:13px; line-height:1.6; max-width:720px; }
+  footer { padding:28px clamp(16px,4vw,48px); color:var(--subtle); font-size:13px; border-top:1px solid var(--line); margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Electronics <span>101</span></a>
+  <a href="/workshops/">Workshops</a>
+</header>
+<main>
+  <div class="eyebrow">Workshop recording · Members only</div>
+  <h1>RF &amp; Microwave Antenna Design · Day 1</h1>
+  <p class="sub">RF Fundamentals to Patch Design · 5 December 2026 · 1 h 47 min</p>
+
+  <form class="card" id="gate" autocomplete="off">
+    <label for="pw">Enter the password you received for this workshop</label>
+    <div class="row">
+      <input id="pw" type="password" required autocomplete="current-password" spellcheck="false">
+      <button id="go" type="submit">Watch</button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+  </form>
+
+  <section class="player" id="player" aria-label="Workshop video">
+    <div class="frame">
+      <video id="video" controls playsinline preload="metadata"
+             controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+    </div>
+    <div class="meta">
+      <span>Part 1 · RF basics</span><span>Part 2 · Transmission lines</span><span>Part 3 · Microstrip</span>
+      <span>Part 4 · Lines become components</span><span>Part 5 · AI and RF</span>
+    </div>
+    <p class="note">This recording is for registered participants only. Please do not share the password or record the screen.</p>
+  </section>
+</main>
+<footer>© Electronics 101</footer>
+
+<script src="/recordings/vendor/hls.min.js"></script>
+<script>
+(() => {
+  const SEALED = {"salt": "r5tEA5ZWwXs4bp74Td6kNw==", "iv": "iSxAjxolYE2AO0yN", "ct": "3ZcjOdJn3SA1fCy/KF+SuM1P88fsNwLMZu3o+OxTRItU2mPxlayrt7DwaAJnTOyQ3Gf4r/C5QNLFcP+E04NMu5QaMDOBHW+N0dyAQP6zfe1iVuX1Cw8mQZL2Wemlb4TBDs5zcSpUEvWZJ7MpSAsa7mBFwa/1waDWzOdmP79IDiVYXvo8kg==", "iter": 600000};
+  const $ = (id) => document.getElementById(id);
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const msg = (t, err) => { $("msg").textContent = t; $("msg").className = "msg" + (err ? " err" : ""); };
+
+  async function unseal(password) {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey(
+      { name: "PBKDF2", hash: "SHA-256", salt: b64(SEALED.salt), iterations: SEALED.iter },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(SEALED.iv) }, key, b64(SEALED.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  async function play(secret) {
+    // Rewrite the playlist: absolute segment URLs + the key served from memory (blob:), never from the network.
+    const keyUrl = URL.createObjectURL(new Blob([b64(secret.key)], { type: "application/octet-stream" }));
+    const text = await (await fetch(secret.base + "index.m3u8", { cache: "no-store" })).text();
+    const lines = text.split("\n").map((l) => {
+      if (l.startsWith("#EXT-X-KEY")) return l.replace(/URI="[^"]*"/, `URI="${keyUrl}"`);
+      if (l && !l.startsWith("#")) return secret.base + l.trim();
+      return l;
+    });
+    const playlistUrl = URL.createObjectURL(new Blob([lines.join("\n")], { type: "application/vnd.apple.mpegurl" }));
+    const video = $("video");
+    video.addEventListener("contextmenu", (e) => e.preventDefault());
+    if (window.Hls && Hls.isSupported()) {
+      const hls = new Hls({ enableWorker: true, maxBufferLength: 30 });
+      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) msg("Playback problem (" + d.details + "). Please reload the page.", true); });
+      hls.loadSource(playlistUrl);
+      hls.attachMedia(video);
+    } else {
+      msg("Your browser can't play this video. Please use an up-to-date Chrome, Edge, Firefox or Safari.", true);
+      return;
+    }
+    $("gate").style.display = "none";
+    $("player").classList.add("on");
+    video.focus();
+  }
+
+  $("gate").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = $("pw").value.trim();
+    if (!pw) return;
+    $("go").disabled = true; msg("Checking…");
+    let secret;
+    try { secret = await unseal(pw); }
+    catch { $("go").disabled = false; msg("That password isn't right. Check it and try again.", true); return; }
+    try { await play(secret); }
+    catch { $("go").disabled = false; msg("Couldn't load the video. Check your connection and try again.", true); }
+  });
+})();
+</script>
+</body>
+</html>
