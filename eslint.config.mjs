@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party minified bundle served as-is (hls.js for /recordings).
+    "public/recordings/vendor/**",
   ]),
 ]);
 
