@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' blob: https://pub-1b230b4ef16a4aa08525b09c0428ed64.r2.dev; media-src 'self' blob:; worker-src 'self' blob:; form-action 'self'">
-<title>Workshop recording · RF &amp; Microwave Antenna Design, Day 1 · Electronics 101</title>
+<title>Workshop recordings · RF &amp; Microwave Antenna Design · Electronics 101</title>
 <link rel="icon" href="/icon.png">
 <style>
   :root { --bg:#070b14; --raised:#0e1626; --line:rgb(255 255 255 / .1); --fg:#fff; --muted:#c7d2de; --subtle:#94a3b8; --accent:#22d3ee; --err:#f87171; }
@@ -16,7 +16,7 @@
   header { display:flex; justify-content:space-between; align-items:center; padding:20px clamp(16px,4vw,48px); border-bottom:1px solid var(--line); }
   .brand { font-weight:700; letter-spacing:.02em; color:var(--fg); }
   .brand span { color: var(--accent); }
-  main { max-width:1100px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px); }
+  main { max-width:1320px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px); }
   .eyebrow { color:var(--accent); font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
   h1 { font-size:clamp(26px,4vw,40px); line-height:1.15; margin:10px 0 8px; }
   .sub { color:var(--muted); margin:0 0 28px; font-size:17px; }
@@ -30,10 +30,14 @@
   .msg { min-height:22px; margin-top:12px; font-size:14px; color:var(--subtle); }
   .msg.err { color:var(--err); }
   .player { display:none; }
-  .player.on { display:block; }
+  .player.on { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+  @media (max-width:860px) { .player.on { grid-template-columns:1fr; } }
+  .day h2 { font-size:20px; margin:0 0 4px; }
+  .day .when { color:var(--subtle); font-size:14px; margin:0 0 12px; }
+  .player .note { grid-column:1/-1; margin-top:4px; }
   .frame { position:relative; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9; }
   video { width:100%; height:100%; display:block; background:#000; }
-  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:16px; color:var(--subtle); font-size:14px; }
+  .meta { display:flex; flex-direction:column; gap:4px; margin-top:14px; color:var(--subtle); font-size:14px; }
   .note { margin-top:28px; color:var(--subtle); font-size:13px; line-height:1.6; max-width:720px; }
   footer { padding:28px clamp(16px,4vw,48px); color:var(--subtle); font-size:13px; border-top:1px solid var(--line); margin-top:40px; }
 </style>
@@ -45,8 +49,8 @@
 </header>
 <main>
   <div class="eyebrow">Workshop recording · Members only</div>
-  <h1>RF &amp; Microwave Antenna Design · Day 1</h1>
-  <p class="sub">RF Fundamentals to Patch Design · 5 December 2026 · 1 h 47 min</p>
+  <h1>RF &amp; Microwave Antenna Design · Day 1 and Day 2</h1>
+  <p class="sub">Both workshop recordings, one password · 5 and 6 December 2026</p>
 
   <form class="card" id="gate" autocomplete="off">
     <label for="pw">Enter the password you received for this workshop</label>
@@ -57,16 +61,33 @@
     <div class="msg" id="msg" role="status" aria-live="polite"></div>
   </form>
 
-  <section class="player" id="player" aria-label="Workshop video">
-    <div class="frame">
-      <video id="video" controls playsinline preload="metadata"
-             controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
-    </div>
-    <div class="meta">
-      <span>Part 1 · RF basics</span><span>Part 2 · Transmission lines</span><span>Part 3 · Microstrip</span>
-      <span>Part 4 · Lines become components</span><span>Part 5 · AI and RF</span>
-    </div>
-    <p class="note">This recording is for registered participants only. Please do not share the password or record the screen.</p>
+  <section class="player" id="player" aria-label="Workshop videos">
+    <article class="day">
+      <h2>Day 1 · RF Fundamentals to Patch Design</h2>
+      <p class="when">5 December 2026 · 1 h 47 min</p>
+      <div class="frame">
+        <video id="video0" controls playsinline preload="metadata"
+               controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+      </div>
+      <div class="meta">
+        <span>Part 1 · RF basics</span><span>Part 2 · Transmission lines</span><span>Part 3 · Microstrip</span>
+        <span>Part 4 · Lines become components</span><span>Part 5 · AI and RF</span>
+      </div>
+    </article>
+    <article class="day">
+      <h2>Day 2 · HFSS Simulation, Hands-on</h2>
+      <p class="when">6 December 2026 · 1 h 9 min</p>
+      <div class="frame">
+        <video id="video1" controls playsinline preload="metadata"
+               controlslist="nodownload noremoteplayback" disablepictureinpicture></video>
+      </div>
+      <div class="meta">
+        <span>Part 1 · Quarter-wave matching and solvers</span><span>Part 2 · How antennas radiate</span>
+        <span>Part 3 · HFSS: the dipole</span><span>Part 4 · Near field and far field</span>
+        <span>Part 5 · HFSS: microstrip and patch</span><span>Part 6 · Files and next steps</span>
+      </div>
+    </article>
+    <p class="note">These recordings are for registered participants only. Please do not share the password or record the screen.</p>
   </section>
 </main>
 <footer>© Electronics 101</footer>
@@ -74,7 +95,7 @@
 <script src="/recordings/vendor/hls.min.js"></script>
 <script>
 (() => {
-  const SEALED = {"salt": "r5tEA5ZWwXs4bp74Td6kNw==", "iv": "iSxAjxolYE2AO0yN", "ct": "3ZcjOdJn3SA1fCy/KF+SuM1P88fsNwLMZu3o+OxTRItU2mPxlayrt7DwaAJnTOyQ3Gf4r/C5QNLFcP+E04NMu5QaMDOBHW+N0dyAQP6zfe1iVuX1Cw8mQZL2Wemlb4TBDs5zcSpUEvWZJ7MpSAsa7mBFwa/1waDWzOdmP79IDiVYXvo8kg==", "iter": 600000};
+  const SEALED = {"salt": "nkhmTNPlGiZnTAQYPrXczw==", "iv": "//xtlPYnT7cKJhno", "ct": "/284qO8bN++PFTXfZ1kUeL4L1pE9rc/VyufDdxGhzajpSfP5DihUBQcnnuAlMI1PdNeHhIStkQP4zfUEaJxGL65ZanramL6oW7ZhisPMYj9t4XY04hZHIi5fI/TRMNiI3+XnLxtL+OAqJXAOku1X09BcIq8iqI63z5lHdm9Te3bBQt7T6bPaNaoqFcobffYkridwUmYySM3EALES5c1RsLUKoE5WrI+MbgitcEzm5XglY/XPYBms3xzjT4aViGZifT+yqZnBlQMzW+BWKoJWYteUgz5zGeYWqKqr9rNQ7cqb6FLL032262nm6FGHGFrUeS25vrnJOkCwAKuA0FHSsIJA3auK3j8T", "iter": 600000};
   const $ = (id) => document.getElementById(id);
   const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
   const msg = (t, err) => { $("msg").textContent = t; $("msg").className = "msg" + (err ? " err" : ""); };
@@ -88,30 +109,36 @@
     return JSON.parse(new TextDecoder().decode(plain));
   }
 
-  async function play(secret) {
+  async function attach(video, day) {
     // Rewrite the playlist: absolute segment URLs + the key served from memory (blob:), never from the network.
-    const keyUrl = URL.createObjectURL(new Blob([b64(secret.key)], { type: "application/octet-stream" }));
-    const text = await (await fetch(secret.base + "index.m3u8", { cache: "no-store" })).text();
+    const keyUrl = URL.createObjectURL(new Blob([b64(day.key)], { type: "application/octet-stream" }));
+    const text = await (await fetch(day.base + "index.m3u8", { cache: "no-store" })).text();
     const lines = text.split("\n").map((l) => {
       if (l.startsWith("#EXT-X-KEY")) return l.replace(/URI="[^"]*"/, `URI="${keyUrl}"`);
-      if (l && !l.startsWith("#")) return secret.base + l.trim();
+      if (l && !l.startsWith("#")) return day.base + l.trim();
       return l;
     });
     const playlistUrl = URL.createObjectURL(new Blob([lines.join("\n")], { type: "application/vnd.apple.mpegurl" }));
-    const video = $("video");
     video.addEventListener("contextmenu", (e) => e.preventDefault());
-    if (window.Hls && Hls.isSupported()) {
-      const hls = new Hls({ enableWorker: true, maxBufferLength: 30 });
-      hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) msg("Playback problem (" + d.details + "). Please reload the page.", true); });
-      hls.loadSource(playlistUrl);
-      hls.attachMedia(video);
-    } else {
+    const hls = new Hls({ enableWorker: true, maxBufferLength: 30, autoStartLoad: false });
+    hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) msg("Playback problem (" + d.details + "). Please reload the page.", true); });
+    hls.loadSource(playlistUrl);
+    hls.attachMedia(video);
+    let started = false;
+    video.addEventListener("play", () => {
+      if (!started) { started = true; hls.startLoad(); }
+      document.querySelectorAll("video").forEach((v) => { if (v !== video) v.pause(); });  // one at a time
+    });
+  }
+
+  async function play(secret) {
+    if (!(window.Hls && Hls.isSupported())) {
       msg("Your browser can't play this video. Please use an up-to-date Chrome, Edge, Firefox or Safari.", true);
       return;
     }
+    await Promise.all(secret.days.map((d, i) => attach($("video" + i), d)));
     $("gate").style.display = "none";
     $("player").classList.add("on");
-    video.focus();
   }
 
   $("gate").addEventListener("submit", async (e) => {
