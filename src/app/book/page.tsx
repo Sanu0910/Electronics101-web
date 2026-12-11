@@ -4,27 +4,30 @@ import { asset } from "@/lib/paths";
 import { Badge, ButtonLink, Card, Container, Section, SectionHead } from "@/components/ui/primitives";
 
 /*
- * Electronics 101 – Signals & Systems, pre-order (user, 2026-11-25).
- *   pre-order ₹249, 100 copies, on the Razorpay Payment Page below
- *   ready version (chapters 1-13) from Sun 29 Nov; full book on 10 Dec, free for pre-order buyers
- *   regular price ₹499 after 10 Dec -- update PRICE and the copy on 10 Dec
+ * Electronics 101 – Signals & Systems, complete book (user, 2026-12-12: "₹249 launch offer, then ₹499").
+ *   launch offer ₹249 on the Razorpay Payment Page below until OFFER_UNTIL; regular price ₹499 after that
+ *   -- after OFFER_UNTIL: put the ₹499 Razorpay page in BUY_URL and update the copy
+ *   international: PayPal US$12.99 (same link as shorts/src/promo/BookCampaign.tsx)
+ *   (2026-11-25 to 10 Dec it was a pre-order: ready chapters 29 Nov, complete book 10 Dec)
  * Every copy is a personalised PDF (name, email, order number on every page).
  */
-const PREORDER_URL = "https://rzp.io/rzp/bwbE8S2S";
+const BUY_URL = "https://rzp.io/rzp/bwbE8S2S";
+const PAYPAL_URL = "https://www.paypal.com/ncp/payment/N56YP3EMJXR26";
+const OFFER_UNTIL = "31 Dec";
 
 export const metadata: Metadata = {
   title: "Signals & Systems book for GATE EC / EE / IN",
   description:
-    "Electronics 101 – Signals & Systems: plain-language notes with step-by-step derivations and solved GATE problems. Pre-order for ₹249 (100 copies). Full book on 10 December. Free chapter 1.",
+    "Electronics 101 – Signals & Systems: the complete book, 19 chapters, about 600 pages of plain-language notes with step-by-step derivations and solved GATE problems. Launch offer ₹249. Free chapter 1.",
   alternates: { canonical: "/book" },
   openGraph: {
-    title: "Electronics 101 – Signals & Systems · pre-order ₹249",
-    description: "Plain-language Signals & Systems for GATE EC / EE / IN and ESE. Free chapter 1. Full book on 10 December.",
+    title: "Electronics 101 – Signals & Systems · out now",
+    description: "The complete book for GATE EC / EE / IN and ESE: 19 chapters, about 600 pages. Launch offer ₹249. Free chapter 1.",
     images: [{ url: "/images/book/cover.jpg", width: 720, height: 1019, alt: "Signals and Systems book cover" }],
   },
 };
 
-const READY = [
+const CHAPTERS = [
   "Basics of Signals",
   "Standard Continuous Time Signals",
   "Discrete Time Signals",
@@ -38,20 +41,26 @@ const READY = [
   "Convolution and DT LTI Systems",
   "Properties of LTI Systems",
   "Continuous Time Fourier Series",
+  "CT Fourier Transform",
+  "Sampling",
+  "Laplace Transform",
+  "Z-Transform",
+  "DTFT, DFT and FFT",
+  "Filters",
 ];
-const COMING = ["CT Fourier Transform", "Sampling", "Laplace Transform", "Z-Transform", "DTFT, DFT and FFT", "Filters"];
+const HALF = Math.ceil(CHAPTERS.length / 2);
 
-const TIMELINE = [
-  { when: "Now", what: "Pre-order for ₹249. Only 100 pre-order copies." },
-  { when: "Sun 29 Nov", what: "Pre-order buyers receive the ready version: chapters 1–13, about 200 pages." },
-  { when: "10 Dec", what: "Full book launch. Pre-order buyers get the complete book at no extra cost." },
-  { when: "After 10 Dec", what: "Regular price ₹499." },
+const STEPS = [
+  { when: "Complete", what: "All 19 chapters, about 600 pages, from the basics to filters." },
+  { when: "Launch offer", what: `₹249 until ${OFFER_UNTIL}. Regular price ₹499 after that.` },
+  { when: "Your copy", what: "A PDF emailed to you, with your name on every page." },
+  { when: "Outside India", what: "US$12.99 through PayPal." },
 ];
 
 const FAQ = [
   {
     q: "What exactly do I get?",
-    a: "A digital PDF, emailed to the address you give at checkout: the ready chapters from 29 November, then the complete book on 10 December. No extra payment for the full version.",
+    a: "The complete book as a digital PDF, emailed to the address you give at checkout, usually within a few hours of payment.",
   },
   {
     q: "What is the personal watermark?",
@@ -64,6 +73,10 @@ const FAQ = [
   {
     q: "Can I read some of it first?",
     a: "Yes. Chapter 1 is free below: the same style, layout and level as the rest of the book.",
+  },
+  {
+    q: "I live outside India. How do I pay?",
+    a: "Use the PayPal button (US$12.99). Your copy is emailed to your PayPal email address.",
   },
   {
     q: "I paid but haven't received it",
@@ -79,8 +92,8 @@ export default function BookPage() {
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,26rem)]">
             <div className="max-w-2xl">
               <div className="flex flex-wrap gap-2">
-                <Badge tone="accent">Pre-order · only 100 copies</Badge>
-                <Badge tone="warn">Full book launches 10 Dec</Badge>
+                <Badge tone="accent">Out now · complete book</Badge>
+                <Badge tone="warn">Launch offer until {OFFER_UNTIL}</Badge>
               </div>
               <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
                 Electronics 101 – <span className="text-accent">Signals &amp; Systems</span>
@@ -95,16 +108,16 @@ export default function BookPage() {
 
               <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
                 <div>
-                  <p className="text-sm text-muted">Pre-order price</p>
+                  <p className="text-sm text-muted">Launch offer</p>
                   <p className="text-5xl font-bold tracking-tight text-accent">₹249</p>
                 </div>
                 <p className="pb-2 text-muted">
-                  <span className="line-through">₹499</span> regular price after 10 Dec
+                  <span className="line-through">₹499</span> regular price after {OFFER_UNTIL}
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href={PREORDER_URL} external size="lg">
-                  Pre-order for ₹249
+                <ButtonLink href={BUY_URL} external size="lg">
+                  Buy for ₹249
                 </ButtonLink>
                 <ButtonLink href={asset("/downloads/signals-and-systems-chapter-1-free.pdf")!} external variant="secondary" size="lg">
                   Read chapter 1 free (PDF)
@@ -112,6 +125,12 @@ export default function BookPage() {
               </div>
               <p className="mt-4 text-sm text-muted">
                 Digital PDF with your personal watermark · UPI, cards and net banking through Razorpay
+              </p>
+              <p className="mt-2 text-sm">
+                Outside India?{" "}
+                <a href={PAYPAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
+                  Buy with PayPal for US$12.99
+                </a>
               </p>
             </div>
 
@@ -129,9 +148,9 @@ export default function BookPage() {
 
       <Section tone="subtle">
         <Container wide>
-          <SectionHead eyebrow="How the pre-order works" title="Pay once, get both versions" />
+          <SectionHead eyebrow="What you get" title="Pay once, get the complete book" />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TIMELINE.map((t) => (
+            {STEPS.map((t) => (
               <li key={t.when}>
                 <Card className="h-full p-6">
                   <p className="font-mono text-sm font-semibold uppercase tracking-wider text-accent">{t.when}</p>
@@ -151,29 +170,18 @@ export default function BookPage() {
             lead="Definitions, step-by-step derivations, worked examples and solved GATE-style questions in every chapter."
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <Card className="p-6">
-              <p className="font-semibold">Ready now · in your copy from 29 Nov</p>
-              <ol className="mt-4 space-y-1.5 text-muted">
-                {READY.map((c, i) => (
-                  <li key={c}>
-                    <span className="mr-2 font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-                    {c}
-                  </li>
-                ))}
-              </ol>
-            </Card>
-            <Card className="p-6">
-              <p className="font-semibold">Added in the full book · 10 Dec</p>
-              <ol className="mt-4 space-y-1.5 text-muted">
-                {COMING.map((c, i) => (
-                  <li key={c}>
-                    <span className="mr-2 font-mono text-sm text-accent">{String(READY.length + i + 1).padStart(2, "0")}</span>
-                    {c}
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 text-sm text-muted">Pre-order buyers receive the complete book on 10 December at no extra cost.</p>
-            </Card>
+            {[CHAPTERS.slice(0, HALF), CHAPTERS.slice(HALF)].map((part, p) => (
+              <Card key={p} className="p-6">
+                <ol className="space-y-1.5 text-muted">
+                  {part.map((c, i) => (
+                    <li key={c}>
+                      <span className="mr-2 font-mono text-sm text-accent">{String(p * HALF + i + 1).padStart(2, "0")}</span>
+                      {c}
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            ))}
           </div>
         </Container>
       </Section>
@@ -181,11 +189,10 @@ export default function BookPage() {
       <Section tone="subtle">
         <Container wide>
           <SectionHead eyebrow="Look inside" title="Pages from chapter 1" lead="The free chapter is the real thing, not a teaser." />
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2">
             {[
               ["chapter1-p1", "Chapter 1 opening page: course outline and the definitions of a signal and a function"],
               ["chapter1-p4", "A chapter 1 page with worked sampling examples"],
-              ["contents", "The full chapter list with pre-order details"],
             ].map(([file, alt]) => (
               <Image
                 key={file}
@@ -217,11 +224,14 @@ export default function BookPage() {
             ))}
           </dl>
           <Card className="mt-12 p-8 text-center">
-            <p className="text-2xl font-bold">₹249 pre-order · only 100 copies</p>
-            <p className="mt-2 text-muted">Ready chapters from Sun 29 Nov · complete book on 10 Dec · ₹499 after launch</p>
-            <div className="mt-6">
-              <ButtonLink href={PREORDER_URL} external size="lg">
-                Pre-order now
+            <p className="text-2xl font-bold">₹249 launch offer · complete book</p>
+            <p className="mt-2 text-muted">19 chapters · about 600 pages · ₹499 after {OFFER_UNTIL}</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <ButtonLink href={BUY_URL} external size="lg">
+                Buy now
+              </ButtonLink>
+              <ButtonLink href={PAYPAL_URL} external variant="secondary" size="lg">
+                PayPal · US$12.99
               </ButtonLink>
             </div>
           </Card>

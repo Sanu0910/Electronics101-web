@@ -40,7 +40,7 @@ export type NavItem = {
 export const mainNav: NavItem[] = [
   { label: "Courses", href: "/courses", blurb: "Structured, tool-based programmes" },
   { label: "Workshops", href: "/workshops", blurb: "Live, hands-on sessions" },
-  { label: "Book", href: "/book", blurb: "Signals & Systems for GATE · pre-order ₹249" },
+  { label: "Book", href: "/book", blurb: "Signals & Systems for GATE · out now, ₹249" },
   { label: "Series", href: "/series", blurb: "Free learning tracks, episode by episode" },
   { label: "Study Material", href: "/study-material", blurb: "Notes, formula sheets, guides" },
   { label: "Resources", href: "/resources", blurb: "Curated RF reading, courses and free solvers" },

@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 /**
- * Site-wide strip for the Signals & Systems pre-order (user, 2026-11-25).
- * Remove or reword it on 10 Dec, when the full book launches and the price goes to ₹499.
+ * Site-wide strip for the Signals & Systems book (user, 2026-11-25; pre-order until 10 Dec).
+ * 2026-12-12: complete book out, launch offer ₹249 until 31 Dec (OFFER_UNTIL in app/book/page.tsx), then ₹499.
  */
 export function BookBanner() {
   return (
@@ -13,9 +13,9 @@ export function BookBanner() {
       >
         <span>New: Signals &amp; Systems book for GATE</span>
         <span aria-hidden="true">·</span>
-        <span>Pre-order ₹249, only 100 copies</span>
+        <span>Complete book out now</span>
         <span aria-hidden="true">·</span>
-        <span>Full book 10 Dec &rarr;</span>
+        <span>Launch offer ₹249 until 31 Dec &rarr;</span>
       </Link>
     </div>
   );
