@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="18 September 2026"
+      updated="12 December 2026"
       intro="What is collected, why, and what happens to it."
     >
       <Clause heading="What is collected">
@@ -25,6 +25,21 @@ export default function PrivacyPage() {
           When you register for a paid programme, payment is handled entirely on the
           payment provider&rsquo;s own page. Card and banking details never reach this
           website and are never stored by {site.name}.
+        </p>
+      </Clause>
+
+      <Clause heading="Workshop recordings">
+        <p>
+          When you sign in to the workshop recordings, we record your sign-in times,
+          your browser type, how much of each video you have watched, the files you
+          download, and a device ID. The device ID is worked out from your
+          browser&rsquo;s settings, such as screen size, fonts and time zone. It is not a
+          cookie.
+        </p>
+        <p>
+          The device ID is used only to see whether a personal login is being shared. It
+          does not block anyone automatically, it is not used for advertising, and it is
+          not used on the rest of this website.
         </p>
       </Clause>
 
