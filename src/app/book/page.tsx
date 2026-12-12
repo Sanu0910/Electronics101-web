@@ -18,11 +18,11 @@ const OFFER_UNTIL = "31 Dec";
 export const metadata: Metadata = {
   title: "Signals & Systems book for GATE EC / EE / IN",
   description:
-    "Electronics 101 – Signals & Systems: the complete book, 19 chapters, about 600 pages of plain-language notes with step-by-step derivations and solved GATE problems. Launch offer ₹249. Free chapter 1.",
+    "Electronics 101 – Signals & Systems: the complete book, 20 chapters, about 600 pages of plain-language notes with step-by-step derivations and solved GATE problems. Launch offer ₹249. Free chapter 1.",
   alternates: { canonical: "/book" },
   openGraph: {
     title: "Electronics 101 – Signals & Systems · out now",
-    description: "The complete book for GATE EC / EE / IN and ESE: 19 chapters, about 600 pages. Launch offer ₹249. Free chapter 1.",
+    description: "The complete book for GATE EC / EE / IN and ESE: 20 chapters, about 600 pages. Launch offer ₹249. Free chapter 1.",
     images: [{ url: "/images/book/cover.jpg", width: 720, height: 1019, alt: "Signals and Systems book cover" }],
   },
 };
@@ -41,17 +41,18 @@ const CHAPTERS = [
   "Convolution and DT LTI Systems",
   "Properties of LTI Systems",
   "Continuous Time Fourier Series",
-  "CT Fourier Transform",
-  "Sampling",
-  "Laplace Transform",
+  "Continuous Time Fourier Transform",
+  "Laplace Transforms",
   "Z-Transform",
-  "DTFT, DFT and FFT",
-  "Filters",
+  "Discrete Time Fourier Transform",
+  "Discrete Fourier Transform",
+  "Discrete Time Fourier Series",
+  "Fast Fourier Transform (FFT)",
 ];
 const HALF = Math.ceil(CHAPTERS.length / 2);
 
 const STEPS = [
-  { when: "Complete", what: "All 19 chapters, about 600 pages, from the basics to filters." },
+  { when: "Complete", what: "All 20 chapters, about 600 pages, from the basics to the FFT." },
   { when: "Launch offer", what: `₹249 until ${OFFER_UNTIL}. Regular price ₹499 after that.` },
   { when: "Your copy", what: "A PDF emailed to you, with your name on every page." },
   { when: "Outside India", what: "US$12.99 through PayPal." },
@@ -166,7 +167,7 @@ export default function BookPage() {
         <Container wide>
           <SectionHead
             eyebrow="Inside the book"
-            title="19 chapters, from the basics to filters"
+            title="20 chapters, from the basics to the FFT"
             lead="Definitions, step-by-step derivations, worked examples and solved GATE-style questions in every chapter."
           />
           <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -225,7 +226,7 @@ export default function BookPage() {
           </dl>
           <Card className="mt-12 p-8 text-center">
             <p className="text-2xl font-bold">₹249 launch offer · complete book</p>
-            <p className="mt-2 text-muted">19 chapters · about 600 pages · ₹499 after {OFFER_UNTIL}</p>
+            <p className="mt-2 text-muted">20 chapters · about 600 pages · ₹499 after {OFFER_UNTIL}</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <ButtonLink href={BUY_URL} external size="lg">
                 Buy now
