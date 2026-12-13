@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' blob: https://pub-1b230b4ef16a4aa08525b09c0428ed64.r2.dev https://*.workers.dev; media-src 'self' blob:; worker-src 'self' blob:; form-action 'self'">
+<title>Workshop recordings · AI-Powered RF &amp; Microwave Engineering · Electronics 101</title>
+<link rel="icon" href="/icon.png">
+<style>
+  :root { --bg:#070b14; --raised:#0e1626; --line:rgb(255 255 255 / .1); --fg:#fff; --muted:#c7d2de; --subtle:#94a3b8; --accent:#22d3ee; --ok:#4ade80; --err:#f87171; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--fg);
+    font-family: Sora, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); text-decoration: none; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:20px clamp(16px,4vw,48px); border-bottom:1px solid var(--line); }
+  .brand { font-weight:700; letter-spacing:.02em; color:var(--fg); }
+  .brand span { color: var(--accent); }
+  main { max-width:1320px; margin:0 auto; padding:clamp(24px,5vw,56px) clamp(16px,4vw,48px); }
+  .eyebrow { color:var(--accent); font-size:13px; letter-spacing:.12em; text-transform:uppercase; font-weight:600; }
+  h1 { font-size:clamp(26px,4vw,40px); line-height:1.15; margin:10px 0 8px; }
+  h2 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 28px; font-size:17px; }
+  .card { background:var(--raised); border:1px solid var(--line); border-radius:14px; padding:28px; }
+  #gate, #namecard { max-width:460px; }
+  label { display:block; font-size:14px; color:var(--muted); margin:0 0 8px; }
+  .row { display:flex; gap:10px; }
+  input, textarea, select { width:100%; min-width:0; background:var(--bg); color:var(--fg); border:1px solid rgb(255 255 255 / .18); border-radius:10px; padding:12px 14px; font:inherit; }
+  textarea { min-height:84px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .field { margin-bottom:16px; }
+  button { background:var(--accent); color:var(--bg); border:0; border-radius:10px; padding:12px 18px; font:inherit; font-weight:600; cursor:pointer; white-space:nowrap; }
+  button:disabled { opacity:.6; cursor:wait; }
+  .msg { min-height:22px; margin-top:12px; font-size:14px; color:var(--subtle); }
+  .msg.err { color:var(--err); } .msg.ok { color:var(--ok); }
+  .hidden { display:none !important; }
+  .hello { color:var(--muted); margin:0 0 24px; font-size:16px; }
+  .videos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px; }
+  @media (max-width:860px) { .videos, .lower { grid-template-columns:1fr !important; } }
+  .when { color:var(--subtle); font-size:14px; margin:0 0 12px; }
+  .frame { position:relative; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/9; }
+  video { width:100%; height:100%; display:block; background:#000; }
+  #soon { position:absolute; inset:0; margin:0; display:flex; align-items:center; justify-content:center; padding:24px; text-align:center; color:var(--muted); background:var(--raised); }
+  .meta { display:flex; flex-direction:column; gap:4px; margin-top:14px; color:var(--subtle); font-size:14px; }
+  .bar { height:6px; background:rgb(255 255 255 / .08); border-radius:3px; margin-top:12px; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:var(--accent); }
+  .pct { font-size:13px; color:var(--subtle); margin-top:6px; }
+  .lower { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:28px; margin-top:40px; }
+  ul.files { list-style:none; padding:0; margin:12px 0 0; }
+  ul.files li { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  ul.files li:first-child { border-top:0; }
+  .fdesc { color:var(--subtle); font-size:13px; margin-top:2px; }
+  .size { color:var(--subtle); font-size:13px; white-space:nowrap; }
+  .stars { display:flex; gap:8px; }
+  .stars label { margin:0; cursor:pointer; border:1px solid rgb(255 255 255 / .18); border-radius:8px; padding:8px 12px; }
+  .stars input { display:none; }
+  .stars input:checked + span { color:var(--bg); }
+  .stars label:has(input:checked) { background:var(--accent); color:var(--bg); border-color:var(--accent); }
+  .check { display:flex; gap:10px; align-items:center; color:var(--muted); font-size:14px; }
+  .check input { width:auto; }
+  .cert { margin-top:28px; color:var(--muted); font-size:15px; line-height:1.6; }
+  .note { margin-top:28px; color:var(--subtle); font-size:13px; line-height:1.6; max-width:760px; }
+  footer { padding:28px clamp(16px,4vw,48px); color:var(--subtle); font-size:13px; border-top:1px solid var(--line); margin-top:40px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Electronics <span>101</span></a>
+  <a href="/workshops/">Workshops</a>
+</header>
+<main>
+  <div class="eyebrow">Workshop recordings · Participants only</div>
+  <h1>AI-Powered RF &amp; Microwave Engineering</h1>
+  <p class="sub">Recordings, code, slides and handouts · 12 and 13 December 2026</p>
+
+  <form class="card" id="gate" autocomplete="on">
+    <div class="field">
+      <label for="un">Username</label>
+      <input id="un" name="username" required autocomplete="username" spellcheck="false" autocapitalize="none">
+    </div>
+    <div class="field">
+      <label for="pw">Password</label>
+      <input id="pw" name="password" type="password" required autocomplete="current-password" spellcheck="false">
+    </div>
+    <button id="go" type="submit">Sign in</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <p class="when" style="margin:12px 0 0">When you sign in, we record a device ID to see if a login is being shared. <a href="/legal/privacy/">Privacy policy</a></p>
+  </form>
+
+  <form class="card hidden" id="namecard">
+    <h2>Your name for the certificate</h2>
+    <p class="when">Type it exactly as it should be printed. You only do this once.</p>
+    <div class="field"><input id="fullname" required minlength="2" maxlength="80" autocomplete="name"></div>
+    <button type="submit">Save my name</button>
+    <div class="msg" id="namemsg" role="status" aria-live="polite"></div>
+  </form>
+
+  <section id="portal" class="hidden" aria-label="Workshop recordings and files">
+    <p class="hello" id="hello"></p>
+    <div class="videos">
+      <article>
+        <h2>Day 1 · Antennas, HFSS automation and openEMS</h2>
+        <p class="when">12 December 2026 · 51 min, edited</p>
+        <div class="frame"><video id="video0" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture></video></div>
+        <div class="bar"><i id="bar0"></i></div><div class="pct" id="pct0">Not started</div>
+        <div class="meta">
+          <span>0:13 · Workflow and patch basics</span>
+          <span>8:45 · The patch in HFSS</span>
+          <span>11:33 · Prompting an RF task</span>
+          <span>15:13 · Driving HFSS from Python</span>
+          <span>30:14 · Checking what AI wrote</span>
+          <span>35:38 · Length sweep and matching</span>
+          <span>44:49 · openEMS and wrap-up</span>
+        </div>
+      </article>
+      <article id="day2">
+        <h2>Day 2 · RF circuits, PCB and automation</h2>
+        <p class="when">13 December 2026</p>
+        <div class="frame"><video id="video1" controls playsinline preload="metadata" controlslist="nodownload noremoteplayback" disablepictureinpicture></video><p id="soon">This recording is added here after the live session.</p></div>
+        <div class="bar"><i id="bar1"></i></div><div class="pct" id="pct1">Not started</div>
+      </article>
+    </div>
+    <p class="cert" id="certnote"></p>
+
+    <div class="lower">
+      <section class="card" aria-label="Workshop files">
+        <h2>Workshop files</h2>
+        <p class="when">Start with the run guide: it takes you from an empty PC to your own S11 plot.</p>
+        <ul class="files" id="files"></ul>
+      </section>
+
+      <form class="card" id="fb" aria-label="Feedback">
+        <h2>Your feedback</h2>
+        <p class="when">Two minutes. It decides what the next workshop covers.</p>
+        <div class="field">
+          <label>Overall, how useful was the workshop?</label>
+          <div class="stars">
+            <label><input type="radio" name="rating" value="1" required><span>1</span></label>
+            <label><input type="radio" name="rating" value="2"><span>2</span></label>
+            <label><input type="radio" name="rating" value="3"><span>3</span></label>
+            <label><input type="radio" name="rating" value="4"><span>4</span></label>
+            <label><input type="radio" name="rating" value="5"><span>5</span></label>
+          </div>
+        </div>
+        <div class="field"><label for="helped">What helped you most?</label><textarea id="helped" maxlength="2000"></textarea></div>
+        <div class="field"><label for="improve">What should we change or explain better?</label><textarea id="improve" maxlength="2000"></textarea></div>
+        <div class="field"><label for="next">Which topic would you join next?</label><input id="next" maxlength="1000" placeholder="e.g. phased arrays, filters, PCB EMC, more AI automation"></div>
+        <div class="field"><label class="check"><input type="checkbox" id="quote"> Electronics 101 may quote my feedback with my first name</label></div>
+        <button type="submit">Send feedback</button>
+        <div class="msg" id="fbmsg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <p class="note">These recordings are for registered participants only. Your login is personal: please don't share it or record the screen.</p>
+  </section>
+</main>
+<footer>© Electronics 101</footer>
+
+<script src="/recordings/vendor/hls.min.js"></script>
+<script src="/recordings/vendor/fp.min.js" defer></script>
+<script>
+(() => {
+  const USERS = {"5cfb10d795a04d0e4306139a1429b87d120c288c8cb388b990e45b76e714e11b": {"salt": "D9/1xUSUbVeeNdMOusge6Q==", "iv": "ai5GkFHGPubXPsoP", "ct": "euVS3jVbWbBrk7w9aG3HzE9nYzxWcf8x8I5SHXPePQFF4OOSHSJXDv3EViKwagk0yBU/BSG6F9WETUKhrWeNm2JmrTlDrT1H2t9H8r7PW0OwCVSvhwiw8xqVpKphKQCQpaYrYw1lRiaO3u1E3mzYcIFsupaLG9u5fbgN+sBXMFzjyPuoW3Mb7L2J9TWVVKhdMqRex3VpPTyaFhIGPZXjvSwp0dbD0gRWaf+yf9TXC+jM3hYUlGk6UHUjTMAFqErFq5sgPdIWYnvjCKIHuv6Uf4KoMw0hT0tOKFEbYlaSNivm4rGt0++SxHfn1avOfceIRWwG8gMsObt9lVPT0u3/h6mkjaAttz/XCTLa+Yz62EOaNR2wvp6V3B3tLJ5kN5JB+oAZIk0JjGISkIjDJKEeYhYWS6OsiIps9gQHJZvaG1z3UhtFHTD9V7wFV9GiCTVKrviyGPAP+k6wjsJE16+N4dDtHJ8CAeEjUnKEsOEaOlC3dw5sooUUa0MRHOKklGNVViPUHOAcfZiRR3oCOmEtF/sx9V4rfvjbJV9baBcQrAW2N6JkiT0yJS7Z2xnoKzB4APaMbBtxzpbK3Ov1PrIAiAV4vI/PwrAMGhcjJaShYO64jqzKzfwL8E88SeDeNZCYUI6FQ2Rn4dqWX/td3804U9q/hvJOReQuYYqCjCJ1KtrVH2mwR444HNsUz6qga+C7lOyvQtnIG8DjfH9FSDuNUdityszYzcnyR48dvYNE0TN7AaOkJ3hlZJ25Dsa70wi8YS+KmOcsnSwfjLJKlpghX1wffV/1PJBvxDfZj9RwcJ+o6zQm02fDypCFia729s3mMkC/gOoOuh4d5GM5fAuq4HOxIAUbrBJUg2Ps6YwUNkz9kzYc/fgPW90RitkFt3CYF0LcE1zZkb8oNUVgYJ7MqJn4iNdlx9CVO0Cs7OZl860EsNJnaxilG/rmdFzaBloq2CPPwguI6HB+6xNVvHJ55w9YaQfGPfdSvMr5Mp6CdlsviRr6cnjAbFIvMZXAhr6Id8zu/aiDlga9+TdU+qWq0zaENObebPcoi2v5eScWXsXrTGfkNcQR/84wUTZgMu4SXUEn6sUEDY6a3mZgJC0Wk/kl0YevurwQReyj9kjYlRDNq6NWuKcYWR5FZTl0kB6SeX3coQDzD14uZTZtx3B/yIuiGMIN8gS35mI6X3NX+iF+e1tckswBs9d77kkC1SovZ8cf1hkOiHo6AvkM7uVtrnZTlKm6cWOk6vs6tTZr4w37jZkC8mz9ZPpzYMRtbknZ3Um3kZpxVtGC8LJKwg9Twi/Nj71MTm/NTgYguDU08L4wnYTgVPFq5e9H9PegSZWHXemMHq4xXMrwliEEjUpp1Qe42k+O2TpzqAlUmdeiylwh1xbBXjRDcRaI5Y88zQQ7uI7biLFxbhdgeLRDujk0HthqqfdG/fUD9TXQS2aWCJc/fMKYgazoGEVNRJF6qocJQ82UDt5nS4YsuD+yJbHNUYxeLcyig31+eNTtFq1N8l1BUwI1/79OwAviwX9i+5+Hii71tTS6UMVk7wuU9pDcoKmvza1n2ol8cwbFD9wRHwQhA1NaM1TqR2/drT85Ezf/MCPrn13779RDoDVDVuvTNhsCeWgF+tBLEuh1DUi0+8t4HedOiTsoGAMIl9fpHPsPIbng52BS1FqPEirm8H+41RmMFY4+yd6Z2amufh1O58HhHghWnpzLy+pWgOMBhT7DR5jLr6b8wESp0EaiWzHGcUHJ5AxmvGAHi1ZnwOTVZPky2TO+orxfm4YYl5KpY6KL+kk7pByfzooM8z8WpKamlwWLv9RqHmJO24A/dOWtl5QX5uy1Q9oKVqY/b1gr7N6oxeVqWxV4bqjeIAZUvbKqoebCYlFpjMo+OE5e"}, "7cfd41e55127d47fbf423073aca774d82b3991b1efe736c11c96a91a35d7af43": {"salt": "8MkvF1qkahK5lQMPlAedMA==", "iv": "LZpfXIP+aOkD7+vu", "ct": "IKZYIbwYFfZLXgyPnthIVU+ti+T6K2ANgB2kUk8zRoOYYFHaOO65gNJIkkxFFgVvss8/IMuvUEpvpYk3nJAwo2Q3r6dypoGbwSjbngjrCxD/wg4uK8JENVcVqkuj7sVD0TjlITnd9qRVF5AjphiQYkFDUyphcxVjFwZPvRLmtmrT4I+e1+Oioximft+JT9n7DNxUcUYgoCAvydlsEAuM8Fh0QCBX9at4sHmYzIsowIJQJjDGbtwuYCIvL4pNP/L79J+X/XQUGfJeHTfaUVXcos5LbrqMYKOBZRM5e6sO1ZpA9OmPEvgtW++GY1vedP0J9jsssn1kLmIitom82BEhw0Ma2fSFrweMmO5WFcsvK+NWi+6CzG8ydTxzhEB/HyQGl6aDj8Fjz3nfln/Y9yVNfNYgG468RIK5yvGNrvTUYsdatyWdy6rsYG8ELcOgnl1mIUbqL92tDPH22eznGejjzgP1hPkWNfKqa47LwoHB0Dynlmri8EdLyoHhelSeE8VZ2y6g0e9bw8waVPkkN8/4a6DUaPfytVeHQZ/Bv9B8CuJ8+4txN7P7wgVec1CkSlbL7Hzw9xNAjOCYUStyDN24v9/qFL/4IyyHdR3ZvTgVFFUZsdTKpMA8I3m0L2RJ6Jru6aMnwHUbzjiN/CAfuiFqgSIqFyfzW15hEkRI+0dfh3zxc6XI7DY7i1+qPcwVQs9QAMfaLAWc+UAmWpVUW1RLACsLmlhtaohWDQ5hd0z3vKiMspE4V8YOPwV2Y7KPMDNcTm6KUdBirfDeurDmbyW2hm+QI4DoUO37QzFK5nIZYvKj3w/7QWPqCNRk9VH+dYF+ISO49brgyLAWGpa30mniwYEuTOkvruYlCVzpBWyBlaTDWmHFaYml/HahMTzKrrsOYCABeLM9p1GYtXKczmv0ORFpqv+h8PTZ1KbbnEKHy8ihxW7Eq6xMtuNQLV18QWQM7gearYS1XHdve4d1LjRvjlZh1CKZDiGLOAWKp4FI+92NOQtyc01z+aUwbbw95DGglZfor1y362efpGyKf2LD/kBRt8nWnveAp6Ao2DwGZ6WP0cXjp0Hr6lImh61WP0C06pUnCrzVfltWq4fGfAyI6i730bBa77xSZ9rhmDcG1SlP1rKHpx9QzWVJrA9fuPt3kEcDm52pAcVAd68zKrskCZGfjuI1g5mCyCj9+QJLUpxUVQj3O2rVPNLf5urAjT7dTtaYcS/Cv3GLfctVFM0xlXtdV5Er42wxUwaA1nunUV3uTFqE5mxdjBcDlfEtMeUJxqIMN8MR5x3hVyNY1iLQRTV0X6Yo6MsOp1biznjgDbsNvPmCndluNNfEVZ7Tj5hchJdRrKuEgqEhg/9C4AnFWkthQxY9z0X9NKTQBceHywjCPFgntNP6PrhtnDnXYaml4AMauo02ORf4uyHpUKZbz6j254kzHve8SuWabAzcEhAAG0shFphpKngFuWjWnJ9hV/P1fYdqBRS4CnHTR5X/pGPeQDvGObFipSRO3gMNmdPrMkCN30OAO7ZbFnZbN4KQFO+6raoc1YHI5VnVISKCMMP3ZEWvE3OU6zpYQVxwInJIROCuNMskkq7w1HtOD+lc5bbHJOpJm5sUVkUH++r60emRnuiJqsInWsSbQeJgA3tjYsxzRyex1nF/soLY5rfSnb+2rlsOfcXTDu6sYgc31TUw06E7iWjR0u3xLpL6XkkAUFR4EqwhvlT2Q3wybzsplaLmoBudQtpWbbtffPN4LBBjTs179uiBbWM7eQXUd491UzbXmNBNT1gBwO6rO4CZ14hm44ofwkyZpV5eT5lf1hG9m+TJWqZ1QtE3I0nesHLCdOPVYeiqNeOku/L9jhr7zUhmLo+OtgLML1ZgacI7zdfvMx3f0ft/"}, "42ff3eeb1719e0783d7c819dfa593a24e67da0855d388be763dbeb792b2ff223": {"salt": "t/lmyvHTU8HPSiwmV8liQQ==", "iv": "6B2PMKwd4IPJYpoK", "ct": "JrcFG71p8E89/+uHOwiGUtW4E1H3M+jshN/DqSAWHc1MXLnpNie6+7XlDpUFn07VSetEdWjYB9oPbhFLMovkMOwL6Z9I2HlEHcwk/LlEhZF032nzvjf5bw7bgDKc+DppZr2w8X50+FUvupLhmw/8F/PAhSez4F293zRQmlxGcyrq80anmWsrscenzGZ+8BhvTecqAEzb52dMC5H0DXm2/6l+q5B0NbUOMamwc1wbrVlXnwZYDGnBf9qzBZ9dCMhFy9cv3KgSRLqk7pCcO2XlXo3I492N86IPmV/jvcPMaTvNIJS6wb4hFT/X75g5FnavHweSDCqNNIA7pMYiBlWK/oyWUbr7uYtwAxGgmW2Y62Bvkpl6SDraU8MhKCXhKZoxE2S2kxSsMek6M2nygM7ieSRbbqmirk0YQvBo7XH/tzjb57XZej1Ru0aOUGaUcTiSg0laFE9VNIaCw7O3L9szL/VYAlgGop2+a/XQPkTon0aKbouNnLZVIBjLxwM6dgPYwgBAMCMYVIjz1O0IoPbw04Maz34hECZ1rSOkupEDWA2tXc5dsC2rXxlsaVQ2XnKVAHJQ4y73Nqp76pTCzCnXHFl+Iph6/94+AUTS3vMa+ttriVZKFMWCZ14qntSc52tx/M75AkLgRXMgNfkXxgEEXW9XwVUs4sldfRsb3Ooa8ulTARgvNFuHRDTAxpwYXTiWn4h0lXSGGTCl7KtdALa0HfQQwY1DOCq2SvhGS6Y789GiKwwouIUX0we/1ZlqVEXPqS8BTJ2jjyrMYvmmiPM0+FQje+BTmQ6LIgRoOoyggWz8/GjVa01UZbBVgIGTLPKxH7/PGHQIMg8go7GD2P4TrHTAAO7P8+1OZTsKmAWBJPj9ap10xLmEMp3axFLjgjq5rELEUi9IB0yk/Gkk4bShC2G45hPyOusJ9IX3WU32hlQfBJI9vLgRTDbqpyqRC51j04B4EO7L7/USH441IBJHBzJGAgnw6TE/rYi0FwGIjd98Sttfm3m8FmSVhwf1l30H65XSMoQ1lVXzk3lpfD420rp0SJKVXgKImuQdYBz/jXJz4BSojFF4P9VKkWUkJu8CWa+Y+NBkdLw+4RPqwVk4V+YBBA2U7Lrne+HhP8HdfpIl5/A7pZsjdKx4sBGxiS/I9+0TNgBXm/3fAssgjY4zvDVbS0TQ8SurajtpbTuj+b0v5nz9XOJqHvb+8lyW1Vp5tWSlIpEszifuLd+zgmdAf8Ax6ehHhK1b6McdUsFbsSRnI7lYPSyD1SBz7zL7lntpirtMUvYvIVjaxcsshEuC5HUqgnSTvB99Kiww6Yq+8asQEBiLZbbTUDVkODL6aKWYsGAxApHNwDVUdkNSu7J/2SYPE+6p89N9tnmoY2fGoEJ0NJp38kFCb2ZgzVyNJd6iGbv/Ei88QxlfvCQ2s9z1pd4ZQvqAaUUOV69ijUQQALDQxFMeJhJZZElcUZhZ7mIl9O75PGFPaxcV+wkQtHcMJr4UBMRSdjEKD5m1JICPfNu82+onaI7nSvCva4+/HWJrSivKk6FAEtqImeYgjmhcr3zqpjkK0zdQ85trlnlSPALex7IKuIPv4ZOVWP0e8T+4gVpFdBXIapOTlCq4YsyNXCMXIlqXfS2BKckbgKkx0zZJGuJABCH3HruUd2oWx3AYo0tmndonRTMgj3s2k+3DhCAFm9/Z/Qk4HhZbQ/+osAFf/jDaDxBMy0S+QwyH+M+W/vO22g+xfb3/x15mitiMPLRcebU9SBlA8h8ARy4VXcrYn+XlWh5ZYkuBlUn6mT65vpBzJVCpPg5tJx9iFjbEkNz5Nv6LqU0TwgRpVJicfZYTx25T7pv1lU+4DclX46KcBRw6Ae0Vo5yBNPrsXtzbaLcCb7wV62q7n8088uc="}, "a6caa867b008f61150db343aa4c796f7a1f579907020669c7b65c13584dc412b": {"salt": "CGy6/bcuuyAnSc+X11GV+w==", "iv": "rZVp2mCl9VUlVhaz", "ct": "eVtc4g75Eie05bZ7VKI8mcz3gNG3VCYCS9Sqv+8/P3nFXgmC+JlGSLUMzn4yelNJuhKHLj0pkOEhjoFU9uW+JpxW3R9v9QtOeU+6oTPdS6BUe8lMAQykecX2ANHOCEtJVTXWMI4zTSemgs9T0nE+VGPKtQ1gg+ic7q1Fl69TqaDKH1vrWYUQEkELQSb3uod4ngnvFcMLvOjyQe3WJd/I0xXP+FqYH/f75WV/H4OIoDE2gtYPLaUB5M5lrW+lMCWP5UfTh6qIolHEPGTTdwg6CrGapO/JLmILBP4wdbIuwPh/6mM0Gth5ko5cAu+fvUHZvLQtz4YXaVRAt1jqE/YV9vaHaS6N+GJsOWSrE+yDoDTrYHfC222lJYocr+26z5/DNTIBdhv7UaRQTkJhY0Iyvtdha7fidSxojF0WCm9H6f0RUVfLesTSU7RE/LXT99A/KXMFdNO2quoQ8X1oTPMHxM33CD1Ro3OLWtnFJJh7nwhLxvVyCvQlEGws3PAWrwPFqWfzNkAZJ7b1zUnt43PdQs5FlM7zUcbUcPmIrmeEq56/y+hszA6ZVjTa3VXvOnlI/movpf9mcVmRGZFotrmrlRoQDfhCLEaj020MIRpfPjX5laYO0uoi8i7E0Z/ete2GjBWXWwoj/L+mjNqtEfaTudoX/r+WE0Xg93QwOLaDZxK7F6cNxA6XZ4H0QOueteBVS0WhBcrSShB2yuW52y9337FCIzgu6MMYGqWzWCUCjwDEgpZ4+3ZrMI+LWsMv48bx+N0GiGhXMvB6+bVhyXNAjCncPO6RYZYWs6Xa51zZUEGV49Tri5z4SWd/Q35Q39E0NSXo0oG9BXt37Xgt2LcmLEvvnPo6mYD4+t6NwcetdDmfUIAEKI6+0zkPrdWyPze1YEhNsfiFMlCrKzaEhvVjmpj8MOER9VB/6nDJ1QvIQB0nwxG8u/lwNlRF6VCLtsnEguk9QlvVbWQuxfaQqV3L/lzIAc2UvHgY5XQUkKvTWDWhOKbO+ia37goroFJWbaCsTlaV0AczfEPzB8Y08iyUh71O3mYopNBVgU6S4BRpxEYWzvmu35RZBX4PuvhyKixI0f/YC/eCw6T/KFZEVyR3p0DFl8u31J5gK0Cxf52AO6MgALZTwosgnYV+YmkdcHOTJIgAfL7v2+X0EytTMFB1y5R5A1I/ixtYSdpEmdyrnph0FUb5duhLfCyxjRnuXOWeV78zSaqzg/mSiGs89kgtj5qYGtqsiSXWrg1M5HO+W4idikH5PQXjaE8Zq65bLyoOHtQdOCVGFe2pHwB9FpbFFa1RGz9kZeEtGZSyrWFtUY5su421SnC1ron8SDrK3Yk2Mydy87dZpswTSdviJ6cQ/cIV+S6agAorweU/hXoDXU4Hn0ZNDp2oxQQR7zVHbaQjOw7HtCgb+aeXjjxVqINCeZTOkVkh2Imc7iXH0IiPiwxPKidYzGP0YHF+/VGODNYIayZrXhNeuJaEkAVrPPAhFmX+Sw3c2TTjOxmDw2GUuVXR6JcD8Yv1Zar5Jt+p26jKQsPc/0dHwKHW6om+d3DJAnd16NyFJLqT9a1PGzx7u3zG8/4gbQZ1aRVaTDza4bNPtpn/ZPkZy2/gr/Ne3o/UUQB4AbYkJlw6I4o6kqSpPSzawDruj4DbBItj8DMtrR4wwivo5BVdz5KT8MlIYUDTrFUPtZ08mY2tUMhh8VkuYtLQVWQndmtaHvBRQHKHPSSB4qzxEUvzTDqZ9gjP73c5bADuR3SxjUDK46PrOWq8prt4cgbO5boJoCMJjr2c6ARPK5QwCFN3Y5YHVWgYGd3O6QPgXflOkyRdDW5z1U1sVhkbiI4FBxC/5zrbvs7R3k4Nli6VrOnCxuAcvp92lwM8T7jpoFzoJriw1+Y="}};   // sha256("e101|" + username) -> sealed login data (AES-GCM, key from the password)
+  const ITER = 600000;
+  const $ = (id) => document.getElementById(id);
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const say = (id, t, kind) => { $(id).textContent = t; $(id).className = "msg" + (kind ? " " + kind : ""); };
+  let S = null;  // the unsealed login data
+
+  async function hex(s) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function unseal(username, password) {
+    const box = USERS[await hex("e101|" + username.trim().toLowerCase())];
+    if (!box) throw new Error("no user");
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(box.salt), iterations: ITER },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(box.iv) }, key, b64(box.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  function api(path, body, keepalive) {
+    return fetch(S.api + path, { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: !!keepalive,
+      body: JSON.stringify({ token: S.token, ...body }) }).then((r) => r.ok ? r.json() : Promise.reject(r.status));
+  }
+
+  // ---- watch tracking: 10-second buckets actually played, sent every 30 s and when paused / hidden
+  const pending = [new Set(), new Set()];
+  function showPct(i, pct) {
+    $("bar" + i).style.width = pct + "%";
+    $("pct" + i).textContent = pct >= 90 ? "Watched ✓" : pct > 0 ? pct + "% watched" : "Not started";
+  }
+  function flush(i, keepalive) {
+    const v = $("video" + i);
+    if (!pending[i].size || !v.duration) return;
+    const buckets = [...pending[i]]; pending[i].clear();
+    api("/progress", { video: i, duration: Math.round(v.duration), buckets }, keepalive)
+      .then((r) => showPct(i, r.pct)).catch(() => buckets.forEach((b) => pending[i].add(b)));
+  }
+  function track(i, v) {
+    let last = -1;
+    v.addEventListener("timeupdate", () => {
+      if (v.paused || v.seeking) return;
+      const b = Math.floor(v.currentTime / 10);
+      if (b !== last) { pending[i].add(b); last = b; }
+    });
+    v.addEventListener("pause", () => flush(i, true));
+    v.addEventListener("ended", () => flush(i, true));
+    setInterval(() => flush(i), 30000);
+  }
+  document.addEventListener("visibilitychange", () => { if (document.hidden) [0, 1].forEach((i) => flush(i, true)); });
+
+  async function attach(i, day) {
+    const video = $("video" + i);
+    // Rewrite the playlist: absolute segment URLs + the key served from memory (blob:), never from the network.
+    const keyUrl = URL.createObjectURL(new Blob([b64(day.key)], { type: "application/octet-stream" }));
+    const text = await (await fetch(day.base + "index.m3u8", { cache: "no-store" })).text();
+    const lines = text.split("\n").map((l) => {
+      if (l.startsWith("#EXT-X-KEY")) return l.replace(/URI="[^"]*"/, `URI="${keyUrl}"`);
+      if (l && !l.startsWith("#")) return day.base + l.trim();
+      return l;
+    });
+    const playlistUrl = URL.createObjectURL(new Blob([lines.join("\n")], { type: "application/vnd.apple.mpegurl" }));
+    video.addEventListener("contextmenu", (e) => e.preventDefault());
+    const hls = new Hls({ enableWorker: true, maxBufferLength: 30, autoStartLoad: false });
+    hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) say("msg", "Playback problem (" + d.details + "). Please reload the page.", "err"); });
+    hls.loadSource(playlistUrl);
+    hls.attachMedia(video);
+    let started = false;
+    video.addEventListener("play", () => {
+      if (!started) { started = true; hls.startLoad(); }
+      document.querySelectorAll("video").forEach((v) => { if (v !== video) v.pause(); });  // one at a time
+    });
+    track(i, video);
+    // Subtitles (English, off by default; turn on with the player's CC button). Fetched, then served from blob:.
+    if (day.subs) fetch(day.subs).then((r) => r.ok ? r.text() : Promise.reject()).then((vtt) => {
+      const t = document.createElement("track");
+      t.kind = "subtitles"; t.label = "English"; t.srclang = "en";
+      t.src = URL.createObjectURL(new Blob([vtt], { type: "text/vtt" }));
+      video.append(t);
+    }).catch(() => {});
+  }
+
+  // Device ID (FingerprintJS, self-hosted): recorded per sign-in to spot shared logins. Never blocks anyone.
+  async function device() {
+    try {
+      const fp = await FingerprintJS.load({ monitoring: false });
+      await api("/event", { kind: "device", detail: (await fp.get()).visitorId });
+    } catch {}
+  }
+
+  function files() {
+    const ul = $("files");
+    for (const f of S.files) {
+      const li = document.createElement("li");
+      const left = document.createElement("div");
+      const a = document.createElement("a");
+      a.href = S.filebase + f.file; a.textContent = f.name; a.setAttribute("download", f.file); a.rel = "noopener";
+      a.addEventListener("click", () => api("/event", { kind: "download", detail: f.file }, true).catch(() => {}));
+      const d = document.createElement("div"); d.className = "fdesc"; d.textContent = f.desc;
+      left.append(a, d);
+      const sz = document.createElement("span"); sz.className = "size"; sz.textContent = f.size;
+      li.append(left, sz); ul.append(li);
+    }
+  }
+
+  function open(name) {
+    $("gate").classList.add("hidden"); $("namecard").classList.add("hidden");
+    $("hello").textContent = "Signed in as " + name + ".";
+    $("certnote").textContent = S.attended
+      ? "Your certificate of participation is emailed after Day 2. You can rewatch the sessions here any time."
+      : "Watch both recordings to the end to receive your certificate of participation by email.";
+    $("portal").classList.remove("hidden");
+  }
+
+  $("gate").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const un = $("un").value, pw = $("pw").value;
+    if (!un || !pw) return;
+    if (!(window.Hls && Hls.isSupported())) { say("msg", "Your browser can't play these videos. Please use an up-to-date Chrome, Edge, Firefox or Safari.", "err"); return; }
+    $("go").disabled = true; say("msg", "Checking…");
+    try { S = await unseal(un, pw); }
+    catch { $("go").disabled = false; say("msg", "That username or password isn't right. Check the email we sent you.", "err"); return; }
+    try { await Promise.all(S.days.map((d, i) => attach(i, d))); }
+    catch { $("go").disabled = false; say("msg", "Couldn't load the videos. Check your connection and try again.", "err"); return; }
+    if (S.days.length > 1) $("soon").remove(); else { $("video1").removeAttribute("controls"); $("pct1").textContent = ""; }
+    files();
+    let me = { name: null };
+    try { me = await api("/hello", {}); } catch {}
+    (me.pct || []).slice(0, S.days.length).forEach((p, i) => showPct(i, p));
+    device();
+    if (me.name) open(me.name);
+    else { $("gate").classList.add("hidden"); $("namecard").classList.remove("hidden"); $("fullname").focus(); }
+  });
+
+  $("namecard").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = $("fullname").value.trim().replace(/\s+/g, " ");
+    if (name.length < 2) return;
+    try { await api("/name", { name }); open(name); }
+    catch { say("namemsg", "Couldn't save your name. Please try again.", "err"); }
+  });
+
+  $("fb").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = document.querySelector('input[name="rating"]:checked');
+    try {
+      await api("/feedback", { rating: r ? Number(r.value) : 0, helped: $("helped").value, improve: $("improve").value,
+        next_topics: $("next").value, quote_ok: $("quote").checked });
+      $("fb").reset(); say("fbmsg", "Thank you. Your feedback was sent.", "ok");
+    } catch { say("fbmsg", "Couldn't send it. Please try again.", "err"); }
+  });
+})();
+</script>
+</body>
+</html>
