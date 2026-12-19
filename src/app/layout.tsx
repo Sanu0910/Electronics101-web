@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BookBanner } from "@/components/layout/BookBanner";
+import { InsiderLoader } from "@/components/insider/InsiderLoader";
 import { site, socials } from "@/config/site";
 import { jsonLdScript } from "@/lib/utils";
 
@@ -131,7 +132,8 @@ export default function RootLayout({
             "font-src 'self' data:",
             "style-src 'self' 'unsafe-inline'",
             "script-src 'self' 'unsafe-inline'",
-            "connect-src 'self'",
+            // the Insider Network sign-up worker (src/components/insider)
+            "connect-src 'self' https://e101-insider.sanuroybhs.workers.dev",
             "form-action 'self'",
             "upgrade-insecure-requests",
           ].join("; ")}
@@ -154,6 +156,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <InsiderLoader />
       </body>
     </html>
   );

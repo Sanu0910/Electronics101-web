@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="12 December 2026"
+      updated="19 December 2026"
       intro="What is collected, why, and what happens to it."
     >
       <Clause heading="What is collected">
@@ -43,6 +43,26 @@ export default function PrivacyPage() {
         </p>
       </Clause>
 
+      <Clause heading="Email updates (Insider Network)">
+        <p>
+          When you join the Insider Network, we keep your email address, your first name
+          if you give it, the topics you pick, the page where you signed up, the time you
+          signed up and confirmed, and the version of the consent text you agreed to. We
+          also keep a one-way code made from your IP address. We use it only to stop
+          automated sign-ups. It cannot be turned back into the address.
+        </p>
+        <p>
+          You join only after you click the link in our confirmation email. We send you
+          emails only about the topics you picked. Every email has an unsubscribe link,
+          and it works at once.
+        </p>
+        <p>
+          The list is kept with Brevo (Sendinblue SAS, France), which sends the emails.
+          The sign-up form runs on Cloudflare. If you unsubscribe, we keep your address
+          only on a do-not-email list, so that we never email you again by mistake.
+        </p>
+      </Clause>
+
       <Clause heading="Why it is collected">
         <p>
           To reply to you, to deliver a programme you have registered for, and to send
@@ -61,7 +81,8 @@ export default function PrivacyPage() {
         <p>
           Personal data is not sold. It is shared only with the service providers
           needed to run a programme — for example the payment provider and the
-          platform a live session runs on.
+          platform a live session runs on — and, for email updates, Brevo and
+          Cloudflare.
         </p>
       </Clause>
 

@@ -242,3 +242,97 @@
     transform: none;
   }
 }
+
+/*
+ * Insider Network popup (src/components/insider). Only transform, opacity and
+ * stroke offsets animate. The global reduced-motion rule above shortens all of
+ * them; the moving trace pulses are hidden outright.
+ */
+@keyframes insider-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@keyframes insider-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes insider-pulse {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes insider-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes insider-draw {
+  from {
+    stroke-dashoffset: 160;
+  }
+}
+@keyframes insider-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.insider-fade {
+  animation: insider-fade 0.4s ease-out;
+}
+.insider-rise {
+  animation: insider-rise 0.7s var(--ease-out-expo);
+}
+.insider-pulse {
+  stroke-dasharray: 46 474;
+  animation: insider-pulse 3.2s linear infinite;
+}
+.insider-pulse-2 {
+  animation-duration: 4.1s;
+  animation-delay: -1.6s;
+}
+.insider-blink {
+  animation: insider-blink 1.6s ease-in-out infinite;
+}
+.insider-draw {
+  stroke-dasharray: 160;
+  animation: insider-draw 1s 0.2s var(--ease-out-expo) backwards;
+}
+.insider-card {
+  animation: insider-rise 0.5s var(--ease-out-expo) backwards;
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    border-color 0.2s,
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+.insider-card:hover {
+  transform: translateY(-2px);
+}
+.insider-tick {
+  animation: insider-pop 0.3s var(--ease-out-expo);
+}
+.insider-cta {
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
+}
+.insider-cta:hover:not(:disabled) {
+  box-shadow:
+    0 0 0 1px #22d3ee,
+    0 8px 32px rgb(34 211 238 / 0.35);
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insider-pulse {
+    display: none;
+  }
+}

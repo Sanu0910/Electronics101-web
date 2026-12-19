@@ -82,6 +82,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
     items: [
       { label: "About", href: "/about" },
       { label: "Feedback", href: "/feedback" },
+      { label: "Insider Network (email updates)", href: "/insider" },
       { label: "Useful Links", href: "/links" },
     ],
   },
