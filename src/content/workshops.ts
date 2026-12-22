@@ -225,9 +225,12 @@ const antenna101: Workshop = {
 const antenna101Slot2: Workshop = {
   ...antenna101,
   slug: "advanced-antenna-design-em-simulation-slot-2",
-  /* The three Razorpay pages are expired (checked 2026-12-22), so India sees "Enquire to book".
-     When they are active again, delete this line: the links above come back. PayPal works. */
-  tiers: antenna101.tiers?.map((t) => ({ ...t, href: null })),
+  /* The Razorpay pages were expired and are active again (user, 2026-12-22). Some of their text still
+     names the November dates. Remove this note when the user has updated the dates there. */
+  paymentNote: {
+    india: "Your seat is for 24–28 December 2026. If the payment page asks for a slot, choose \"SLOT 2 : 24-28 DEC\".",
+    abroad: "Your seat is for 24–28 December 2026.",
+  },
   title: "Advanced Antenna Design & EM Simulation — Slot 2",
   summary:
     "The Christmas-week batch: five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FI-BI hybrid analysis and SBR+.",
