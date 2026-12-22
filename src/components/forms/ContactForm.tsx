@@ -22,7 +22,7 @@ type Errors = Partial<Record<"name" | "email" | "category" | "message", string>>
  * The enquiry form.
  *
  * The careers worker (infrastructure/new-services/careers) emails each message
- * to the contact inbox and stores nothing. If it fails, the visitor is told and
+ * to the contact inbox and stores it for 12 months. If it fails, the visitor is told and
  * their text stays in the form. CATEGORIES must match the worker's list.
  */
 export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {

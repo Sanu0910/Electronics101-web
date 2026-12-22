@@ -22,6 +22,14 @@ export default function PrivacyPage() {
           optionally a WhatsApp number, and whatever you write in the message.
         </p>
         <p>
+          Contact form messages are stored with Cloudflare so that we can answer them, and
+          are deleted automatically after 12 months. Brevo delivers each message to our
+          inbox and sends you one automatic reply. We also keep a one-way code made from
+          your IP address and one made from your email address for up to three days, to
+          stop automated messages. Copies in our email inbox are not deleted automatically.
+          You can ask us to delete them.
+        </p>
+        <p>
           When you register for a paid programme, payment is handled entirely on the
           payment provider&rsquo;s own page. Card and banking details never reach this
           website and are never stored by {site.name}.
