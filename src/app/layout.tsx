@@ -86,6 +86,9 @@ export const viewport: Viewport = {
  */
 const themeScript = `try{var t=localStorage.getItem('e101-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
 
+/** Which prices to show: see components/ui/Regional.tsx. Also before first paint, so no wrong price flashes. */
+const regionScript = `(function(){var r;try{r=localStorage.getItem('e101-region')}catch(e){}if(r!=='in'&&r!=='abroad'){try{r=/^Asia\\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'in':'abroad'}catch(e){return}}document.documentElement.dataset.region=r})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -141,6 +144,7 @@ export default function RootLayout({
           ].join("; ")}
         />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: regionScript }} />
         {/* Scroll reveals start hidden and are shown by JS. With scripting
             off nothing would ever show them, so force them visible. */}
         <noscript>

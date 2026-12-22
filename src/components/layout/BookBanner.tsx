@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Regional } from "@/components/ui/Regional";
 
 /**
  * Site-wide strip for the Signals & Systems book (user, 2026-11-25; pre-order until 10 Dec).
@@ -15,7 +16,7 @@ export function BookBanner() {
         <span aria-hidden="true">·</span>
         <span>Complete book out now</span>
         <span aria-hidden="true">·</span>
-        <span>Launch offer ₹249 until 31 Dec &rarr;</span>
+        <Regional india={<>Launch offer ₹249 until 31 Dec &rarr;</>} abroad={<>US$12.99 &rarr;</>} />
       </Link>
     </div>
   );

@@ -16,8 +16,11 @@ import {
 import { Countdown } from "@/components/home/Countdown";
 import { Reveal } from "@/components/ui/Reveal";
 import { DayTimeline } from "@/components/workshops/DayTimeline";
-import { cn, formatDate, formatStart, formatInr, priceLabel, jsonLdScript } from "@/lib/utils";
+import { cn, formatDate, formatStart, formatInr, formatUsd, priceLabel, jsonLdScript } from "@/lib/utils";
 import { SafeImage } from "@/components/ui/SafeImage";
+import { ABROAD, INDIA, Regional } from "@/components/ui/Regional";
+import { RegionSwitch } from "@/components/ui/RegionSwitch";
+import { lowestUsd } from "@/content/workshops";
 import { site } from "@/config/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -53,6 +56,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
   if (!item) notFound();
 
   const tiers = item.tiers ?? [];
+  const fromUsd = lowestUsd(item);
   /* A certificate is bought alongside a seat, so it is not offered as one. */
   const seatTiers = tiers.filter((t) => !t.addOn);
   const addOnTiers = tiers.filter((t) => t.addOn);
@@ -226,9 +230,16 @@ export default async function WorkshopDetailPage({ params }: Params) {
                 style={{ animationDelay: "380ms" }}
               >
                 <ButtonLink href="#register" size="lg">
-                  {item.priceInr !== null
-                    ? `Reserve a seat — from ${formatInr(item.priceInr)}`
-                    : "Reserve a seat"}
+                  {item.priceInr === null ? (
+                    "Reserve a seat"
+                  ) : fromUsd ? (
+                    <Regional
+                      india={`Reserve a seat — from ${formatInr(item.priceInr)}`}
+                      abroad={`Reserve a seat — from ${formatUsd(fromUsd)}`}
+                    />
+                  ) : (
+                    `Reserve a seat — from ${formatInr(item.priceInr)}`
+                  )}
                 </ButtonLink>
                 <ButtonLink href="#curriculum" variant="secondary" size="lg">
                   See curriculum
@@ -496,7 +507,12 @@ export default async function WorkshopDetailPage({ params }: Params) {
             <SectionHead
               eyebrow="Registration"
               title="Reserve a seat"
-              lead="Payment is handled on Razorpay's secure page. This site never sees your card details."
+              lead={
+                <>
+                  Payment is handled on <Regional india="Razorpay's" abroad="PayPal's" /> secure page. This site never sees
+                  your card details.
+                </>
+              }
             />
           </Reveal>
 
@@ -527,7 +543,11 @@ export default async function WorkshopDetailPage({ params }: Params) {
                   seatTiers.length > 2 ? "lg:grid-cols-3" : "lg:grid-cols-2",
                 )}
               >
-                {seatTiers.map((tier, i) => (
+                {seatTiers.map((tier, i) => {
+                  /* A US$ price shows only when there is a way to pay it. */
+                  const payPal = tier.paypalUsd ? tier.paypalHref : null;
+                  const usd = payPal ? (tier.priceUsd ?? tier.paypalUsd) : null;
+                  return (
                   <Reveal key={tier.id} delay={i * 70} className="h-full">
                     <Card
                       className={cn(
@@ -543,56 +563,61 @@ export default async function WorkshopDetailPage({ params }: Params) {
                         {tier.note ? <Badge tone="accent">{tier.note}</Badge> : null}
                       </div>
 
-                      {/* US$ big, ₹ medium for tiers that carry a dollar price (user, 2026-11-22) */}
-                      {tier.priceUsd ? (
-                        <div className="mt-6 flex flex-wrap items-baseline gap-3">
-                          <p className="text-3xl font-bold tabular">US${tier.priceUsd}</p>
-                          {tier.standardPriceUsd ? (
-                            <p className="text-lg text-faint line-through tabular">US${tier.standardPriceUsd}</p>
-                          ) : null}
-                          {tier.standardPriceUsd ? (
-                            <Badge tone="ok">Save US${Math.round(tier.standardPriceUsd - tier.priceUsd)}</Badge>
-                          ) : null}
+                      {/* one price per visitor: ₹ in India, US$ elsewhere (user, 2026-12-22) */}
+                      {usd ? (
+                        <div className={cn(ABROAD, "mt-6")}>
+                          <div className="flex flex-wrap items-baseline gap-3">
+                            <p className="text-3xl font-bold tabular">{formatUsd(usd)}</p>
+                            {tier.standardPriceUsd ? (
+                              <>
+                                <p className="text-lg text-faint line-through tabular">{formatUsd(tier.standardPriceUsd)}</p>
+                                <Badge tone="ok">Save US${Math.round(tier.standardPriceUsd - usd)}</Badge>
+                              </>
+                            ) : null}
+                          </div>
+                          <p className="mt-1 text-xs text-faint">
+                            {tier.standardPriceUsd && deadline ? (
+                              <>
+                                Early-bird price until <time dateTime={deadline}>{formatDate(deadline)}</time>
+                                {" · "}
+                                {formatUsd(tier.standardPriceUsd)} after that
+                              </>
+                            ) : (
+                              "Fees included. Confirm the amount on the PayPal page before paying."
+                            )}
+                          </p>
                         </div>
                       ) : null}
-                      <div className={cn("flex flex-wrap items-baseline gap-3", tier.priceUsd ? "mt-2" : "mt-6")}>
-                        <p className={cn("font-bold tabular", tier.priceUsd ? "text-xl" : "text-3xl")}>
-                          {priceLabel(tier.priceInr)}
+                      <div className={cn(usd ? INDIA : "", "mt-6")}>
+                        <div className="flex flex-wrap items-baseline gap-3">
+                          <p className="text-3xl font-bold tabular">{priceLabel(tier.priceInr)}</p>
+                          {/* the old price is struck through, so the saving is
+                              checkable rather than asserted */}
+                          {tier.standardPriceInr && tier.priceInr ? (
+                            <>
+                              <p className="text-lg text-faint line-through tabular">{priceLabel(tier.standardPriceInr)}</p>
+                              <Badge tone="ok">Save {priceLabel(tier.standardPriceInr - tier.priceInr)}</Badge>
+                            </>
+                          ) : null}
+                        </div>
+                        <p className="mt-1 text-xs text-faint">
+                          {tier.standardPriceInr && deadline ? (
+                            <>
+                              Early-bird price until <time dateTime={deadline}>{formatDate(deadline)}</time>
+                              {" · "}
+                              {priceLabel(tier.standardPriceInr)} after that
+                            </>
+                          ) : tier.standardPriceInr ? (
+                            <>Early-bird price · {priceLabel(tier.standardPriceInr)} once the early-bird seats are gone.</>
+                          ) : (
+                            "Confirm the amount on the Razorpay page before paying."
+                          )}
                         </p>
-                        {/* the old price is struck through, so the saving is
-                            checkable rather than asserted */}
-                        {tier.standardPriceInr && tier.priceInr ? (
-                          <p className="text-lg text-faint line-through tabular">
-                            {priceLabel(tier.standardPriceInr)}
-                          </p>
-                        ) : null}
-                        {tier.standardPriceInr && tier.priceInr && !tier.priceUsd ? (
-                          <Badge tone="ok">
-                            Save {priceLabel(tier.standardPriceInr - tier.priceInr)}
-                          </Badge>
-                        ) : null}
                       </div>
-                      {tier.standardPriceInr && deadline ? (
-                        <p className="mt-1 text-xs text-faint">
-                          Early-bird price until{" "}
-                          <time dateTime={deadline}>{formatDate(deadline)}</time>
-                          {" · "}
-                          {priceLabel(tier.standardPriceInr)} after that
-                        </p>
-                      ) : tier.standardPriceInr ? (
-                        <p className="mt-1 text-xs text-faint">
-                          Early-bird price · {priceLabel(tier.standardPriceInr)} once the
-                          early-bird seats are gone.
-                        </p>
-                      ) : (
-                        <p className="mt-1 text-xs text-faint">
-                          Confirm the amount on the Razorpay page before paying.
-                        </p>
-                      )}
 
                       <div className="mt-auto pt-6">
                         {tier.href ? (
-                          <ButtonLink href={tier.href} external size="lg" className="w-full">
+                          <ButtonLink href={tier.href} external size="lg" className={cn("w-full", payPal && INDIA)}>
                             Register as {tier.label}
                           </ButtonLink>
                         ) : (
@@ -611,29 +636,21 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             </p>
                           </>
                         )}
-                        {tier.paypalHref && tier.paypalUsd ? (
-                          <div className="mt-4 border-t border-line pt-4">
-                            <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wider text-faint">
-                              Outside India?
-                            </p>
-                            <ButtonLink
-                              href={tier.paypalHref}
-                              external
-                              variant="secondary"
-                              size="lg"
-                              className="w-full"
-                            >
-                              Pay US${tier.paypalUsd.toFixed(2)} with PayPal
+                        {payPal ? (
+                          <div className={cn(ABROAD, !tier.href && "mt-4")}>
+                            <ButtonLink href={payPal} external size="lg" className="w-full">
+                              Pay {formatUsd(tier.paypalUsd!)} with PayPal
                             </ButtonLink>
                             <p className="mt-2 text-center text-xs text-faint">
-                              International card, PayPal or Apple Pay · fees included
+                              International card, PayPal or Apple Pay
                             </p>
                           </div>
                         ) : null}
                       </div>
                     </Card>
                   </Reveal>
-                ))}
+                  );
+                })}
               </div>
 
               {addOnTiers.length ? (
@@ -649,14 +666,18 @@ export default async function WorkshopDetailPage({ params }: Params) {
                           <p className="mt-1 text-sm text-muted">{tier.forWho}</p>
                         </div>
                         <p className="text-2xl font-bold tabular">
-                          {tier.priceInr === null
-                            ? priceLabel(null)
-                            : `+ ${formatInr(tier.priceInr)}`}
+                          {tier.priceInr === null ? (
+                            priceLabel(null)
+                          ) : tier.paypalUsd ? (
+                            <Regional india={`+ ${formatInr(tier.priceInr)}`} abroad={`+ ${formatUsd(tier.paypalUsd)}`} />
+                          ) : (
+                            `+ ${formatInr(tier.priceInr)}`
+                          )}
                         </p>
                         {tier.paypalHref && tier.paypalUsd ? (
-                          <div className="w-full border-t border-line pt-3 text-right">
+                          <div className={cn(ABROAD, "w-full border-t border-line pt-3 text-right")}>
                             <ButtonLink href={tier.paypalHref} external variant="secondary" size="sm">
-                              Outside India? Add for US${tier.paypalUsd.toFixed(2)} with PayPal
+                              Add for {formatUsd(tier.paypalUsd)} with PayPal
                             </ButtonLink>
                           </div>
                         ) : null}
@@ -666,8 +687,12 @@ export default async function WorkshopDetailPage({ params }: Params) {
                 </div>
               ) : null}
 
+              {fromUsd ? <RegionSwitch className="mt-6" /> : null}
+
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-faint">
-                <span>Secure payment by Razorpay</span>
+                <span>
+                  Secure payment by <Regional india="Razorpay" abroad="PayPal" />
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>Opens in a new tab</span>
                 <span aria-hidden="true">·</span>

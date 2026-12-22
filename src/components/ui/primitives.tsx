@@ -68,7 +68,7 @@ export function SectionHead({
 }: {
   eyebrow?: string;
   title: string;
-  lead?: string;
+  lead?: ReactNode;
   align?: "left" | "center";
   /** `h1` for the heading that titles the page; every page needs exactly one. */
   as?: "h1" | "h2";

@@ -42,6 +42,9 @@ export const formatInr = (amount: number) =>
     maximumFractionDigits: 0,
   }).format(amount);
 
+/** US$34.99, or US$35 for a whole number. */
+export const formatUsd = (amount: number) => `US$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+
 /** "Pricing on the registration page" is honest; a made-up number is not. */
 export const priceLabel = (amount: number | null) =>
   amount === null ? "Pricing on registration" : formatInr(amount);

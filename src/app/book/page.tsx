@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { asset } from "@/lib/paths";
 import { Badge, ButtonLink, Card, Container, Section, SectionHead } from "@/components/ui/primitives";
+import { ABROAD, INDIA, Regional } from "@/components/ui/Regional";
+import { RegionSwitch } from "@/components/ui/RegionSwitch";
 
 /*
  * Electronics 101 – Signals & Systems, complete book (user, 2026-12-12: "₹249 launch offer, then ₹499").
@@ -18,11 +21,11 @@ const OFFER_UNTIL = "31 Dec";
 export const metadata: Metadata = {
   title: "Signals & Systems book for GATE EC / EE / IN",
   description:
-    "Electronics 101 – Signals & Systems: the complete book, 20 chapters, about 600 pages of plain-language notes with step-by-step derivations and solved GATE problems. Launch offer ₹249. Free chapter 1.",
+    "Electronics 101 – Signals & Systems: the complete book, 20 chapters, about 600 pages of plain-language notes with step-by-step derivations and solved GATE problems. Free chapter 1.",
   alternates: { canonical: "/book" },
   openGraph: {
     title: "Electronics 101 – Signals & Systems · out now",
-    description: "The complete book for GATE EC / EE / IN and ESE: 20 chapters, about 600 pages. Launch offer ₹249. Free chapter 1.",
+    description: "The complete book for GATE EC / EE / IN and ESE: 20 chapters, about 600 pages. Free chapter 1.",
     images: [{ url: "/images/book/cover.jpg", width: 720, height: 1019, alt: "Signals and Systems book cover" }],
   },
 };
@@ -51,11 +54,14 @@ const CHAPTERS = [
 ];
 const HALF = Math.ceil(CHAPTERS.length / 2);
 
-const STEPS = [
+const STEPS: { when: string; what: ReactNode }[] = [
   { when: "Complete", what: "All 20 chapters, about 600 pages, from the basics to the FFT." },
-  { when: "Launch offer", what: `₹249 until ${OFFER_UNTIL}. Regular price ₹499 after that.` },
+  {
+    when: "Price",
+    what: <Regional india={`Launch offer ₹249 until ${OFFER_UNTIL}. Regular price ₹499 after that.`} abroad="US$12.99 through PayPal." />,
+  },
   { when: "Your copy", what: "A PDF emailed to you, with your name on every page." },
-  { when: "Outside India", what: "US$12.99 through PayPal." },
+  { when: "Free sample", what: "Read chapter 1 free before you buy." },
 ];
 
 const FAQ = [
@@ -77,7 +83,7 @@ const FAQ = [
   },
   {
     q: "I live outside India. How do I pay?",
-    a: "Use the PayPal button (US$12.99). Your copy is emailed to your PayPal email address.",
+    a: "Press 'Paying from another country?' below the price, then use the PayPal button. Your copy is emailed to your PayPal email address.",
   },
   {
     q: "I paid but haven't received it",
@@ -94,7 +100,9 @@ export default function BookPage() {
             <div className="max-w-2xl">
               <div className="flex flex-wrap gap-2">
                 <Badge tone="accent">Out now · complete book</Badge>
-                <Badge tone="warn">Launch offer until {OFFER_UNTIL}</Badge>
+                <span className={INDIA}>
+                  <Badge tone="warn">Launch offer until {OFFER_UNTIL}</Badge>
+                </span>
               </div>
               <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
                 Electronics 101 – <span className="text-accent">Signals &amp; Systems</span>
@@ -108,31 +116,31 @@ export default function BookPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-end gap-x-6 gap-y-3">
-                <div>
+                <div className={INDIA}>
                   <p className="text-sm text-muted">Launch offer</p>
                   <p className="text-5xl font-bold tracking-tight text-accent">₹249</p>
                 </div>
-                <p className="pb-2 text-muted">
+                <p className={`${ABROAD} text-5xl font-bold tracking-tight text-accent`}>US$12.99</p>
+                <p className={`${INDIA} pb-2 text-muted`}>
                   <span className="line-through">₹499</span> regular price after {OFFER_UNTIL}
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <ButtonLink href={BUY_URL} external size="lg">
+                <ButtonLink href={BUY_URL} external size="lg" className={INDIA}>
                   Buy for ₹249
+                </ButtonLink>
+                <ButtonLink href={PAYPAL_URL} external size="lg" className={ABROAD}>
+                  Buy with PayPal for US$12.99
                 </ButtonLink>
                 <ButtonLink href={asset("/downloads/signals-and-systems-chapter-1-free.pdf")!} external variant="secondary" size="lg">
                   Read chapter 1 free (PDF)
                 </ButtonLink>
               </div>
               <p className="mt-4 text-sm text-muted">
-                Digital PDF with your personal watermark · UPI, cards and net banking through Razorpay
+                Digital PDF with your personal watermark ·{" "}
+                <Regional india="UPI, cards and net banking through Razorpay" abroad="International cards and PayPal" />
               </p>
-              <p className="mt-2 text-sm">
-                Outside India?{" "}
-                <a href={PAYPAL_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline">
-                  Buy with PayPal for US$12.99
-                </a>
-              </p>
+              <RegionSwitch className="mt-2" />
             </div>
 
             <Image
@@ -225,14 +233,16 @@ export default function BookPage() {
             ))}
           </dl>
           <Card className="mt-12 p-8 text-center">
-            <p className="text-2xl font-bold">₹249 launch offer · complete book</p>
-            <p className="mt-2 text-muted">20 chapters · about 600 pages · ₹499 after {OFFER_UNTIL}</p>
+            <p className="text-2xl font-bold">
+              <Regional india="₹249 launch offer" abroad="US$12.99" /> · complete book
+            </p>
+            <p className="mt-2 text-muted">20 chapters · about 600 pages<span className={INDIA}> · ₹499 after {OFFER_UNTIL}</span></p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <ButtonLink href={BUY_URL} external size="lg">
+              <ButtonLink href={BUY_URL} external size="lg" className={INDIA}>
                 Buy now
               </ButtonLink>
-              <ButtonLink href={PAYPAL_URL} external variant="secondary" size="lg">
-                PayPal · US$12.99
+              <ButtonLink href={PAYPAL_URL} external size="lg" className={ABROAD}>
+                Buy with PayPal
               </ButtonLink>
             </div>
           </Card>

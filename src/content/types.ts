@@ -114,7 +114,7 @@ export type RegistrationTier = {
   priceInr: number | null;
   /** What this seat costs once the early-bird deadline passes. */
   standardPriceInr?: number | null;
-  /** The same seat for international participants, in US dollars. Shown beside the ₹ price. */
+  /** The same seat for international participants, in US dollars. Defaults to `paypalUsd`. Shown outside India instead of the ₹ price. */
   priceUsd?: number;
   standardPriceUsd?: number;
   /**
@@ -125,8 +125,8 @@ export type RegistrationTier = {
   href?: string | null;
   /**
    * PayPal payment link for buyers outside India, priced in USD with PayPal's
-   * international fees and conversion added (2026-12-04). The card shows it as
-   * a second, quieter button only when both this and `paypalUsd` are set.
+   * international fees and conversion added (2026-12-04). Outside India it
+   * replaces the Razorpay button when both this and `paypalUsd` are set.
    */
   paypalHref?: string | null;
   paypalUsd?: number | null;

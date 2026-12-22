@@ -127,6 +127,12 @@
   }
 }
 
+/* Prices by location: see components/ui/Regional.tsx. */
+:root[data-region="in"] .region-abroad,
+:root[data-region="abroad"] .region-india {
+  display: none !important;
+}
+
 @layer utilities {
   /* numbers in tables and stat rows line up */
   .tabular {

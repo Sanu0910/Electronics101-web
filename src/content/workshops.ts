@@ -475,6 +475,12 @@ export const workshops: Workshop[] = [
 
 export const getWorkshop = (slug: string) => workshops.find((w) => w.slug === slug);
 
+/** The lowest US$ seat price that can be paid, or null. The ₹ headline is `priceInr`. */
+export const lowestUsd = (w: Workshop) => {
+  const usd = (w.tiers ?? []).flatMap((t) => (!t.addOn && t.paypalHref && t.paypalUsd ? [t.paypalUsd] : []));
+  return usd.length ? Math.min(...usd) : null;
+};
+
 /** Soonest first, past events dropped. */
 export const upcomingWorkshops = (now = new Date()) =>
   workshops
