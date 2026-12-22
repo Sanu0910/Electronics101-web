@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { series, teachingAreas } from "@/content/series";
 import { upcomingWorkshops } from "@/content/workshops";
+import type { Workshop } from "@/content/types";
+import { Until } from "@/components/ui/Until";
 import { courses } from "@/content/courses";
 import { differentiators, publishedTestimonials } from "@/content/misc";
 import { socials } from "@/config/site";
@@ -20,9 +22,62 @@ import { TestimonialCarousel } from "@/components/home/TestimonialCarousel";
 import { Countdown } from "@/components/home/Countdown";
 import { SafeImage } from "@/components/ui/SafeImage";
 
+/** The first workshop large, the next two beside it. */
+const events = (list: Workshop[]) => {
+  const featuredWorkshop = list[0];
+  return featuredWorkshop ? (
+    <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
+      <Card className="overflow-hidden">
+        <div className="grid gap-0 sm:grid-cols-2">
+          {featuredWorkshop.image ? (
+            <div className="relative min-h-52 bg-subtle">
+              <SafeImage
+                src={featuredWorkshop.image}
+                sizes="(max-width: 640px) 100vw, 30vw"
+              />
+            </div>
+          ) : null}
+          <div className="p-6">
+            <Badge tone="ok">{featuredWorkshop.status}</Badge>
+            <h3 className="mt-3 text-2xl font-bold">{featuredWorkshop.title}</h3>
+            <p className="mt-2 text-sm text-muted">{featuredWorkshop.summary}</p>
+            {featuredWorkshop.timeTba ? null : (
+              <Countdown iso={featuredWorkshop.startsAt} className="mt-5" />
+            )}
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href={`/workshops/${featuredWorkshop.slug}`}>
+                View Details
+              </ButtonLink>
+              <ButtonLink
+                href={`/workshops/${featuredWorkshop.slug}#register`}
+                variant="secondary"
+              >
+                Register Now
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <div className="grid gap-6">
+        {list.slice(1, 3).map((w) => (
+          <WorkshopCard key={w.slug} item={w} />
+        ))}
+      </div>
+    </div>
+  ) : (
+    <div className="mt-12">
+      <EmptyState
+        title="No scheduled events right now"
+        body="New workshops are announced here first. The series and study material are available meanwhile."
+        action={<ButtonLink href="/series">Browse the Series</ButtonLink>}
+      />
+    </div>
+  );
+};
+
 export default function HomePage() {
   const next = upcomingWorkshops();
-  const featuredWorkshop = next[0];
 
   return (
     <>
@@ -133,55 +188,9 @@ export default function HomePage() {
             lead="Small cohorts, hands-on, with the model files and material to keep."
           />
 
-          {featuredWorkshop ? (
-            <div className="mt-12 grid gap-6 lg:grid-cols-[1.15fr_1fr]">
-              <Card className="overflow-hidden">
-                <div className="grid gap-0 sm:grid-cols-2">
-                  {featuredWorkshop.image ? (
-                    <div className="relative min-h-52 bg-subtle">
-                      <SafeImage
-                        src={featuredWorkshop.image}
-                        sizes="(max-width: 640px) 100vw, 30vw"
-                      />
-                    </div>
-                  ) : null}
-                  <div className="p-6">
-                    <Badge tone="ok">{featuredWorkshop.status}</Badge>
-                    <h3 className="mt-3 text-2xl font-bold">{featuredWorkshop.title}</h3>
-                    <p className="mt-2 text-sm text-muted">{featuredWorkshop.summary}</p>
-                    {featuredWorkshop.timeTba ? null : (
-                      <Countdown iso={featuredWorkshop.startsAt} className="mt-5" />
-                    )}
-                    <div className="mt-6 flex flex-wrap gap-3">
-                      <ButtonLink href={`/workshops/${featuredWorkshop.slug}`}>
-                        View Details
-                      </ButtonLink>
-                      <ButtonLink
-                        href={`/workshops/${featuredWorkshop.slug}#register`}
-                        variant="secondary"
-                      >
-                        Register Now
-                      </ButtonLink>
-                    </div>
-                  </div>
-                </div>
-              </Card>
-
-              <div className="grid gap-6">
-                {next.slice(1, 3).map((w) => (
-                  <WorkshopCard key={w.slug} item={w} />
-                ))}
-              </div>
-            </div>
-          ) : (
-            <div className="mt-12">
-              <EmptyState
-                title="No scheduled events right now"
-                body="New workshops are announced here first. The series and study material are available meanwhile."
-                action={<ButtonLink href="/series">Browse the Series</ButtonLink>}
-              />
-            </div>
-          )}
+          <Until day={next.find((w) => w.closedFrom)?.closedFrom} after={events(next.filter((w) => !w.closedFrom))}>
+            {events(next)}
+          </Until>
         </Container>
       </Section>
 

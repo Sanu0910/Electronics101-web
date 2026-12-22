@@ -8,6 +8,23 @@ import {
   ButtonLink,
 } from "@/components/ui/primitives";
 import { WorkshopCard } from "@/components/cards";
+import { Until } from "@/components/ui/Until";
+import type { Workshop } from "@/content/types";
+
+const grid = (list: Workshop[]) =>
+  list.length ? (
+    <div className="grid gap-6 lg:grid-cols-2">
+      {list.map((w) => (
+        <WorkshopCard key={w.slug} item={w} />
+      ))}
+    </div>
+  ) : (
+    <EmptyState
+      title="No workshops scheduled right now"
+      body="New dates are announced here and on the community channels first."
+      action={<ButtonLink href="/workshops/interest">Choose the next one</ButtonLink>}
+    />
+  );
 
 export const metadata: Metadata = {
   title: "Live Workshops",
@@ -38,19 +55,16 @@ export default function WorkshopsPage() {
             Upcoming
           </h2>
           <div className="mt-8">
-            {upcoming.length ? (
-              <div className="grid gap-6 lg:grid-cols-2">
-                {upcoming.map((w) => (
-                  <WorkshopCard key={w.slug} item={w} />
-                ))}
-              </div>
-            ) : (
-              <EmptyState
-                title="No workshops scheduled right now"
-                body="New dates are announced here and on the community channels first."
-                action={<ButtonLink href="/contact">Ask about the next one</ButtonLink>}
-              />
-            )}
+            <Until day={upcoming.find((w) => w.closedFrom)?.closedFrom} after={grid(upcoming.filter((w) => !w.closedFrom))}>
+              {grid(upcoming)}
+            </Until>
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-6 rounded-2xl border border-accent/40 bg-accent/5 p-6">
+            <div>
+              <h2 className="text-xl font-bold">Which workshop do you want next?</h2>
+              <p className="mt-1 text-sm text-muted">Choose from six planned topics. There is nothing to pay.</p>
+            </div>
+            <ButtonLink href="/workshops/interest">Tell us your choice</ButtonLink>
           </div>
         </Container>
       </Section>

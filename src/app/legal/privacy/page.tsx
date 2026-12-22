@@ -30,6 +30,12 @@ export default function PrivacyPage() {
           You can ask us to delete them.
         </p>
         <p>
+          When you tell us which planned workshops you want: your name, email address, the
+          topics, whether you are a student or a professional, and the time that suits you. We
+          store this with Cloudflare, use it to plan workshops and to email you when a
+          workshop that you selected opens, and delete it automatically after 12 months.
+        </p>
+        <p>
           When you register for a paid programme, payment is handled entirely on the
           payment provider&rsquo;s own page. Card and banking details never reach this
           website and are never stored by {site.name}.

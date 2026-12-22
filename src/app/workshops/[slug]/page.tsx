@@ -19,6 +19,7 @@ import { DayTimeline } from "@/components/workshops/DayTimeline";
 import { cn, formatDate, formatStart, formatInr, formatUsd, priceLabel, jsonLdScript } from "@/lib/utils";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { ABROAD, INDIA, Regional } from "@/components/ui/Regional";
+import { Until } from "@/components/ui/Until";
 import { RegionSwitch } from "@/components/ui/RegionSwitch";
 import { lowestUsd } from "@/content/workshops";
 import { site } from "@/config/site";
@@ -118,6 +119,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                   : item.status === "Registration Soon"
                     ? "https://schema.org/PreOrder"
                     : "https://schema.org/InStock",
+              ...(item.closedFrom ? { availabilityEnds: item.applyBy } : {}),
               url: t.href ?? `${site.url}/workshops/${item.slug}/`,
             })),
         }
@@ -156,7 +158,9 @@ export default async function WorkshopDetailPage({ params }: Params) {
                 className="flex flex-wrap items-center gap-2 animate-rise"
                 style={{ animationDelay: "60ms" }}
               >
-                <Badge tone={item.status === "Open" ? "ok" : "neutral"}>{item.status}</Badge>
+                <Until day={item.closedFrom} after={<Badge>Registration closed</Badge>}>
+                  <Badge tone={item.status === "Open" ? "ok" : "neutral"}>{item.status}</Badge>
+                </Until>
                 <Badge>{item.mode}</Badge>
                 <Badge tone="accent">{item.level}</Badge>
                 {item.placeholder ? <PlaceholderTag /> : null}
@@ -229,6 +233,14 @@ export default async function WorkshopDetailPage({ params }: Params) {
                 className="mt-8 flex flex-wrap items-center gap-4 animate-rise"
                 style={{ animationDelay: "380ms" }}
               >
+                <Until
+                  day={item.closedFrom}
+                  after={
+                    <ButtonLink href="/workshops/interest" size="lg">
+                      Choose the next workshop
+                    </ButtonLink>
+                  }
+                >
                 <ButtonLink href="#register" size="lg">
                   {item.priceInr === null ? (
                     "Reserve a seat"
@@ -241,6 +253,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                     `Reserve a seat — from ${formatInr(item.priceInr)}`
                   )}
                 </ButtonLink>
+                </Until>
                 <ButtonLink href="#curriculum" variant="secondary" size="lg">
                   See curriculum
                 </ButtonLink>
@@ -503,6 +516,21 @@ export default async function WorkshopDetailPage({ params }: Params) {
       {/* ------------------------------------------------------- register */}
       <Section tone={toneAt(optionalSections.length)} id="register">
         <Container wide>
+          <Until
+            day={item.closedFrom}
+            after={
+                <Card className="mt-10 p-8">
+                  <h2 className="text-2xl font-bold">Registration is closed</h2>
+                  <p className="mt-2 max-w-xl text-muted">
+                    This batch is no longer open for new seats. If you already paid, your seat is safe. Tell us which
+                    workshop you want next, and we email you when it opens.
+                  </p>
+                  <ButtonLink href="/workshops/interest" className="mt-6">
+                    Choose the next workshop
+                  </ButtonLink>
+                </Card>
+            }
+          >
           <Reveal>
             <SectionHead
               eyebrow="Registration"
@@ -584,8 +612,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             {tier.standardPriceUsd && deadline ? (
                               <>
                                 Early-bird price until <time dateTime={deadline}>{formatDate(deadline)}</time>
-                                {" · "}
-                                {formatUsd(tier.standardPriceUsd)} after that
+                                {deadlineIsPriceChange ? ` · ${formatUsd(tier.standardPriceUsd)} after that` : ""}
                               </>
                             ) : (
                               "Fees included. Confirm the amount on the PayPal page before paying."
@@ -609,8 +636,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                           {tier.standardPriceInr && deadline ? (
                             <>
                               Early-bird price until <time dateTime={deadline}>{formatDate(deadline)}</time>
-                              {" · "}
-                              {priceLabel(tier.standardPriceInr)} after that
+                              {deadlineIsPriceChange ? ` · ${priceLabel(tier.standardPriceInr)} after that` : ""}
                             </>
                           ) : tier.standardPriceInr ? (
                             <>Early-bird price · {priceLabel(tier.standardPriceInr)} once the early-bird seats are gone.</>
@@ -730,6 +756,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
               </Card>
             </div>
           )}
+          </Until>
         </Container>
       </Section>
 

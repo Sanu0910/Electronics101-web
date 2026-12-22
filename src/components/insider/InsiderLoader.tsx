@@ -9,8 +9,8 @@ const InsiderPopup = dynamic(() => import("./InsiderPopup"), { ssr: false });
 
 /** Seconds on the site before the popup opens. */
 const DELAY_MS = 10_000;
-/** No popup on these pages: the subscribe page itself, the paid/private areas and the career registration. */
-const SKIP = ["/insider", "/recordings", "/survey", "/rf-career-connect"];
+/** No popup on these pages: the subscribe page itself, the paid/private areas, the career registration and the workshop interest form. */
+const SKIP = ["/insider", "/recordings", "/survey", "/rf-career-connect", "/workshops/interest"];
 const SEEN = "e101-insider-seen";
 
 /**

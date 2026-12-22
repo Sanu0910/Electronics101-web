@@ -237,7 +237,10 @@ const antenna101Slot2: Workshop = {
   /* Five 2-hour evening sessions on consecutive days, 7–9 pm IST. */
   startsAt: "2026-12-24T19:00:00+05:30",
   endsAt: "2026-12-28T21:00:00+05:30",
-  earlyBirdUntil: "2026-12-23T23:59:00+05:30",
+  /* Registration closes at the end of 23 Dec (user, 2026-12-22), so the higher student price never applies. */
+  earlyBirdUntil: undefined,
+  applyBy: "2026-12-23T23:59:00+05:30",
+  closedFrom: "2026-12-24",
 };
 
 /* Slot 1 (21–25 Nov 2026) is no longer listed (user, 2026-11-22). Its object

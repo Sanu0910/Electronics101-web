@@ -175,6 +175,8 @@ export type Workshop = Placeholder & {
   endsAt?: string;
   /** Registration closes at this instant — no seat is sold after it. */
   applyBy?: string;
+  /** First day (YYYY-MM-DD, India) on which registration is closed. The browser hides the seats from that day. */
+  closedFrom?: string;
   /**
    * When early-bird pricing ends, for a workshop that keeps selling seats at
    * the standard price afterwards. Kept separate from `applyBy` because

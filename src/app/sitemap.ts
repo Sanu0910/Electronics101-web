@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/courses",
     "/workshops",
+    "/workshops/interest",
     "/book",
     "/series",
     "/study-material",
