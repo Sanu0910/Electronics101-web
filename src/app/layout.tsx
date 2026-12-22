@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BookBanner } from "@/components/layout/BookBanner";
 import { InsiderLoader } from "@/components/insider/InsiderLoader";
 import { site, socials } from "@/config/site";
+import { CAREERS_API } from "@/content/careers";
 import { jsonLdScript } from "@/lib/utils";
 
 /**
@@ -132,8 +133,9 @@ export default function RootLayout({
             "font-src 'self' data:",
             "style-src 'self' 'unsafe-inline'",
             "script-src 'self' 'unsafe-inline'",
-            // the Insider Network sign-up worker (src/components/insider)
-            "connect-src 'self' https://e101-insider.sanuroybhs.workers.dev",
+            // the Insider Network sign-up worker (src/components/insider) and
+            // the RF Career Connect worker (src/components/careers)
+            `connect-src 'self' https://e101-insider.sanuroybhs.workers.dev ${CAREERS_API}`,
             "form-action 'self'",
             "upgrade-insecure-requests",
           ].join("; ")}

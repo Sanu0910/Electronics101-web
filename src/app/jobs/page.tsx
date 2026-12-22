@@ -308,7 +308,11 @@ export default function JobsPage() {
             <p className="mt-8 text-sm text-faint">
               Electronics 101 is not a recruiter and has no connection to these
               employers. These are public postings, shared because they show what
-              the field is asking for.
+              the field is asking for. New graduate? See{" "}
+              <Link href="/rf-career-connect" className="text-accent underline">
+                RF Career Connect
+              </Link>
+              , our free career support.
             </p>
           </Reveal>
         </Container>

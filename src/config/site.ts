@@ -74,6 +74,7 @@ export const footerNav: { title: string; items: NavItem[] }[] = [
       { label: "Mentorship", href: "/mentorship" },
       { label: "Projects", href: "/projects" },
       { label: "RF Jobs", href: "/jobs" },
+      { label: "RF Career Connect (free)", href: "/rf-career-connect" },
       { label: "Contact", href: "/contact" },
     ],
   },
