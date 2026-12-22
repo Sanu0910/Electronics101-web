@@ -1,17 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Badge, Bullets, Card, EmptyState, buttonClass } from "@/components/ui/primitives";
 import { CAREERS_API, vacancies } from "@/content/careers";
 import { formatDate } from "@/lib/utils";
-
-/**
- * Today's date in India as YYYY-MM-DD. The page is built once and served for
- * weeks, so the browser decides which deadlines have passed. During the build
- * the value is empty and every vacancy is in the HTML.
- */
-const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
-const never = () => () => {};
+import { useToday } from "./useToday";
 
 /** Counts the click. It sends the vacancy id only, and a failure changes nothing for the visitor. */
 const countClick = (id: string) => {
@@ -24,7 +16,7 @@ const countClick = (id: string) => {
 };
 
 export function VacancyList() {
-  const day = useSyncExternalStore(never, today, () => "");
+  const day = useToday();
   const open = vacancies.filter((v) => !v.deadline || v.deadline >= day);
 
   if (!open.length) {

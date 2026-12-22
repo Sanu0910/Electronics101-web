@@ -284,7 +284,7 @@ export function RegisterForm() {
             and I understand how Electronics 101 uses my information for RF Career Connect.
           </>,
         )}
-        {consent("updates", "Optional: email me about free career webinars and new vacancies. I can stop these emails at any time.")}
+        {consent("updates", "Optional: email me about free career webinars (with the joining link) and new vacancies. I can stop these emails at any time.")}
       </fieldset>
 
       <div>

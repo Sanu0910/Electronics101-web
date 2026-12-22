@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Bullets, ButtonLink, Card, Container, Section, SectionHead } from "@/components/ui/primitives";
 import { Accordion } from "@/components/ui/Accordion";
 import { VacancyList } from "@/components/careers/VacancyList";
+import { WebinarCard } from "@/components/careers/WebinarCard";
 import { CAREERS_EMAIL, faq, tracks } from "@/content/careers";
 import { site } from "@/config/site";
 
@@ -93,16 +94,7 @@ export default function CareerConnectPage() {
                 />
               </div>
             </div>
-            <Card className="self-start p-6">
-              <h2 className="text-xl font-bold">First career webinar</h2>
-              <p className="mt-3 text-muted">
-                The date is not fixed yet. Register and tell us what you need the most help with. We will use your answers to
-                choose the topic.
-              </p>
-              <ButtonLink href="/rf-career-connect/register" variant="secondary" className="mt-5">
-                Register and suggest a topic
-              </ButtonLink>
-            </Card>
+            <WebinarCard />
           </div>
         </Container>
       </Section>

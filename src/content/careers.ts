@@ -136,6 +136,13 @@ export const vacancies: Vacancy[] = [
   },
 ];
 
+/** Set by the owner on 2026-12-22. `day` is the Indian date: the card changes after it. */
+export const webinar = {
+  day: "2027-01-10",
+  startsAt: "2027-01-10T12:00:00+05:30",
+  label: "Sunday, 10 January 2027, 12 noon IST",
+};
+
 export const faq = [
   {
     q: "Is it really free?",
