@@ -196,6 +196,8 @@ export type Workshop = Placeholder & {
    * promise the cheapest seat things it does not buy.
    */
   includesNote?: string;
+  /** What a buyer must know before the payment page opens, for Razorpay and for PayPal. */
+  paymentNote?: { india: string; abroad: string };
   /** Who the workshop is aimed at, rendered as chips. */
   audience?: string[];
   /** The end-to-end project pipeline, rendered as a flow. */

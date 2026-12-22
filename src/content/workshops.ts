@@ -225,6 +225,9 @@ const antenna101: Workshop = {
 const antenna101Slot2: Workshop = {
   ...antenna101,
   slug: "advanced-antenna-design-em-simulation-slot-2",
+  /* The three Razorpay pages are expired (checked 2026-12-22), so India sees "Enquire to book".
+     When they are active again, delete this line: the links above come back. PayPal works. */
+  tiers: antenna101.tiers?.map((t) => ({ ...t, href: null })),
   title: "Advanced Antenna Design & EM Simulation — Slot 2",
   summary:
     "The Christmas-week batch: five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FI-BI hybrid analysis and SBR+.",
@@ -379,9 +382,13 @@ const airfJan: Workshop = {
   durationLabel: "2 days · timings to be announced",
   endsAt: "2027-01-03T17:00:00+05:30",
   earlyBirdUntil: "2026-12-26T23:59:00+05:30",
-  /* The December payment links must not carry over: no January links yet. */
-  tiers: airfDec.tiers?.map((t) => ({ ...t, href: null })),
-  status: "Registration Soon",
+  /* Same payment links as December (user, 2026-12-22): the Razorpay pages have a slot list with
+     2–3 Jan. The PayPal pages still name the December dates, so the note explains it. */
+  paymentNote: {
+    india: "On the Razorpay page, choose \"Slot 2 (2-3 JAN 2027)\" as your time slot.",
+    abroad: "The PayPal page shows the December dates. If you pay from this page, your seat is for 2–3 January 2027.",
+  },
+  status: "Open",
   /* The December seat count is not the January one. */
   seats: undefined,
   seatsLeft: undefined,

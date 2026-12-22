@@ -537,6 +537,11 @@ export default async function WorkshopDetailPage({ params }: Params) {
 
           {seatTiers.length ? (
             <>
+              {item.paymentNote ? (
+                <p className="mt-8 rounded-2xl border border-accent/40 bg-accent/5 p-5 font-medium">
+                  <Regional india={item.paymentNote.india} abroad={item.paymentNote.abroad} />
+                </p>
+              ) : null}
               <div
                 className={cn(
                   "mt-10 grid gap-6",
@@ -621,7 +626,7 @@ export default async function WorkshopDetailPage({ params }: Params) {
                             Register as {tier.label}
                           </ButtonLink>
                         ) : (
-                          <>
+                          <div className={payPal ? INDIA : undefined}>
                             <ButtonLink
                               href="/contact"
                               variant="secondary"
@@ -634,10 +639,10 @@ export default async function WorkshopDetailPage({ params }: Params) {
                               Payment link opening shortly — enquire and it is sent to
                               you directly.
                             </p>
-                          </>
+                          </div>
                         )}
                         {payPal ? (
-                          <div className={cn(ABROAD, !tier.href && "mt-4")}>
+                          <div className={ABROAD}>
                             <ButtonLink href={payPal} external size="lg" className="w-full">
                               Pay {formatUsd(tier.paypalUsd!)} with PayPal
                             </ButtonLink>
