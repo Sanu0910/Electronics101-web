@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Field, inputClass } from "./Field";
 import { Button } from "@/components/ui/primitives";
+import { site } from "@/config/site";
+import { CAREERS_API } from "@/content/careers";
 
 const CATEGORIES = [
   "General enquiry",
@@ -19,15 +21,20 @@ type Errors = Partial<Record<"name" | "email" | "category" | "message", string>>
 /**
  * The enquiry form.
  *
- * NO BACKEND YET — submitting stores nothing and sends nothing. That is
- * stated to the user on success rather than faking a confirmation, because a
- * form that silently swallows an enquiry is worse than no form. Wiring it to
- * an API route or a form service is a single change to `submit()`.
+ * The careers worker (infrastructure/new-services/careers) emails each message
+ * to the contact inbox and stores nothing. If it fails, the visitor is told and
+ * their text stays in the form. CATEGORIES must match the worker's list.
  */
 export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [problem, setProblem] = useState("");
+  // When the form appeared: the worker treats a form sent in under 3 s as a bot.
+  const shownAt = useRef(0);
+  useEffect(() => {
+    shownAt.current = Date.now();
+  }, [sent]);
 
   const validate = (data: FormData): Errors => {
     const next: Errors = {};
@@ -53,6 +60,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
     const data = new FormData(form);
     const found = validate(data);
     setErrors(found);
+    setProblem("");
 
     if (Object.keys(found).length) {
       // move focus to the first problem rather than leaving the user hunting
@@ -62,11 +70,34 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
     }
 
     setSending(true);
-    // TODO: POST to /api/contact once a backend or form service is connected.
-    await new Promise((r) => setTimeout(r, 600));
-    setSending(false);
-    setSent(true);
-    form.reset();
+    const text = (key: string) => String(data.get(key) ?? "").trim();
+    try {
+      const r = await fetch(`${CAREERS_API}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: text("name"),
+          email: text("email"),
+          whatsapp: text("whatsapp"),
+          category: text("category"),
+          topic: text("topic"),
+          message: text("message"),
+          hp: text("website"),
+          ms: Date.now() - shownAt.current,
+        }),
+      });
+      const answer = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: Errors };
+      if (r.ok && answer.ok) {
+        setSent(true);
+      } else {
+        setErrors(answer.errors ?? {});
+        setProblem(answer.error ?? `We could not send your message. Email us at ${site.email}.`);
+      }
+    } catch {
+      setProblem(`We could not reach the server. Your message is still here. Try again, or email us at ${site.email}.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent) {
@@ -76,11 +107,10 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
         aria-live="polite"
         className="rounded-2xl border border-accent/40 bg-accent/10 p-8"
       >
-        <h2 className="text-xl font-bold">Thank you — your details were validated</h2>
+        <h2 className="text-xl font-bold">Thank you. Your message is sent.</h2>
         <p className="mt-3 text-muted">
-          One honest caveat: this form is not connected to a mailbox yet, so
-          nothing has actually been sent. Until it is wired up, please reach out
-          through the community channels listed in the footer.
+          A person reads it and replies to your email address within two working
+          days.
         </p>
         <Button variant="secondary" className="mt-6" onClick={() => setSent(false)}>
           Write Another
@@ -90,7 +120,7 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="space-y-6">
+    <form onSubmit={submit} noValidate className="relative space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name" required error={errors.name}>
           <input
@@ -165,12 +195,21 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
           id="message"
           name="message"
           rows={6}
+          maxLength={5000}
           placeholder="Describe the problem rather than the solution…"
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : "message-hint"}
           className={inputClass(Boolean(errors.message))}
         />
       </Field>
+
+      {/* Honeypot: hidden from people and screen readers; bots fill it. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Website
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
 
       {defaultTopic ? (
         <input type="hidden" name="topic" value={defaultTopic} />
@@ -185,6 +224,9 @@ export function ContactForm({ defaultTopic }: { defaultTopic?: string }) {
           Expect a reply within two working days.
         </p>
       </div>
+      <p role="alert" className="text-sm font-medium text-stop-400">
+        {problem}
+      </p>
     </form>
   );
 }

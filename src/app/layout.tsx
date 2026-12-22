@@ -134,7 +134,7 @@ export default function RootLayout({
             "style-src 'self' 'unsafe-inline'",
             "script-src 'self' 'unsafe-inline'",
             // the Insider Network sign-up worker (src/components/insider) and
-            // the RF Career Connect worker (src/components/careers)
+            // the RF Career Connect worker (src/components/careers, contact form)
             `connect-src 'self' https://e101-insider.sanuroybhs.workers.dev ${CAREERS_API}`,
             "form-action 'self'",
             "upgrade-insecure-requests",

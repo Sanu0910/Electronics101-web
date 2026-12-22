@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="19 December 2026"
+      updated="22 December 2026"
       intro="What is collected, why, and what happens to it."
     >
       <Clause heading="What is collected">
@@ -81,8 +81,8 @@ export default function PrivacyPage() {
         <p>
           Personal data is not sold. It is shared only with the service providers
           needed to run a programme — for example the payment provider and the
-          platform a live session runs on — and, for email updates, Brevo and
-          Cloudflare.
+          platform a live session runs on — and, for email updates, the contact
+          form and RF Career Connect, Brevo and Cloudflare.
         </p>
       </Clause>
 
