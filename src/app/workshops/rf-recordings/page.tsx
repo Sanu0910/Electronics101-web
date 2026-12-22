@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Badge, Bullets, ButtonLink, Card, Container, Section, SectionHead } from "@/components/ui/primitives";
+import { Badge, Bullets, Container, Section, SectionHead } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/Reveal";
+import { BuyOptions } from "./BuyOptions";
 
 /*
  * Recordings of the RF & Microwave Antenna Design workshop (5–6 Dec 2026), on sale from 2026-12-08.
@@ -36,23 +37,6 @@ const included = [
   "Handout PDFs and slides",
   "Access link emailed within 24 hours of payment",
 ];
-
-const tiers = [
-  {
-    label: "Student",
-    forWho: "Currently enrolled students. We may ask for a student ID or college email.",
-    inr: "₹299",
-    href: "https://rzp.io/rzp/sUbVU6Af",
-  },
-  {
-    label: "Professional",
-    forWho: "Working engineers, researchers and faculty.",
-    inr: "₹699",
-    href: "https://rzp.io/rzp/EQjbPP8r",
-  },
-];
-
-const PAYPAL = "https://www.paypal.com/ncp/payment/G6FFA55SFQR5G";
 
 const terms = [
   "This is a digital product. The access link goes to the email you enter, so check it carefully.",
@@ -106,34 +90,7 @@ export default function RfRecordingsPage() {
       <Section tone="subtle" id="buy">
         <Container>
           <SectionHead eyebrow="Get the recordings" title="Choose your access" lead="Only 50 seats. One price per option, files included." />
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {tiers.map((t) => (
-              <Reveal key={t.label}>
-                <Card className="flex h-full flex-col p-6">
-                  <h3 className="text-xl font-bold">{t.label}</h3>
-                  <p className="mt-1 text-sm text-muted">{t.forWho}</p>
-                  <p className="mt-6 text-3xl font-bold tabular">{t.inr}</p>
-                  <p className="mt-1 text-xs text-faint">Recordings + files · India (Razorpay)</p>
-                  <div className="mt-auto pt-6">
-                    <ButtonLink href={t.href} external size="lg" className="w-full">
-                      Buy as {t.label}
-                    </ButtonLink>
-                  </div>
-                </Card>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <Card className="mt-6 flex flex-col items-start gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h3 className="text-xl font-bold">Outside India</h3>
-                <p className="mt-1 text-sm text-muted">US$24 · recordings + files · card, PayPal or Apple Pay</p>
-              </div>
-              <ButtonLink href={PAYPAL} external variant="secondary" size="lg">
-                Pay US$24.00 with PayPal
-              </ButtonLink>
-            </Card>
-          </Reveal>
+          <BuyOptions />
         </Container>
       </Section>
 
