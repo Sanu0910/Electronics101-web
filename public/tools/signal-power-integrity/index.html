@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal &amp; Power Integrity Calculator: Eye, Crosstalk, PDN | Electronics 101</title>
+<meta name="description" content="Free signal and power integrity tool: single-ended and differential trace impedance, reflections, eye diagram, crosstalk, PDN target impedance and DC voltage drop.">
+<link rel="canonical" href="https://electronics101.online/tools/signal-power-integrity/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="Signal &amp; Power Integrity Calculator: Eye, Crosstalk, PDN | Electronics 101">
+<meta property="og:description" content="Free signal and power integrity tool: single-ended and differential trace impedance, reflections, eye diagram, crosstalk, PDN target impedance and DC voltage drop.">
+<meta property="og:url" content="https://electronics101.online/tools/signal-power-integrity/">
+<meta property="og:image" content="https://electronics101.online/images/tools/signal-power-integrity.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Signal and Power Integrity Calculator","url":"https://electronics101.online/tools/signal-power-integrity/","description":"Free signal and power integrity tool: single-ended and differential trace impedance, reflections, eye diagram, crosstalk, PDN target impedance and DC voltage drop.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Microstrip and stripline impedance from a 2D field solver","Differential, common, even and odd mode impedance","Step response and termination","PRBS eye diagram with line loss","Near-end and far-end crosstalk","Target impedance and decoupling capacitor selection","DC drop, trace current and via calculator"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"Signal and Power Integrity Calculator","item":"https://electronics101.online/tools/signal-power-integrity/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good eye height?","acceptedAnswer":{"@type":"Answer","text":"The receiver data sheet gives the minimum eye height and eye width. If you have no data sheet, 50 % of the swing is a comfortable value for a link without equalisation."}},{"@type":"Question","name":"What gap do I need between two traces?","acceptedAnswer":{"@type":"Answer","text":"A common start is a gap of three times the height above the ground plane. Then use the crosstalk part to examine the value for your rise time and coupled length. A smaller height above the plane also decreases crosstalk."}},{"@type":"Question","name":"Why does my differential impedance decrease when I move the traces together?","acceptedAnswer":{"@type":"Answer","text":"The two traces have opposite voltages. When the gap is smaller, the capacitance between them is higher, so the odd-mode impedance decreases. Make the traces narrower to correct the impedance."}},{"@type":"Question","name":"How many decoupling capacitors do I need?","acceptedAnswer":{"@type":"Answer","text":"The number depends on the target impedance, the frequency range and the mounting inductance. Enter the supply voltage, ripple and current step. Then select “Suggest capacitors”. The result is a start point and not always the lowest-cost set."}},{"@type":"Question","name":"Can this tool replace HFSS, SIwave or HyperLynx?","acceptedAnswer":{"@type":"Answer","text":"No. Those programs examine the full board layout. This tool is for early decisions, for learning and for a fast check of a stackup."}},{"@type":"Question","name":"Which frequency is important for a data rate?","acceptedAnswer":{"@type":"Answer","text":"For NRZ data, the Nyquist frequency is half of the data rate. For example, 10 Gb/s has a Nyquist frequency of 5 GHz. The line loss at this frequency is a good first measure of a link."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/" aria-current="page">Signal &amp; power integrity</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../antenna-calculator/">Antennas</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>Signal and Power Integrity Calculator</h1><p>Examine a high-speed trace and its power supply before you build the board: impedance, reflections, eye diagram, crosstalk, decoupling and voltage drop.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div id="tabs" class="tabs" aria-label="Analysis"></div>
+  <div class="work">
+    <div class="stack">
+      <section class="panel" data-form="f-stack" aria-label="Trace"><h2>Trace and board</h2><div id="f-stack"></div></section>
+      <section class="panel" data-form="f-goal" aria-label="Target"><h2>Target</h2><div id="f-goal"></div><p><button class="btn pri" id="solve" type="button">Find the width</button></p></section>
+      <section class="panel" data-form="f-chan" aria-label="Link" hidden><h2>Driver and receiver</h2><div id="f-chan"></div></section>
+      <section class="panel" data-form="f-xt" aria-label="Crosstalk" hidden><h2>Coupled traces</h2><div id="f-xt"></div></section>
+      <section class="panel" data-form="f-pdn" aria-label="Power network" hidden><h2>Supply and load</h2><div id="f-pdn"></div></section>
+      <section class="panel" data-form="f-dc" aria-label="DC" hidden><h2>Current and copper</h2><div id="f-dc"></div></section>
+    </div>
+    <div>
+      <div id="pane-impedance" class="stack">
+        <div id="b-imp" class="big"></div><div id="m-imp" class="msg" hidden></div>
+        <section class="panel"><h2>Cross-section, drawn to scale</h2><figure id="xs"></figure></section>
+        <div class="two"><section class="panel"><h2>Impedance and trace width</h2><figure id="c-w"></figure></section><section class="panel"><h2>Line data</h2><dl id="r-imp" class="rows"></dl></section></div>
+      </div>
+      <div id="pane-channel" class="stack" hidden>
+        <div id="b-chan" class="big"></div><div id="m-chan" class="msg" hidden></div>
+        <section class="panel"><h2>Eye diagram at the receiver, PRBS7 data</h2><figure class="fig"><canvas id="eye" role="img" aria-label="Eye diagram"></canvas></figure><p class="cap">The cross shows the eye height and the eye width. The model includes line loss and reflections. It does not include jitter, noise or equalisation.</p></section>
+        <section class="panel"><h2>One rising edge</h2><figure id="c-step"></figure></section>
+        <div class="two"><section class="panel"><h2>Loss of the line</h2><figure id="c-il"></figure></section><section class="panel"><h2>Details</h2><dl id="r-chan" class="rows"></dl><p class="cap">For a differential pair, all voltages are for one trace of the pair.</p></section></div>
+      </div>
+      <div id="pane-crosstalk" class="stack" hidden>
+        <div id="b-xt" class="big"></div><div id="m-xt" class="msg" hidden></div>
+        <section class="panel"><h2>Crosstalk and trace gap</h2><figure id="c-xt"></figure></section>
+        <section class="panel"><h2>Cross-section, both traces at the same voltage</h2><figure id="xs2"></figure></section>
+        <section class="panel"><h2>Details</h2><dl id="r-xt" class="rows"></dl><p class="cap">Both traces have matched terminations. The weak-coupling equations are accurate when the near-end value is below about 10 %.</p></section>
+      </div>
+      <div id="pane-pdn" class="stack" hidden>
+        <div id="b-pdn" class="big"></div><div id="m-pdn" class="msg" hidden></div>
+        <section class="panel"><h2>Impedance at the load</h2><figure id="c-pdn"></figure><p class="cap">The light area is the frequency range where the board must meet the target.</p></section>
+        <section class="panel"><div class="phead"><h2>Decoupling capacitors</h2><div class="bar"><button class="btn sm" id="add" type="button">Add a row</button><button class="btn sm pri" id="suggest" type="button">Suggest capacitors</button></div></div>
+          <div class="scroll cell"><table><thead><tr><th>Quantity</th><th>C (µF)</th><th>ESR (mΩ)</th><th>ESL (nH)</th><th></th></tr></thead><tbody id="caps"></tbody></table></div>
+          <p class="cap">Use the capacitance at your DC bias. A ceramic capacitor can lose more than half of its value at its rated voltage. The model puts all parts at one point and does not include plane resonance.</p></section>
+      </div>
+      <div id="pane-drop" class="stack" hidden>
+        <div id="b-dc" class="big"></div><div id="m-dc" class="msg" hidden></div>
+        <section class="panel"><h2>Minimum trace width for the current</h2><figure id="c-dc"></figure></section>
+        <section class="panel"><h2>Trace and via details</h2><dl id="r-dc" class="rows"></dl></section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>What this tool does</h2>
+    <p><b>Signal integrity</b> is the quality of a signal at the receiver. Impedance errors, loss and crosstalk decrease that quality. <b>Power integrity</b> is the quality of the supply voltage at the chip. High supply impedance and trace resistance decrease that quality.</p>
+    <p>The tool has five parts. Each part answers one design question.</p>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Question</th><th>Method</th></tr></thead><tbody>
+      <tr><td>Trace impedance</td><td>Is the trace 50 Ω, or is the pair 100 Ω?</td><td>2D electrostatic field solver</td></tr>
+      <tr><td>Reflections and eye</td><td>Does the receiver see a clean signal?</td><td>Lossy line model in the frequency domain, with PRBS7 data</td></tr>
+      <tr><td>Crosstalk</td><td>How near can two traces be?</td><td>Even and odd modes from the field solver</td></tr>
+      <tr><td>Power network</td><td>Do the capacitors keep the ripple small?</td><td>Regulator, capacitors and planes as one circuit</td></tr>
+      <tr><td>DC drop and current</td><td>Is the copper wide enough?</td><td>Copper resistance and IPC-2221</td></tr>
+    </tbody></table></div>
+    <h2>Trace impedance and differential pairs</h2>
+    <p>The solver divides the cross-section into small cells and calculates the electric field. It then finds the capacitance with and without the dielectric. These two values give the impedance.</p>
+    <div class="eq">Z₀ = 1 / (c · √(C · C_air))        εeff = C / C_air
+Zdiff = 2 · Zodd                    Zcom = Zeven / 2</div>
+    <h2>Reflections, termination and rise time</h2>
+    <p>A change of impedance reflects a part of the signal. The reflection is important when the line delay is more than about half of the rise time. A shorter line does not usually need a termination.</p>
+    <div class="eq">Γ = (Z_load − Z₀) / (Z_load + Z₀)
+Longest line without termination ≈ rise time / (2 · delay per unit length)</div>
+    <ul>
+      <li><b>Series termination:</b> put a resistor of Z₀ minus the driver resistance near the driver. It uses no DC power.</li>
+      <li><b>Parallel termination:</b> put a resistor of Z₀ at the receiver. It gives a clean signal along the full line, but it uses DC power and decreases the swing.</li>
+    </ul>
+    <h2>Crosstalk: near end and far end</h2>
+    <p>Near-end crosstalk goes back to the driver end. It stops increasing when the coupled length is more than half of the rise time. Far-end crosstalk increases with length and with faster edges. It is almost zero in stripline, because the field is in one material.</p>
+    <div class="eq">NEXT = ¼ · (Lm/L + Cm/C)
+FEXT = −½ · (Lm/L − Cm/C) · (line delay / rise time)</div>
+    <h2>Power network and target impedance</h2>
+    <p>The supply impedance must be below a target value at all frequencies where the chip changes its current.</p>
+    <div class="eq">Z_target = supply voltage · permitted ripple / current step</div>
+    <p>Example: a 1.0 V supply with ±3 % ripple and a 3 A step needs 10 mΩ or less. Large capacitors work at low frequencies. Small capacitors with low mounting inductance work at high frequencies. Two different capacitor values can make a high peak between their resonances. The chart shows this peak.</p>
+    <h2>Trace width for current</h2>
+    <p>The table gives the minimum width for a 10 °C temperature rise from the IPC-2221 equation. IPC-2152 has newer data, and a plane near the trace decreases the temperature.</p>
+    <div class="scroll"><table><thead><tr><th>Current</th><th class="n">Outer, 1 oz</th><th class="n">Outer, 2 oz</th><th class="n">Inner, 1 oz</th></tr></thead><tbody><tr><td>0.5 A</td><td class="n">0.115 mm</td><td class="n">0.058 mm</td><td class="n">0.300 mm</td></tr><tr><td>1 A</td><td class="n">0.300 mm</td><td class="n">0.150 mm</td><td class="n">0.781 mm</td></tr><tr><td>2 A</td><td class="n">0.781 mm</td><td class="n">0.391 mm</td><td class="n">2.03 mm</td></tr><tr><td>3 A</td><td class="n">1.37 mm</td><td class="n">0.684 mm</td><td class="n">3.56 mm</td></tr><tr><td>5 A</td><td class="n">2.77 mm</td><td class="n">1.38 mm</td><td class="n">7.19 mm</td></tr><tr><td>10 A</td><td class="n">7.19 mm</td><td class="n">3.60 mm</td><td class="n">18.72 mm</td></tr></tbody></table></div>
+    <h2>Limits of the result</h2>
+    <p>This tool examines a uniform cross-section and simple circuits. It does not read a board file. It does not include vias, connectors, packages, plane resonance or equalisation in the signal path. Before production, verify an important link or supply with a 3D or full-board solver, and with a measurement.</p>
+    <h2>Questions</h2>
+    <details><summary>What is a good eye height?</summary><p>The receiver data sheet gives the minimum eye height and eye width. If you have no data sheet, 50 % of the swing is a comfortable value for a link without equalisation.</p></details>
+    <details><summary>What gap do I need between two traces?</summary><p>A common start is a gap of three times the height above the ground plane. Then use the crosstalk part to examine the value for your rise time and coupled length. A smaller height above the plane also decreases crosstalk.</p></details>
+    <details><summary>Why does my differential impedance decrease when I move the traces together?</summary><p>The two traces have opposite voltages. When the gap is smaller, the capacitance between them is higher, so the odd-mode impedance decreases. Make the traces narrower to correct the impedance.</p></details>
+    <details><summary>How many decoupling capacitors do I need?</summary><p>The number depends on the target impedance, the frequency range and the mounting inductance. Enter the supply voltage, ripple and current step. Then select “Suggest capacitors”. The result is a start point and not always the lowest-cost set.</p></details>
+    <details><summary>Can this tool replace HFSS, SIwave or HyperLynx?</summary><p>No. Those programs examine the full board layout. This tool is for early decisions, for learning and for a fast check of a stackup.</p></details>
+    <details><summary>Which frequency is important for a data rate?</summary><p>For NRZ data, the Nyquist frequency is half of the data rate. For example, 10 Gb/s has a Nyquist frequency of 5 GHz. The line loss at this frequency is a good first measure of a link.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/field.js"></script>
+<script src="../assets/xsection.js"></script>
+<script src="../assets/sipi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

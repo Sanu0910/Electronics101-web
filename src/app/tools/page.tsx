@@ -11,9 +11,9 @@ import {
 import { asset } from "@/lib/paths";
 
 export const metadata: Metadata = {
-  title: "Tools",
+  title: "Free RF and PCB Calculators",
   description:
-    "Free browser tools for RF design: a filter designer, an antenna design calculator, a microstrip line designer and an impedance matching and Smith chart lab.",
+    "Free online RF and PCB calculators: microstrip line, signal and power integrity, Smith chart, LC filter and antenna design. No account and nothing to install.",
   alternates: { canonical: "/tools" },
 };
 

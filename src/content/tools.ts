@@ -7,57 +7,73 @@ import type { Tool } from "./types";
  */
 export const tools: Tool[] = [
   {
-    slug: "filter-designer",
-    title: "Filter Designer",
-    summary:
-      "Pick a topology, a response and an order, and get the LC ladder element values with the response plotted — then export the result to your simulator.",
-    domains: ["RF"],
-    features: [
-      "Low-pass · high-pass · band-pass · band-stop",
-      "Butterworth · Chebyshev · Bessel",
-      "Orders 1 to 10",
-      "Response, group delay and Smith chart views",
-      "SPICE · Touchstone .s2p · CSV export",
-    ],
-  },
-  {
-    slug: "antenna-calculator",
-    title: "Antenna Design Calculator",
-    summary:
-      "First-cut dimensions and performance figures for eight antenna types, with the radiation pattern drawn in 2D and 3D.",
-    domains: ["Antenna"],
-    features: [
-      "Microstrip patch · dipole · monopole · Yagi-Uda",
-      "Horn · slot · loop · parabolic reflector",
-      "Interactive 2D and 3D radiation patterns",
-    ],
-  },
-  {
     slug: "microstrip-designer",
-    title: "Microstrip Line Designer",
+    title: "Microstrip Line Calculator",
     summary:
-      "Synthesise a trace width for a target impedance, or analyse a width you already have, on common RF laminates — with a cross-section drawn to scale.",
+      "Find the trace width for an impedance, or the impedance of a trace. The drawing is to scale and shows the computed electric field.",
     domains: ["RF", "PCB"],
     features: [
-      "Synthesis and analysis modes",
-      "Z₀ · effective permittivity · guided wavelength",
-      "Dispersion, phase and group velocity",
-      "Conductor and dielectric loss",
-      "Rogers, Arlon, Taconic and FR4 substrates",
+      "Trace width and impedance, with frequency dispersion",
+      "Conductor, dielectric and roughness loss",
+      "Worst-case impedance from board tolerances",
+      "FR-4, Rogers, Arlon, Taconic, Isola and custom materials",
+      "Millimetre or mil",
+    ],
+  },
+  {
+    slug: "signal-power-integrity",
+    title: "Signal and Power Integrity Calculator",
+    summary:
+      "Examine a high-speed trace and its power supply before you build the board, from trace impedance to decoupling capacitors.",
+    domains: ["PCB", "RF"],
+    features: [
+      "Single-ended and differential impedance, microstrip and stripline",
+      "Reflections, termination and eye diagram",
+      "Near-end and far-end crosstalk",
+      "Target impedance and capacitor selection",
+      "DC voltage drop, trace current and vias",
     ],
   },
   {
     slug: "smith-chart",
-    title: "Impedance Matching & Smith Chart Lab",
+    title: "Smith Chart and Impedance Matching",
     summary:
-      "Drag a load around an interactive Smith chart and watch reflection, VSWR and delivered power respond, then work through matching networks and stubs.",
+      "Drag a load on the Smith chart and get a matching network with part values, a circuit and its bandwidth.",
     domains: ["RF"],
     features: [
-      "Interactive Smith chart",
-      "Reflection coefficient · VSWR · return loss",
-      "L, Pi and T matching networks",
-      "Single-stub matching calculator",
-      "Q versus bandwidth",
+      "Impedance and admittance grids",
+      "VSWR, return loss and reflection coefficient",
+      "L, Pi and T networks",
+      "Open and shorted stub matching",
+      "Reflection against frequency",
+    ],
+  },
+  {
+    slug: "filter-designer",
+    title: "LC Filter Designer",
+    summary:
+      "Design a passive LC filter, then see the effect of standard part values and real inductor Q.",
+    domains: ["RF"],
+    features: [
+      "Low-pass, high-pass, band-pass and band-stop",
+      "Butterworth, Chebyshev and Bessel, order 1 to 10",
+      "E12 and E24 part values",
+      "Response, group delay and circuit drawing",
+      "SPICE, Touchstone .s2p and CSV export",
+    ],
+  },
+  {
+    slug: "antenna-calculator",
+    title: "Antenna Calculator",
+    summary:
+      "Get the dimensions, gain, impedance and radiation pattern for eight antenna types.",
+    domains: ["Antenna"],
+    features: [
+      "Microstrip patch, dipole, monopole and Yagi-Uda",
+      "Horn, slot, small loop and parabolic dish",
+      "Dimension drawings",
+      "Polar and 3D radiation patterns",
+      "Reflection and bandwidth",
     ],
   },
 ];
