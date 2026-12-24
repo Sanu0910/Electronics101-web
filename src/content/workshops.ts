@@ -395,9 +395,9 @@ const airfJan: Workshop = {
     abroad: "The PayPal page shows the December dates. If you pay from this page, your seat is for 2–3 January 2027.",
   },
   status: "Open",
-  /* The December seat count is not the January one. */
-  seats: undefined,
-  seatsLeft: undefined,
+  /* 25 seats per batch (user, 2026-12-24). Lower seatsLeft by hand as seats sell. */
+  seats: 25,
+  seatsLeft: 25,
   /* Frame 0 of the PR12 January poster. */
   image: "/images/workshop-ai-rf-january.webp",
 };
