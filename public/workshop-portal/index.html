@@ -1,45 +1,84 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Workshop portal | Electronics 101</title>
+<title>Advanced HFSS Workshop Portal | Electronics 101</title>
 <style>
 :root{--bg:#070b14;--raised:#0e1626;--line:rgb(255 255 255/.12);--fg:#fff;--muted:#c7d2de;--subtle:#94a3b8;--accent:#22d3ee;--ok:#4ade80;--err:#f87171}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Sora,ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent);text-decoration:none}header{display:flex;justify-content:space-between;gap:16px;padding:20px clamp(16px,4vw,48px);border-bottom:1px solid var(--line)}
-.brand{font-weight:700;color:var(--fg)}.brand span{color:var(--accent)}main{max-width:900px;margin:0 auto;padding:clamp(24px,5vw,56px) 16px 72px}
+.brand{font-weight:700;color:var(--fg)}.brand span{color:var(--accent)}main{max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,56px) 16px 72px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 8px;text-wrap:balance}h2{font-size:22px;margin:0 0 6px}h3{font-size:16px;margin:24px 0 8px}.sub{color:var(--muted);margin:0 0 28px}
 .card,fieldset{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 16px;min-width:0}#gate{max-width:460px}
 label.f{display:block;color:var(--muted);font-size:14px;margin:0 0 16px}input[type=text],input[type=password],input[type=file]{display:block;width:100%;margin-top:8px;background:var(--bg);color:var(--fg);border:1px solid rgb(255 255 255/.25);border-radius:10px;padding:12px 14px;font:inherit}
 button{font:inherit;font-weight:600;border-radius:10px;border:0;padding:12px 20px;background:var(--accent);color:var(--bg);cursor:pointer}button:disabled{opacity:.6;cursor:wait}button.link{background:none;color:var(--accent);padding:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
-.tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:0 0 24px}.tabs button{background:var(--raised);color:var(--fg);border:1px solid var(--line);padding:12px 8px;text-align:left;line-height:1.3}.tabs small{display:block;font-weight:400;font-size:13px;color:var(--subtle)}.tabs [aria-selected=true]{border-color:var(--accent)}.tabs .open small{color:var(--accent)}.tabs .done small{color:var(--ok)}
-@media(max-width:640px){.tabs{grid-template-columns:repeat(3,1fr)}}
+.eyebrow{margin:0 0 8px;color:var(--accent);font-size:14px;font-weight:600}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);gap:32px;align-items:start}#days{position:sticky;top:20px;display:grid;gap:8px}
+#days button{display:grid;gap:2px;width:100%;background:none;color:var(--fg);border:1px solid transparent;padding:12px 14px;text-align:left;line-height:1.35}#days button:hover{background:var(--raised)}#days [aria-current]{background:var(--raised);border-color:var(--accent)}
+#days b{font-weight:600}#days span{font-weight:400;font-size:14px;color:var(--muted)}#days small{font-weight:400;font-size:13px;color:var(--subtle)}#days .on{color:var(--accent)}#days .ok{color:var(--ok)}
+#panel{min-width:0;outline:none}#panel>h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:0 0 24px;text-wrap:balance}#panel>h3{font-size:19px;margin:36px 0 12px}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}.frame{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:16/9}video{display:block;width:100%;height:100%}
+.chapters{list-style:none;margin:0;padding:0}.chapters button{display:grid;grid-template-columns:52px 1fr;gap:8px;width:100%;background:none;color:var(--fg);font-weight:400;font-size:15px;line-height:1.35;text-align:left;padding:10px;border-radius:8px}.chapters button:hover{background:var(--raised)}.chapters .now{background:var(--raised);color:var(--accent)}.chapters i{font-style:normal;color:var(--subtle);font-variant-numeric:tabular-nums}
+.file{display:flex;justify-content:space-between;gap:16px}.file p{margin:4px 0 0}.file+.file{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.file~.msg{min-height:0;margin:8px 0 0}
+.card>p:first-child{margin-top:0}.card>p:last-child{margin-bottom:0}
+.prog{height:6px;border-radius:3px;background:rgb(255 255 255/.1);margin:14px 0 8px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent)}
+@media(max-width:1000px){.watch{grid-template-columns:1fr}}@media(max-width:800px){.shell{grid-template-columns:1fr;gap:24px}#days{position:static;grid-template-columns:1fr 1fr}#days button{border-color:var(--line);padding:10px 12px}#days span{display:none}}
 legend{float:left;width:100%;padding:0;font-weight:600;margin-bottom:6px}legend b{color:var(--accent);margin-right:10px}.opt{clear:both;display:flex;gap:10px;align-items:baseline;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}.opt:has(:checked){border-color:var(--accent);background:rgb(34 211 238/.08)}
 input[type=radio],input[type=checkbox]{accent-color:var(--accent);flex:none}.msg{min-height:24px;margin:12px 0 0;color:var(--err)}.note{color:var(--subtle);font-size:14px}.score{font-size:44px;font-weight:700;line-height:1.1;margin:0 0 6px}.score small{font-size:22px;color:var(--subtle)}
 .good{color:var(--ok)}.bad{color:var(--err)}table{width:100%;border-collapse:collapse}td{padding:9px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-variant-numeric:tabular-nums}li{margin:4px 0}.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.levels p{margin:0}.levels strong{display:block}
 </style></head><body>
 <header><a class="brand" href="https://electronics101.online/">Electronics <span>101</span></a><button class="link" id="out" hidden>Sign out</button></header>
 <main>
-<h1>Advanced Antenna Design &amp; EM Simulation</h1><p class="sub" id="sub">Participant portal. One pre-test, five quizzes and one project.</p>
+<h1>Advanced HFSS Workshop Portal</h1><p class="sub" id="sub">Advanced Antenna Design &amp; EM Simulation. Class recordings, daily quizzes and your project.</p>
 <form class="card" id="gate"><label class="f">Username<input type="text" name="user" required autocomplete="username" autocapitalize="none" spellcheck="false"></label><label class="f">Password<input type="password" name="password" required autocomplete="current-password"></label><button>Sign in</button><p class="msg" role="alert"></p><p class="note">Your username and password are in your email. For help, write to <a href="mailto:sales@electronics101.online">sales@electronics101.online</a>.</p></form>
-<section id="portal" hidden><div class="tabs" role="tablist" aria-label="Quizzes and project"></div><div id="panel" role="tabpanel" tabindex="-1"></div>
-<h3>Your certificate</h3><p class="note">Five daily quizzes 60 marks + project 40 marks = 100 marks. You receive your total marks with your certificate, after the final day and the project review.</p><div class="levels"><p class="card"><strong>Peak Gain</strong><span class="note">85 to 100. Certificate of Excellence</span></p><p class="card"><strong>Matched</strong><span class="note">60 to 84. Certificate of Merit</span></p><p class="card"><strong>In-Band</strong><span class="note">Below 60. Certificate of Participation</span></p></div></section>
+<div class="shell" id="portal" hidden><nav id="days" aria-label="Workshop days"></nav><div id="panel" tabindex="-1"></div></div>
+<template id="cert"><h2>Your certificate</h2><p class="note">Five daily quizzes 60 marks + project 40 marks = 100 marks. You receive your total marks with your certificate, after the final day and the project review.</p><div class="levels"><p class="card"><strong>Peak Gain</strong><span class="note">85 to 100. Certificate of Excellence</span></p><p class="card"><strong>Matched</strong><span class="note">60 to 84. Certificate of Merit</span></p><p class="card"><strong>In-Band</strong><span class="note">Below 60. Certificate of Participation</span></p></div></template>
 </main>
 <script>
 const API=location.hostname.endsWith("electronics101.online")?"https://e101-quiz.sanuroybhs.workers.dev":"",$=s=>document.querySelector(s),K="e101-portal";
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
-let token=store.get(K),S,cur;
+let token=store.get(K),S,cur,stop=()=>{};
 const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c.filter(x=>x!=null));return e};
 const when=d=>new Date(d).toLocaleString("en-IN",{timeZone:"Asia/Kolkata",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+" IST";
 async function api(path,opt={}){let r;try{r=await fetch(API+path,{...opt,headers:{...opt.headers,...(token&&{Authorization:"Bearer "+token})}})}catch{throw Error("No connection. Try again.")}const b=await r.json().catch(()=>({error:"The server did not answer. Try again."}));if(r.status===401)signout();if(!r.ok)throw Error(b.error);return b}
-function signout(){token=null;store.set(K,null);$("#portal").hidden=$("#out").hidden=true;$("#gate").hidden=false}
+function signout(){stop();token=null;store.set(K,null);$("#portal").hidden=$("#out").hidden=true;$("#gate").hidden=false}
 $("#out").onclick=signout;
 $("#gate").onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector("button"),m=f.querySelector(".msg");b.disabled=true;m.textContent="";try{token=(await api("/login",{method:"POST",body:JSON.stringify({user:f.user.value,password:f.password.value})})).token;store.set(K,token);f.reset();await load()}catch(x){m.textContent=x.message}b.disabled=false};
 const label=x=>x.score!=null?`${x.score} / ${x.total}`:x.submitted?"Submitted":x.status==="open"?"Open now":x.status==="soon"?"Not open yet":"Closed";
-async function load(){S=await api("/state");$("#gate").hidden=true;$("#portal").hidden=$("#out").hidden=false;$("#sub").textContent=`Welcome, ${S.name}. ${S.workshop.dates}.`;
-if(cur==null){const i=S.days.findIndex(d=>d.status==="open"&&d.score==null);cur=i<0?0:i}draw()}
-function draw(){const all=[...S.days,S.project];$(".tabs").replaceChildren(...all.map((x,i)=>{const b=el("button",{type:"button",className:x.score!=null||x.submitted?"done":x.status,onclick:()=>{cur=i;draw();$("#panel").focus({preventScroll:true})}},x.day==null?"Project":x.practice?"Pre-test":`Day ${x.day}`,el("small",{},label(x)));b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur);return b}));
-$("#panel").replaceChildren(...(cur<S.days.length?quiz(S.days[cur]):project(S.project)))}
-function quiz(d){const head=el("div",{className:"card"},el("h2",{},d.practice?`Pre-test: ${d.title}`:`Day ${d.day} quiz: ${d.title}`));
+async function load(){S=await api("/state");$("#gate").hidden=true;$("#portal").hidden=$("#out").hidden=false;$("#sub").textContent=`Welcome, ${S.name}. ${S.workshop.title}, ${S.workshop.dates}.`;
+if(cur==null){const i=S.days.findIndex(d=>!d.practice&&(d.recording&&d.recording.pct<90||d.status==="open"&&d.score==null));cur=i<0?0:i}draw()}
+const mins=s=>Math.round(s/60)+" min",clock=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`;
+const line=(t,c="")=>el("small",{className:c},t),tone=x=>x.score!=null||x.submitted?"ok":x.status==="open"?"on":"";
+function draw(){stop();stop=()=>{};
+const item=(i,b,t,...c)=>{const n=el("button",{type:"button",onclick:()=>{cur=i;draw();$("#panel").focus({preventScroll:true});if(innerWidth<=800||$("#panel").getBoundingClientRect().top<0)$("#panel").scrollIntoView()}},el("b",{},b),el("span",{},t),...c);if(i===cur)n.setAttribute("aria-current","page");return n},n=S.days.length;
+$("#days").replaceChildren(...S.days.map((d,i)=>d.practice?item(i,"Pre-test",d.title,line(label(d),tone(d))):item(i,`Day ${d.day}`,d.title,line(d.recording?d.recording.pct>=90?"Recording watched":`Recording, ${mins(d.recording.duration)}`:"Recording after class",d.recording?d.recording.pct>=90?"ok":"on":""),line("Quiz: "+label(d).toLowerCase(),tone(d)))),item(n,"Project",S.project.title,line(label(S.project),tone(S.project))),item(n+1,"Certificate","Marks and levels"));
+const d=S.days[cur],date=d&&new Date(d.opens).toLocaleDateString("en-IN",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long"});
+$("#panel").replaceChildren(...(cur===n?project(S.project):cur>n?[$("#cert").content.cloneNode(true)]:d.practice?quiz(d):[el("p",{className:"eyebrow"},`Day ${d.day}, ${date}`),el("h2",{},d.title),el("h3",{},"Class recording"),recording(d),...materials(d),el("h3",{},"Daily quiz"),...quiz(d)]))}
+function materials(d){if(!d.files?.length)return[];const m=el("p",{className:"msg"});m.setAttribute("role","alert");
+return[el("h3",{},"Materials"),el("div",{className:"card"},...d.files.map((f,i)=>{const b=el("button",{type:"button",className:"link"},f.label);
+b.onclick=async()=>{b.disabled=true;m.textContent="";try{const r=await fetch(`${API}/material?day=${d.day}&i=${i}`,{headers:{Authorization:"Bearer "+token}});if(!r.ok)throw 0;const u=URL.createObjectURL(await r.blob());el("a",{href:u,download:f.file}).click();setTimeout(()=>URL.revokeObjectURL(u),6e4)}catch{m.textContent="The file did not download. Try again."}b.disabled=false};
+return el("div",{className:"file"},el("div",{},b,el("p",{className:"note"},f.note)),el("span",{className:"note"},f.size))}),m)]}
+let lib;const player=()=>lib||=new Promise((ok,no)=>document.head.append(el("script",{src:"https://electronics101.online/recordings/vendor/hls.min.js",onload:ok,onerror:()=>{lib=null;no(Error("The video player did not load. Reload the page."))}})));
+function recording(d){if(!d.recording)return el("div",{className:"card"},el("p",{style:"margin:0"},"The edited recording appears here after the class."));
+const v=el("video",{controls:true,playsInline:true,preload:"metadata"}),list=el("ol",{className:"chapters"}),bar=el("i"),pct=el("p",{className:"note",style:"margin:0"}),m=el("p",{className:"msg"}),urls=[],seen=new Set();let hls,dead=false,last=-1,timer;m.setAttribute("role","alert");
+v.setAttribute("controlslist","nodownload");v.setAttribute("aria-label",`Day ${d.day} recording`);v.oncontextmenu=e=>e.preventDefault();
+const show=p=>{d.recording.pct=p;bar.style.width=p+"%";pct.textContent=`${mins(d.recording.duration)}, edited. ${p>=90?"Watched.":p?p+"% watched.":"Not started."} For English subtitles, press the CC button in the player.`};show(d.recording.pct);
+const blob=(x,type)=>{const u=URL.createObjectURL(new Blob([x],{type}));urls.push(u);return u},pos=`${K}-pos-${S.name}-${d.day}`;
+const send=()=>{if(!seen.size||!token)return;const b=[...seen];seen.clear();api("/watch",{method:"POST",keepalive:true,body:JSON.stringify({day:d.day,buckets:b})}).then(r=>show(r.pct)).catch(()=>b.forEach(x=>seen.add(x)))};
+const hide=()=>{if(document.hidden)send()};
+v.ontimeupdate=()=>{const t=v.currentTime;[...list.children].forEach((li,i,a)=>{const on=t>=+li.dataset.at&&(i+1===a.length||t<+a[i+1].dataset.at);li.firstChild.classList.toggle("now",on)});if(v.paused||v.seeking)return;const b=Math.floor(t/10);if(b!==last){last=b;seen.add(b);store.set(pos,String(Math.floor(t)))}};v.onpause=v.onended=send;
+stop=()=>{dead=true;send();clearInterval(timer);document.removeEventListener("visibilitychange",hide);hls?.destroy();urls.forEach(u=>URL.revokeObjectURL(u))};
+(async()=>{const [r]=await Promise.all([api("/recording?day="+d.day),player()]);if(!Hls.isSupported())throw Error("This browser cannot play the video. Use an up-to-date Chrome, Edge, Firefox or Safari.");
+const text=await fetch(r.base+"index.m3u8").then(x=>x.ok?x.text():Promise.reject()).catch(()=>{throw Error("The video did not load. Check your connection and reload the page.")});if(dead)return;
+const key=blob(Uint8Array.from(atob(r.key),c=>c.charCodeAt(0)),"application/octet-stream");
+hls=new Hls({maxBufferLength:30,autoStartLoad:false,startPosition:Math.min(+store.get(pos)||0,d.recording.duration-20)});
+let tries=0;hls.on(Hls.Events.ERROR,(_,e)=>{if(!e.fatal)return;if(tries++<3){if(e.type==="networkError")return hls.startLoad();if(e.type==="mediaError")return hls.recoverMediaError()}m.textContent="The video stopped. Check your connection and reload the page."});
+hls.loadSource(blob(text.split("\n").map(l=>l.startsWith("#EXT-X-KEY")?l.replace(/URI="[^"]*"/,`URI="${key}"`):l&&!l.startsWith("#")?r.base+l.trim():l).join("\n"),"application/vnd.apple.mpegurl"));hls.attachMedia(v);
+hls.once(Hls.Events.MANIFEST_PARSED,()=>hls.startLoad(-1));
+if(r.vtt)v.append(el("track",{kind:"subtitles",label:"English",srclang:"en",src:blob(r.vtt,"text/vtt")}));
+list.append(...r.chapters.map(([t,x])=>{const li=el("li",{},el("button",{type:"button",onclick:()=>{v.currentTime=t+.05;v.play().catch(()=>{})}},el("i",{},clock(t)),x));li.dataset.at=t;return li}));
+timer=setInterval(send,30000);document.addEventListener("visibilitychange",hide)})().catch(x=>{if(!dead)m.textContent=x.message});
+return el("div",{},el("div",{className:"watch"},el("div",{},el("div",{className:"frame"},v),el("div",{className:"prog"},bar),pct,m),list),el("p",{className:"note"},"This recording is for registered participants only. Do not share your login or the video."))}
+function quiz(d){const head=el("div",{className:"card"},d.practice?el("h2",{},`Pre-test: ${d.title}`):null);
 if(d.status==="soon"){head.append(el("p",{},`Opens ${when(d.opens)}. Closes ${when(d.due)}.`));return[head]}
 if(d.score!=null)head.append(el("p",{className:"score"},String(d.score),el("small",{},` / ${d.total}`)),el("p",{},"Your answers are submitted."+(d.practice?" This score does not count in your total marks.":d.status==="open"?` The correct answers appear here after ${when(d.due)}.`:"")));
 if(d.review){if(d.score==null)head.append(el("p",{},"This quiz is closed. You did not submit it."));return[head,...d.review.map((r,i)=>el("div",{className:"card"},el("strong",{},`${i+1}. ${r.q}`),r.yours!=null?el("p",{className:r.yours===r.right?"good":"bad"},`${r.yours===r.right?"Correct":"Not correct"}. Your answer: ${r.yours}`):null,el("p",{},`Answer: ${r.right}`),el("p",{className:"note"},r.why)))]}
