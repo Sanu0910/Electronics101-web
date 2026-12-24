@@ -183,7 +183,44 @@
     el.append(
       h("button", { class: "btn", type: "button", text: "Copy link", onclick: () => copy(location.href, o.linkMsg || "Link copied. It opens this exact design.") }),
       h("button", { class: "btn", type: "button", text: "Copy results", onclick: () => copy(o.text(), "Results copied.") }),
-      h("button", { class: "btn", type: "button", text: "Reset", onclick: () => o.reset ? o.reset() : o.forms().forEach(f => f.reset()) }));
+      h("button", { class: "btn", type: "button", text: "Reset", onclick: () => o.reset ? o.reset() : o.forms().forEach(f => f.reset()) }),
+      h("button", { class: "btn", type: "button", text: "Report an error", onclick: () => report(o.text) }));
+    const old = document.querySelector('.foot a[href$="/contact/"]'); // the footer link opens the same form
+    if (old) old.addEventListener("click", e => { e.preventDefault(); report(o.text); });
+  }
+
+  /* "Report an error": sends to the website contact service (careers worker, /contact). */
+  const REPORT_API = "https://e101-careers.sanuroybhs.workers.dev/contact";
+  function report(getText) {
+    const tool = $("h1").textContent, opened = Date.now();
+    let details = location.href;
+    try { details = getText(); } catch { /* no valid result: the link still has the inputs */ }
+    const field = (label, el) => h("label", { class: "f" }, h("span", { class: "l", text: label }), el);
+    const what = h("textarea", { required: true, minlength: 10, maxlength: 2000, rows: 4, placeholder: "Which value looks wrong, and what did you expect?" });
+    const name = h("input", { type: "text", required: true, minlength: 2, maxlength: 80, autocomplete: "name" });
+    const email = h("input", { type: "email", required: true, maxlength: 254, autocomplete: "email" });
+    const hp = h("input", { class: "hp", type: "text", tabindex: "-1", autocomplete: "off", "aria-hidden": "true" });
+    const note = h("p", { class: "note", role: "alert", hidden: true });
+    const send = h("button", { class: "btn pri", type: "submit", text: "Send report" });
+    const close = h("button", { class: "btn", type: "button", text: "Cancel", onclick: () => d.close() });
+    const fail = m => { note.textContent = m; note.hidden = false; send.disabled = false; send.textContent = "Send report"; };
+    const f = h("form", { class: "form", onsubmit: async e => {
+      e.preventDefault(); note.hidden = true; send.disabled = true; send.textContent = "Sending";
+      try {
+        const res = await fetch(REPORT_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+          name: name.value.trim(), email: email.value.trim(), category: "General enquiry", topic: "Tool error: " + tool, hp: hp.value,
+          ms: Math.max(Date.now() - opened, 0), message: `Tool error report: ${tool}\n\n${what.value.trim()}\n\n--- Inputs and results ---\n${details}`.slice(0, 5000) }) });
+        const a = await res.json().catch(() => ({}));
+        if (!res.ok || !a.ok) return fail(Object.values(a.errors || {})[0] || a.error || "The report was not sent. Try again later.");
+        f.replaceChildren(h("h2", { text: "Report received" }), h("p", { text: "Thank you. We check the calculation and reply to your email." }),
+          h("div", { class: "bar" }, h("button", { class: "btn pri", type: "button", text: "Back to the tool", onclick: () => d.close() })));
+      } catch { fail("We could not reach the server. Your text is still here. Try again, or write to contact@electronics101.online."); }
+    } }, h("h2", { text: "Found an error?" }), h("p", { text: `Tell us what looks wrong in the ${tool}. We check every report.` }),
+      field("What is wrong?", what), field("Your name", name), field("Your email, for our reply", email), hp,
+      h("details", {}, h("summary", { text: "We also send your inputs and results" }), h("pre", { text: details })), note,
+      h("div", { class: "bar" }, send, close));
+    const d = h("dialog", { class: "report", "aria-label": "Report an error", onclose: () => d.remove() }, f);
+    document.body.append(d); d.showModal(); what.focus();
   }
 
   /* results: items are [label, value, unit, note] */
@@ -242,3 +279,44 @@
   });
   g.UI = { $, h, s, css, setQuery, sig, eng, engs, form, toolbar, big, rows, msg, asText, tabs, toast, copy, save, later, redraw };
 })(globalThis);
+
+/* "Buy us a coffee" card for every tool. It stays hidden until the payment link of the visitor's region is set here.
+   Shows one time after 60 s of use, then not for 30 days (180 days after a click). The footer link always opens it.
+   Preview without links: add ?support=preview to the address. */
+(function () {
+  "use strict";
+  const LINKS = { in: "https://rzp.io/rzp/4eCoMU8a", abroad: "" };
+  const preview = new URLSearchParams(location.search).get("support") === "preview";
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
+  const put = days => { try { localStorage.setItem("e101-support", Date.now() + days * 864e5); } catch { /* private mode */ } };
+  let region = get("e101-region");
+  if (region !== "in" && region !== "abroad") region = /^Asia\/(Kolkata|Calcutta)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone) ? "in" : "abroad";
+  const url = LINKS[region];
+  if (!url && !preview) return;
+  const { h } = UI;
+  const cup = '<svg viewBox="0 0 64 64" width="56" height="56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wave" d="M10 16q5.5-14 11 0t11 0 11 0 11 0"/><path d="M12 28h34v14a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z"/><path d="M46 32h4a6 6 0 0 1 0 12h-4"/></svg>';
+  let card;
+  function close(days) { card.remove(); card = null; put(days); }
+  function open() {
+    if (card) return;
+    const art = h("div", { class: "cup" }); art.innerHTML = cup;
+    card = h("aside", { class: "support", role: "dialog", "aria-labelledby": "support-t" },
+      h("button", { class: "x", type: "button", "aria-label": "Close", text: "×", onclick: () => close(30) }), art,
+      h("div", {}, h("h2", { id: "support-t", text: "Did this tool save you time?" }),
+        h("p", { text: "It is free, with no ads and no account. A coffee keeps the signal strong and helps us build the next tool." }),
+        h("div", { class: "bar" },
+          h("a", { class: "btn pri", href: url || "#", target: url ? "_blank" : null, rel: "noopener", text: "Buy us a coffee", onclick: e => { if (!url) e.preventDefault(); close(180); } }),
+          h("button", { class: "btn", type: "button", text: "Not now", onclick: () => close(30) }))));
+    document.body.append(card);
+  }
+  addEventListener("keydown", e => { if (e.key === "Escape" && card) close(30); });
+  const foot = document.querySelector(".foot .wrap span:last-child");
+  if (foot) foot.append(" · ", h("button", { class: "aslink", type: "button", text: "Buy us a coffee", onclick: open }));
+  if (preview) { open(); return; }
+  let used = false, sec = 0;
+  addEventListener("input", () => { used = true; }); addEventListener("click", () => { used = true; });
+  const timer = setInterval(() => {
+    if (document.visibilityState === "visible" && used) sec++;
+    if (sec >= 60) { clearInterval(timer); if (!(Number(get("e101-support")) > Date.now())) open(); }
+  }, 1000);
+})();
