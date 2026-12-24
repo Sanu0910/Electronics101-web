@@ -157,6 +157,30 @@ export default function BookPage() {
 
       <Section tone="subtle">
         <Container wide>
+          <Card className="grid items-center gap-6 p-6 sm:grid-cols-[7rem_1fr_auto] sm:p-8">
+            <Image
+              src={asset("/images/book/power-cover.jpg")!}
+              alt="Cover: Power Electronics for GATE EE and ESE, Electronics 101"
+              width={720}
+              height={1019}
+              className="w-28 rounded-lg border border-line"
+            />
+            <div>
+              <Badge tone="accent">New book</Badge>
+              <h2 className="mt-3 text-2xl font-bold">Electronics 101 – Power Electronics</h2>
+              <p className="mt-2 text-muted">
+                For GATE EE and ESE. 17 chapters, about 350 pages. Read chapters 1 and 2 free. <Regional india="₹229" abroad="US$7.99" />
+              </p>
+            </div>
+            <ButtonLink href="/book/power-electronics" variant="secondary">
+              See the book
+            </ButtonLink>
+          </Card>
+        </Container>
+      </Section>
+
+      <Section>
+        <Container wide>
           <SectionHead eyebrow="What you get" title="Pay once, get the complete book" />
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((t) => (
