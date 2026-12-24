@@ -70,3 +70,63 @@ test("antennas agree with published designs", () => {
   assert.ok(Math.abs(dbi(q.D) - 22.6) < 0.2);
   assert.ok(Math.abs(A.dish(12e9, 0.6, 5, 0.03, 0, 1).sll + 17.6) < 0.1); // uniform aperture
 });
+
+for (const f of ["touchstone", "system", "coupler", "via", "array"]) await import(`../public/tools/assets/${f}.js`);
+const { E101TS: T, E101Sys: Y, E101Cpl: C, E101Via: V, E101Arr: P } = globalThis;
+
+test("Touchstone files: formats, port order, wrapped lines, noise data and errors", () => {
+  const a = T.parse("! note\n# MHZ S DB R 75\n100 -20 0 -3 90 -40 0 -10 180\n200 -20 0 -3 45 -40 0 -10 180\n50 1 0.5 20 0.3\n", "x.s2p");
+  assert.equal(a.f[1], 200e6); assert.equal(a.z0, 75); assert.equal(a.f.length, 2); assert.equal(a.notes.length, 1);
+  near(T.db(T.col(a, 2, 1)[0]), -3, 1e-9, "S21"); near(T.db(T.col(a, 1, 2)[0]), -40, 1e-9, "S12");
+  const row = "1 0 2 0 3 0\n4 0 5 0 6 0\n7 0 8 0 9 0\n", b = T.parse("# GHz S RI R 50\n1 " + row + "2 " + row, "y.s3p");
+  assert.equal(T.col(b, 2, 3)[1][0], 6);
+  const v2 = T.parse("[Version] 2.0\n# Hz S RI\n[Number of Ports] 2\n[Two-Port Data Order] 12_21\n[Reference] 50 50\n[Network Data]\n1 0 0 .1 0 .9 0 0 0\n2 0 0 .1 0 .9 0 0 0\n[End]\n", "z.ts");
+  assert.equal(T.col(v2, 2, 1)[0][0], 0.9);
+  assert.throws(() => T.parse("# GHz Z RI R 50\n1 1 1\n", "a.s1p"), /Z-parameters/); assert.throws(() => T.parse("hello", "a.s1p"));
+  for (const d of [a, b]) { const c = T.parse(T.write(d), d.name).s.flat(); d.s.flat().forEach((v, i) => assert.ok(Math.hypot(v[0] - c[i][0], v[1] - c[i][1]) < 1e-7)); }
+});
+test("renormalisation, passivity, group delay and TDR of known lines", () => {
+  const fs = Array.from({ length: 1001 }, (_, i) => 10e6 + i * 20e6);
+  const d = T.lines([{ z: 75, len: 0.05, ee: 4, dbm: 0 }], fs, 50), r = T.renorm(d, 75);
+  assert.ok(r.s.every(m => R.abs(m[0]) < 1e-9)); near(R.abs(r.s[100][1]), 1, 1e-9);
+  near(T.checks(d).gain, 1, 1e-3); assert.ok(T.checks(d).rec < 1e-9);
+  near(T.groupDelay(r.f, T.col(r, 2, 1))[300], 0.05 * 2 / 299792458, 1e-4);
+  const q = T.tdr(fs, T.col(T.lines([{ z: 50, len: 0.04, ee: 4, dbm: 0 }, { z: 40, len: 0.04, ee: 4, dbm: 0 }], fs, 50), 1, 1), 50);
+  const z = t => q.z[q.t.findIndex(x => x >= t)], one = 2 * 0.04 * 2 / 299792458;
+  near(z(one / 2), 50, 0.01, "first section"); near(z(1.5 * one), 40, 0.01, "second section");
+});
+test("cascade agrees with the Friis equation and the IP3 equation", () => {
+  const s = [{ g: 15, nf: 1, oip3: 20, op1: 10 }, { g: -7, nf: 7, oip3: 10, op1: 0 }, { g: 20, nf: 4, oip3: 30, op1: 20 }], r = Y.cascade(s, { bw: 1e6, temp: 290, snr: 10, pin: -60 }), l = Y.lin;
+  near(r.gain, 28, 1e-9); near(r.nf, Y.dB(l(1) + (l(7) - 1) / l(15) + (l(4) - 1) / l(8)), 1e-9);
+  near(r.iip3, -Y.dB(1 / l(5) + l(15) / l(17) + l(8) / l(10)), 1e-9); near(r.ktb, -113.975, 1e-4); near(r.snr, -60 - r.ktb - r.nf, 1e-9);
+  near(r.imShare.reduce((a, b) => a + b), 1, 1e-9); near(r.noiseShare.reduce((a, b) => a + b), 1, 1e-9);
+});
+test("link budget and radar equation", () => {
+  near(Y.fspl(1000, 2.4e9), 100.05, 1e-3);
+  const o = { f: 2.4e9, d: 1000, pt: 20, lt: 1, gt: 5, gr: 5, lr: 1, lm: 0, bw: 20e6, nf: 6, snr: 10, fade: 0, model: "free" }, r = Y.link(o);
+  near(r.pr, 28 - r.L, 1e-9); assert.ok(Math.abs(Y.link({ ...o, d: r.max }).margin) < 1e-6);
+  near(Y.pathLoss({ ...o, model: "two", ht: 10, hr: 2 }, 5e4), 40 * Math.log10(5e4) - 20 * Math.log10(20), 0.001, "two-ray far field");
+  const q = { f: 1e10, pt: 1e5, g: 35, rcs: 1, bw: 1e6, nf: 5, loss: 5, snr: 13, n: 1, prf: 1000, tau: 1e-6 }, a = Y.radar(q);
+  near(a.snr(a.rmax), 13, 1e-9); near(Y.radar({ ...q, pt: 16e5 }).rmax / a.rmax, 2, 1e-9); near(a.res, 149.9, 1e-3);
+});
+test("dividers and couplers: match, split and isolation at the centre frequency", () => {
+  for (const k of [0, 3, -2]) for (const t of ["wilkinson", "branch", "ratrace"]) {
+    const n = C.design(t, 50, k), v = C.sparam(n, 50, 1, 0).map(x => R.abs(x) ** 2), r = 10 ** (k / 10), w = `${t} ${k} dB`;
+    assert.ok(v[0] < 1e-9, w + " match"); near(v[1], r / (1 + r), 1e-5, w + " port 2"); near(v[2], 1 / (1 + r), 1e-5, w + " port 3");
+    if (t !== "wilkinson") assert.ok(v[3] < 1e-9, w + " isolation");
+    else { const q = C.sparam(n, 50, 1, 1); assert.ok(R.abs(q[1]) < 1e-5 && R.abs(q[2]) < 1e-5, w + " output match and isolation"); }
+  }
+  const W = C.design("wilkinson", 50, 0); near(W.lines[0].z, 70.71, 1e-4); near(W.res[0].r, 100, 1e-9);
+});
+test("via agrees with the Johnson and Graham equations", () => {
+  const i = 25.4, v = V.via({ d: 0.016 * i, plate: 0, pad: 0.028 * i, anti: 0.060 * i, len: 1, h: 0.063 * i, er: 4.4, nret: 0, sret: 1, z0: 50, tr: 1e-10, i: 1, dt: 10 });
+  near(v.L, 5.08e-9 * 0.063 * (Math.log(4 * 0.063 / 0.016) + 1), 0.001, "L"); near(v.C, 1.41e-12 * 4.4 * 0.063 * 0.028 / 0.032, 1e-6, "C");
+  near(V.stubLoss(1e9, 299.792458 / 8, 1, 50, 50), -10 * Math.log10(1.25), 1e-6);
+});
+test("arrays: directivity, beamwidth, tapers, scan and grating lobes", () => {
+  const p = { nx: 8, ny: 1, dx: 0.5, dy: 0.5, th: 0, ph: 0, taper: "uniform", sll: 25, bits: 0, elem: "iso" }, M = (q, t) => { const a = P.array({ ...p, ...q }); return { ...P.measure(P.cut(a, 0), t || 0), g: a.gain(0, 0) }; };
+  const a = M({}); near(a.g, 8, 0.003, "directivity of 8 elements at half a wavelength"); near(a.bw, 12.8, 0.01, "beamwidth"); near(a.sll, -12.8, 0.01, "sidelobe");
+  near(M({ nx: 16, taper: "cheb", sll: 30 }).sll, -30, 0.005, "Chebyshev"); near(M({ nx: 15, taper: "cheb", sll: 30 }).sll, -30, 0.005, "Chebyshev, odd");
+  near(M({ nx: 32, taper: "taylor", sll: 30 }).sll, -30, 0.05, "Taylor"); near(M({ nx: 16, th: 30 }, 30).at, 30, 0.01, "scan");
+  near(P.maxScan(0.6), 41.81, 1e-3); near(P.grating(1, 0.5)[0], -30, 1e-6);
+});

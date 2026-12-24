@@ -25,7 +25,7 @@
     el.append(leg, svg, tip);
     let o = null, G = null;
     function draw() {
-      if (!o || !el.clientWidth) return;
+      if (!o || el.clientWidth < 120) return;
       const W = el.clientWidth, H = o.height || 280, L = 60, R = 18, T = 12, B = 44, X = o.x, Y = o.y;
       let y0 = Y.min ?? Infinity, y1 = Y.max ?? -Infinity;
       for (const q of o.series) for (const v of q.y) if (isFinite(v)) { if (Y.min == null && v < y0) y0 = v; if (Y.max == null && v > y1) y1 = v; }
@@ -131,11 +131,11 @@
   }
 
   /* pattern3d(el).set(gain(theta, phi), floor in dB) */
-  function pattern3d(el) {
+  function pattern3d(el, res) {
     el.classList.add("fig");
     const cv = h("canvas", { role: "img", tabindex: 0, "aria-label": "3D radiation pattern. Drag, or use the arrow keys, to turn it." });
     cv.style.cssText = "touch-action:pan-y;cursor:grab"; el.append(cv);
-    let az = 0.7, tilt = 0.42, M = null; const NT = 45, NP = 60;
+    let az = 0.7, tilt = 0.42, M = null; const [NT, NP] = res || [45, 60];
     function draw() {
       if (!M || !el.clientWidth) return;
       const W = el.clientWidth, H = Math.min(400, Math.max(280, W * 0.8)), dpr = devicePixelRatio || 1, c = cv.getContext("2d");

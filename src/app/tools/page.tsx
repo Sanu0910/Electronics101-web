@@ -13,7 +13,7 @@ import { asset } from "@/lib/paths";
 export const metadata: Metadata = {
   title: "Free RF and PCB Calculators",
   description:
-    "Free online RF and PCB calculators: microstrip line, signal and power integrity, Smith chart, LC filter and antenna design. No account and nothing to install.",
+    "Free online RF and PCB calculators: microstrip, vias, signal integrity, S-parameter viewer, Smith chart, filters, couplers, antennas, arrays and link budget.",
   alternates: { canonical: "/tools" },
 };
 

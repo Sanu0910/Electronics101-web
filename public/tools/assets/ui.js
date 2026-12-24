@@ -181,7 +181,7 @@
       el.append(h("div", { class: "seg", role: "group", "aria-label": "Length unit" }, ...b)); mark();
     }
     el.append(
-      h("button", { class: "btn", type: "button", text: "Copy link", onclick: () => copy(location.href, "Link copied. It opens this exact design.") }),
+      h("button", { class: "btn", type: "button", text: "Copy link", onclick: () => copy(location.href, o.linkMsg || "Link copied. It opens this exact design.") }),
       h("button", { class: "btn", type: "button", text: "Copy results", onclick: () => copy(o.text(), "Results copied.") }),
       h("button", { class: "btn", type: "button", text: "Reset", onclick: () => o.reset ? o.reset() : o.forms().forEach(f => f.reset()) }));
   }
@@ -224,6 +224,7 @@
         const p = document.getElementById("pane-" + i);
         if (p) { p.hidden = i !== id; p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + i); }
       });
+      el.scrollLeft = b[items.findIndex(i => i[0] === id)].offsetLeft - el.offsetLeft - 60;
       if (!first) setQuery(p => { if (id === items[0][0]) p.delete(param); else p.set(param, id); });
       onPick(id);
     }
@@ -231,6 +232,7 @@
     return { get cur() { return cur; }, go };
   }
 
+  const here = $(".tools [aria-current]"); if (here) here.parentElement.scrollLeft = here.offsetLeft - here.parentElement.offsetLeft - 60;
   const later = (f, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => f(...a), ms); }; };
   $("#theme").addEventListener("click", () => {
     const n = root.dataset.theme === "light" ? "dark" : "light";
@@ -238,5 +240,5 @@
     try { localStorage.setItem("e101-theme", n); } catch { /* storage is blocked */ }
     redraw.forEach(f => f());
   });
-  g.UI = { $, h, s, css, sig, eng, engs, form, toolbar, big, rows, msg, asText, tabs, toast, copy, save, later, redraw };
+  g.UI = { $, h, s, css, setQuery, sig, eng, engs, form, toolbar, big, rows, msg, asText, tabs, toast, copy, save, later, redraw };
 })(globalThis);

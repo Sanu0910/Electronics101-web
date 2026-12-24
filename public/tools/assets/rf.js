@@ -127,5 +127,19 @@
   const loadZ = (R, X, f, f0) => [R, X >= 0 ? X * f / f0 : X * f0 / f];
   const gamma = (z, z0) => div(add(z, [-z0, 0]), add(z, [z0, 0]));
   const zin = (net, R, X, f, f0, z0) => net.el.reduce((z, e) => apply(z, e, f, f0, z0), loadZ(R, X, f, f0));
-  g.E101RF = { add, mul, inv, div, abs, arg, proto, protoS21, design, sparam, sweep, snap, order, lnet, three, stub, qmin, apply, loadZ, gamma, zin, SERIES: Object.keys(E) };
+  /* complex linear equations A x = B, with one or more columns in B; Gauss with pivoting */
+  function solve(A, B) {
+    const n = A.length, M = A.map((r, i) => [...r, ...B[i]]), w = M[0].length;
+    for (let c = 0; c < n; c++) {
+      let p = c; for (let r = c + 1; r < n; r++) if (abs(M[r][c]) > abs(M[p][c])) p = r;
+      [M[c], M[p]] = [M[p], M[c]];
+      const k = inv(M[c][c]); for (let j = c; j < w; j++) M[c][j] = mul(M[c][j], k);
+      for (let r = 0; r < n; r++) {
+        const q = M[r][c]; if (r === c || (!q[0] && !q[1])) continue;
+        for (let j = c; j < w; j++) { const v = mul(q, M[c][j]); M[r][j] = [M[r][j][0] - v[0], M[r][j][1] - v[1]]; }
+      }
+    }
+    return M.map(r => r.slice(n));
+  }
+  g.E101RF = { solve, add, mul, inv, div, abs, arg, proto, protoS21, design, sparam, sweep, snap, order, lnet, three, stub, qmin, apply, loadZ, gamma, zin, SERIES: Object.keys(E) };
 })(globalThis);

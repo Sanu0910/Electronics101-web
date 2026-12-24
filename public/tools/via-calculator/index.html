@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB Via Calculator: Impedance, Current &amp; Stub | Electronics 101</title>
+<meta name="description" content="Free PCB via calculator. Get via impedance, inductance, capacitance, current capacity, resistance and stub resonance, with a cross-section drawn to scale.">
+<link rel="canonical" href="https://electronics101.online/tools/via-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="PCB Via Calculator: Impedance, Current &amp; Stub | Electronics 101">
+<meta property="og:description" content="Free PCB via calculator. Get via impedance, inductance, capacitance, current capacity, resistance and stub resonance, with a cross-section drawn to scale.">
+<meta property="og:url" content="https://electronics101.online/tools/via-calculator/">
+<meta property="og:image" content="https://electronics101.online/images/tools/via-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PCB Via Calculator","url":"https://electronics101.online/tools/via-calculator/","description":"Free PCB via calculator. Get via impedance, inductance, capacitance, current capacity, resistance and stub resonance, with a cross-section drawn to scale.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Via impedance, inductance and capacitance","Effect of nearby ground vias","Stub resonance and back-drilling","Current capacity from IPC-2221","Resistance, voltage drop and thermal resistance","Cross-section to scale"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"PCB Via Calculator","item":"https://electronics101.online/tools/via-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much current can a 0.3 mm via carry?","acceptedAnswer":{"@type":"Answer","text":"With 20 µm plating and a 10 °C rise, about 0.8 A. Use more vias in parallel for a higher current."}},{"@type":"Question","name":"What is the inductance of a via?","acceptedAnswer":{"@type":"Answer","text":"A 0.3 mm via through a 1.6 mm board has about 1.3 nH. A thinner board decreases this value much more than a larger hole."}},{"@type":"Question","name":"When do I need back-drilling?","acceptedAnswer":{"@type":"Answer","text":"When the stub resonance is near the frequencies of your signal. This is usual above about 10 Gb/s on thick boards. Enter your data rate to examine it."}},{"@type":"Question","name":"What is an antipad?","acceptedAnswer":{"@type":"Answer","text":"It is the hole in a copper plane around the via. A larger antipad decreases the capacitance and increases the impedance."}},{"@type":"Question","name":"Does a filled via carry more current?","acceptedAnswer":{"@type":"Answer","text":"Copper filling increases the copper area, so the current increases. Epoxy filling does not change the current much."}},{"@type":"Question","name":"How do I calculate the trace?","acceptedAnswer":{"@type":"Answer","text":"Use the microstrip line calculator for the impedance, and the signal and power integrity calculator for the eye diagram and the trace current."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/" aria-current="page">Vias</a><a href="../s-parameter-viewer/">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/">Arrays</a><a href="../rf-cascade-calculator/">Cascade</a><a href="../link-budget-calculator/">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>PCB Via Calculator</h1><p>Get the current, inductance, impedance and stub resonance of a plated via. See when you need back-drilling.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div class="work">
+    <section class="panel" aria-label="Inputs"><h2>Via and board</h2><div id="inputs"></div></section>
+    <div class="stack">
+      <div id="status" class="msg" hidden></div>
+      <div id="out" class="stack">
+        <div id="big" class="big"></div>
+        <section class="panel"><h2>Cross-section, drawn to scale</h2><div class="legend"><span><i class="sq" style="background:var(--copper)"></i>Signal</span><span><i class="sq" style="background:var(--gnd)"></i>Ground</span><span><i class="sq" style="background:var(--bad)"></i>Stub</span></div><figure id="draw" class="fig"></figure><p class="cap">The drawing shows two example planes. The copper thickness of the layers is not to scale.</p></section>
+        <section class="panel"><div class="phead"><h2>Effect of the stub</h2><button class="btn sm" id="csv" type="button">Download CSV</button></div><figure id="c-stub"></figure></section>
+        <div class="two"><section class="panel"><h2>Impedance and antipad</h2><figure id="c-z"></figure></section><section class="panel"><h2>Current and hole size</h2><figure id="c-i"></figure></section></div>
+        <section class="panel"><h2>All results</h2><dl id="rows" class="rows"></dl></section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>Via current capacity table</h2>
+    <p>The table is for one via with 20 µm plating in a 1.6 mm board and a 10 °C temperature rise.</p>
+    <div class="scroll"><table><thead><tr><th>Finished hole</th><th class="n">Current</th><th class="n">Resistance</th><th class="n">Inductance</th></tr></thead><tbody><tr><td>0.2 mm</td><td class="n">0.61 A</td><td class="n">2.07 mΩ</td><td class="n">1.37 nH</td></tr><tr><td>0.25 mm</td><td class="n">0.71 A</td><td class="n">1.69 mΩ</td><td class="n">1.31 nH</td></tr><tr><td>0.3 mm</td><td class="n">0.80 A</td><td class="n">1.43 mΩ</td><td class="n">1.26 nH</td></tr><tr><td>0.4 mm</td><td class="n">0.97 A</td><td class="n">1.09 mΩ</td><td class="n">1.18 nH</td></tr><tr><td>0.5 mm</td><td class="n">1.14 A</td><td class="n">0.88 mΩ</td><td class="n">1.11 nH</td></tr><tr><td>0.8 mm</td><td class="n">1.58 A</td><td class="n">0.56 mΩ</td><td class="n">0.97 nH</td></tr><tr><td>1 mm</td><td class="n">1.85 A</td><td class="n">0.45 mΩ</td><td class="n">0.90 nH</td></tr></tbody></table></div>
+    <h2>Via formulas</h2>
+    <p>D is the drilled hole diameter and h is the board thickness. All lengths in the capacitance equation are in inches.</p>
+    <div class="eq">Inductance of one via:  L = (μ₀/2π) · h · [ln(4h/D) + 1]
+Capacitance to planes:  C (pF) = 1.41 · εr · h · D_pad / (D_antipad − D_pad)
+Impedance, estimate:    Z = √(L/C)
+Current (IPC-2221):     I = 0.024 · ΔT^0.44 · A^0.725     (A in square mil)
+Stub resonance:         f = c / (4 · stub length · √εr)</div>
+    <p>With ground vias near the signal via, the tool uses the inductance of the full loop. The return current then has a short path.</p>
+    <h2>Via stubs and back-drilling</h2>
+    <p>The part of the via below the last signal layer is a stub. At its resonance, it is a short circuit for the signal. A usual rule is to keep the resonance above three times the Nyquist frequency.</p>
+    <div class="scroll"><table><thead><tr><th>Stub length</th><th class="n">Resonance, εr 4.2</th></tr></thead><tbody><tr><td>0.25 mm</td><td class="n">146.3 GHz</td></tr><tr><td>0.5 mm</td><td class="n">73.1 GHz</td></tr><tr><td>1 mm</td><td class="n">36.6 GHz</td></tr><tr><td>1.5 mm</td><td class="n">24.4 GHz</td></tr><tr><td>2 mm</td><td class="n">18.3 GHz</td></tr><tr><td>3 mm</td><td class="n">12.2 GHz</td></tr></tbody></table></div>
+    <h2>How to improve a via</h2>
+    <ul>
+      <li>Put one or more ground vias near each signal via that changes the reference plane.</li>
+      <li>Make the antipad larger if the via impedance is too low.</li>
+      <li>Remove the pads on layers that do not use them.</li>
+      <li>Use a deeper signal layer, a blind via or back-drilling to make the stub short.</li>
+      <li>For power, use more vias. Two small vias are usually better than one large via.</li>
+    </ul>
+    <h2>Limits of the result</h2>
+    <p>The impedance is an estimate from simple equations, and an error of 20 % is possible. The pads, the planes and the layer order have an effect that only a 3D field solver can show. The current value uses the IPC-2221 equation for inner layers. Copper planes near the via decrease its temperature.</p>
+    <h2>Questions</h2>
+    <details><summary>How much current can a 0.3 mm via carry?</summary><p>With 20 µm plating and a 10 °C rise, about 0.8 A. Use more vias in parallel for a higher current.</p></details>
+    <details><summary>What is the inductance of a via?</summary><p>A 0.3 mm via through a 1.6 mm board has about 1.3 nH. A thinner board decreases this value much more than a larger hole.</p></details>
+    <details><summary>When do I need back-drilling?</summary><p>When the stub resonance is near the frequencies of your signal. This is usual above about 10 Gb/s on thick boards. Enter your data rate to examine it.</p></details>
+    <details><summary>What is an antipad?</summary><p>It is the hole in a copper plane around the via. A larger antipad decreases the capacitance and increases the impedance.</p></details>
+    <details><summary>Does a filled via carry more current?</summary><p>Copper filling increases the copper area, so the current increases. Epoxy filling does not change the current much.</p></details>
+    <details><summary>How do I calculate the trace?</summary><p>Use the <a href="../microstrip-designer/">microstrip line calculator</a> for the impedance, and the <a href="../signal-power-integrity/">signal and power integrity calculator</a> for the eye diagram and the trace current.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/via.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-Parameter Viewer: Open S1P &amp; S2P Files Online | Electronics 101</title>
+<meta name="description" content="Free online Touchstone viewer. Open .s1p, .s2p and .snp files from HFSS, CST, ADS or a VNA. See S11, S21, VSWR, Smith chart, group delay and TDR impedance.">
+<link rel="canonical" href="https://electronics101.online/tools/s-parameter-viewer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="S-Parameter Viewer: Open S1P &amp; S2P Files Online | Electronics 101">
+<meta property="og:description" content="Free online Touchstone viewer. Open .s1p, .s2p and .snp files from HFSS, CST, ADS or a VNA. See S11, S21, VSWR, Smith chart, group delay and TDR impedance.">
+<meta property="og:url" content="https://electronics101.online/tools/s-parameter-viewer/">
+<meta property="og:image" content="https://electronics101.online/images/tools/s-parameter-viewer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"S-Parameter Viewer for Touchstone Files","url":"https://electronics101.online/tools/s-parameter-viewer/","description":"Free online Touchstone viewer. Open .s1p, .s2p and .snp files from HFSS, CST, ADS or a VNA. See S11, S21, VSWR, Smith chart, group delay and TDR impedance.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Touchstone 1 and 2 files with up to 8 ports","Magnitude, phase, VSWR, group delay and impedance","Smith chart with markers","Time-domain impedance (TDR)","Comparison of three files","Passivity, reciprocity and stability checks","CSV and Touchstone export"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"S-Parameter Viewer for Touchstone Files","item":"https://electronics101.online/tools/s-parameter-viewer/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I open an S2P file?","acceptedAnswer":{"@type":"Answer","text":"Drop the file on this page. You do not need an account or a program. You can also open the file in a text editor, because it is plain text."}},{"@type":"Question","name":"Does the tool upload my files?","acceptedAnswer":{"@type":"Answer","text":"No. The browser reads the files on your device. The page does not send them to a server."}},{"@type":"Question","name":"How do I export a Touchstone file from HFSS?","acceptedAnswer":{"@type":"Answer","text":"Open the solution data of the setup and select the matrix data view. Then use the export function and select a Touchstone file type. The menu names can change between versions."}},{"@type":"Question","name":"Why is S21 higher than 0 dB?","acceptedAnswer":{"@type":"Answer","text":"An amplifier has gain, so this is correct for an active part. For a passive part, the usual cause is a calibration error."}},{"@type":"Question","name":"What S11 is good for an antenna?","acceptedAnswer":{"@type":"Answer","text":"The usual limit is −10 dB. The antenna then reflects 10 % of the power. Some mobile antennas use −6 dB."}},{"@type":"Question","name":"Can I compare a simulation with a measurement?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open both files. The first file has a solid line and the second file has a dashed line. To design the matching network, use the Smith chart tool."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/">Vias</a><a href="../s-parameter-viewer/" aria-current="page">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/">Arrays</a><a href="../rf-cascade-calculator/">Cascade</a><a href="../link-budget-calculator/">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>S-Parameter Viewer for Touchstone Files</h1><p>Open a file from HFSS, CST, ADS or a network analyser. Compare up to three files. Your files stay on your device.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div class="work">
+    <div class="stack">
+      <section class="panel" aria-label="Files"><h2>Files</h2>
+        <label class="drop" id="drop"><input type="file" id="file" multiple accept=".s1p,.s2p,.s3p,.s4p,.s5p,.s6p,.s7p,.s8p,.snp,.ts,.txt"><b>Open Touchstone files</b><span>or drop them on this page</span></label>
+        <ul id="files" class="files"></ul><h2 style="margin-top:16px">Examples</h2><div class="chips" id="ex"></div></section>
+      <section class="panel" id="pbox" aria-label="Parameters"><h2>Parameters, up to four</h2><div class="chips" id="params" style="margin:0"></div></section>
+      <section class="panel" aria-label="Settings"><h2>Chart and markers</h2><div id="inputs"></div></section>
+    </div>
+    <div class="stack">
+      <div id="status" class="msg" role="status" hidden></div>
+      <div id="out" class="stack">
+        <div id="big" class="big"></div>
+        <section class="panel"><div class="phead"><h2>S-parameters and frequency</h2><div class="bar"><button class="btn sm" id="x-csv" type="button">Download CSV</button><button class="btn sm" id="x-snp" type="button">Download Touchstone</button></div></div><figure id="c-main"></figure></section>
+        <section class="panel"><h2>Marker values</h2><div class="scroll"><table id="marks"></table></div></section>
+        <div class="two"><section class="panel"><h2>Smith chart</h2><figure id="smith"></figure><p class="cap">Inside the dashed circle, the match is better than the limit.</p></section>
+        <section class="panel"><h2>File data</h2><dl id="rows" class="rows"></dl></section></div>
+        <section class="panel"><h2>Impedance along the line (TDR)</h2><figure id="c-tdr"></figure><p class="cap" id="tdr-note"></p></section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>How to use the viewer</h2>
+    <ol>
+      <li>Select “Open Touchstone files”, or drop the files on the page.</li>
+      <li>Select the parameters that you want to see, for example S11 and S21.</li>
+      <li>Select the chart type: magnitude, VSWR, phase, group delay or impedance.</li>
+      <li>Enter a marker frequency to read exact values.</li>
+      <li>Open a second file to compare a simulation with a measurement.</li>
+    </ol>
+    <h2>What S-parameters mean</h2>
+    <p>S-parameters give the waves that leave a circuit for a wave that enters it. The first number is the output port and the second number is the input port.</p>
+    <div class="scroll"><table><thead><tr><th>Parameter</th><th>Meaning</th><th>Good value</th></tr></thead><tbody>
+      <tr><td>S11</td><td>Reflection at port 1</td><td>Below −10 dB for most antennas</td></tr>
+      <tr><td>S21</td><td>Transmission from port 1 to port 2</td><td>Near 0 dB for a cable or a filter passband</td></tr>
+      <tr><td>S12</td><td>Transmission from port 2 to port 1</td><td>Equal to S21 for a passive part</td></tr>
+      <tr><td>S22</td><td>Reflection at port 2</td><td>Below −10 dB for most circuits</td></tr>
+    </tbody></table></div>
+    <h2>S11, VSWR and reflected power</h2>
+    <div class="scroll"><table><thead><tr><th>S11</th><th class="n">VSWR</th><th class="n">Reflected power</th><th class="n">Mismatch loss</th></tr></thead><tbody><tr><td>−3 dB</td><td class="n">5.85 : 1</td><td class="n">50.1 %</td><td class="n">3.021 dB</td></tr><tr><td>−6 dB</td><td class="n">3.01 : 1</td><td class="n">25.1 %</td><td class="n">1.256 dB</td></tr><tr><td>−10 dB</td><td class="n">1.92 : 1</td><td class="n">10.0 %</td><td class="n">0.458 dB</td></tr><tr><td>−15 dB</td><td class="n">1.43 : 1</td><td class="n">3.2 %</td><td class="n">0.140 dB</td></tr><tr><td>−20 dB</td><td class="n">1.22 : 1</td><td class="n">1.0 %</td><td class="n">0.044 dB</td></tr><tr><td>−30 dB</td><td class="n">1.07 : 1</td><td class="n">0.1 %</td><td class="n">0.004 dB</td></tr></tbody></table></div>
+    <h2>The Touchstone file format</h2>
+    <p>A Touchstone file is a text file. The option line starts with #. It gives the frequency unit, the parameter type, the number format and the reference impedance.</p>
+    <div class="eq">! This is a comment
+# GHz S MA R 50
+! freq  |S11| angle  |S21| angle  |S12| angle  |S22| angle
+1.0     0.10  -20    0.98  -45    0.98  -45    0.11  -30</div>
+    <ul>
+      <li><b>MA</b> is magnitude and angle. <b>DB</b> is decibels and angle. <b>RI</b> is real and imaginary.</li>
+      <li>In a two-port file, S21 comes before S12.</li>
+      <li>The number in the file extension is the number of ports.</li>
+    </ul>
+    <h2>Time-domain reflectometry (TDR)</h2>
+    <p>The TDR chart changes S11 into impedance along the line. Use it to find a bad connector, a narrow trace or a via. The detail depends on the highest frequency. Data to 20 GHz shows faults of a few millimetres.</p>
+    <p>The chart needs data that starts near 0 Hz. For an antenna or a band-pass filter, the chart does not show a real impedance profile.</p>
+    <h2>Limits</h2>
+    <p>The viewer reads S-parameters with one reference impedance for all ports. It does not read mixed-mode data, half matrices, or Y- and Z-parameter files. The TDR chart does not correct the values behind a large fault.</p>
+    <h2>Questions</h2>
+    <details><summary>How do I open an S2P file?</summary><p>Drop the file on this page. You do not need an account or a program. You can also open the file in a text editor, because it is plain text.</p></details>
+    <details><summary>Does the tool upload my files?</summary><p>No. The browser reads the files on your device. The page does not send them to a server.</p></details>
+    <details><summary>How do I export a Touchstone file from HFSS?</summary><p>Open the solution data of the setup and select the matrix data view. Then use the export function and select a Touchstone file type. The menu names can change between versions.</p></details>
+    <details><summary>Why is S21 higher than 0 dB?</summary><p>An amplifier has gain, so this is correct for an active part. For a passive part, the usual cause is a calibration error.</p></details>
+    <details><summary>What S11 is good for an antenna?</summary><p>The usual limit is −10 dB. The antenna then reflects 10 % of the power. Some mobile antennas use −6 dB.</p></details>
+    <details><summary>Can I compare a simulation with a measurement?</summary><p>Yes. Open both files. The first file has a solid line and the second file has a dashed line. To design the matching network, use the <a href="../smith-chart/">Smith chart tool</a>.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/rf.js"></script>
+<script src="../assets/touchstone.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

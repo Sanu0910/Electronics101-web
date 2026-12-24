@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilkinson Divider &amp; Branch-Line Coupler Calculator | Electronics 101</title>
+<meta name="description" content="Free calculator for the Wilkinson power divider, branch-line coupler and rat-race coupler. Get line widths, lengths, resistor, layout and S-parameters.">
+<link rel="canonical" href="https://electronics101.online/tools/coupler-divider-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="Wilkinson Divider &amp; Branch-Line Coupler Calculator | Electronics 101">
+<meta property="og:description" content="Free calculator for the Wilkinson power divider, branch-line coupler and rat-race coupler. Get line widths, lengths, resistor, layout and S-parameters.">
+<meta property="og:url" content="https://electronics101.online/tools/coupler-divider-calculator/">
+<meta property="og:image" content="https://electronics101.online/images/tools/coupler-divider-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Wilkinson Divider and Coupler Calculator","url":"https://electronics101.online/tools/coupler-divider-calculator/","description":"Free calculator for the Wilkinson power divider, branch-line coupler and rat-race coupler. Get line widths, lengths, resistor, layout and S-parameters.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Wilkinson divider with equal and unequal outputs","Branch-line (90°) coupler","Rat-race (180°) coupler","Microstrip widths and lengths","S-parameters with line loss","Layout drawing to scale","Touchstone and CSV export"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"Wilkinson Divider and Coupler Calculator","item":"https://electronics101.online/tools/coupler-divider-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does a Wilkinson divider need a resistor?","acceptedAnswer":{"@type":"Answer","text":"The resistor isolates the two outputs and matches them. With equal loads, no current flows in it, so it does not cause loss."}},{"@type":"Question","name":"What is the loss of a Wilkinson divider?","acceptedAnswer":{"@type":"Answer","text":"Each output gets half of the power, which is −3 dB. This is not a loss. The real loss comes from the copper and the board, and is usually 0.1 to 0.5 dB."}},{"@type":"Question","name":"Which resistor size do I use?","acceptedAnswer":{"@type":"Answer","text":"Use a small surface-mount part, for example 0402 above 3 GHz. A large part adds length and capacitance. If you combine two sources, examine the power rating."}},{"@type":"Question","name":"How do I get more bandwidth?","acceptedAnswer":{"@type":"Answer","text":"Use more sections in the Wilkinson divider or the branch-line coupler. This tool designs the one-section type."}},{"@type":"Question","name":"What is the difference between a branch-line and a rat-race coupler?","acceptedAnswer":{"@type":"Answer","text":"The outputs of a branch-line coupler have a 90° difference. The outputs of a rat-race coupler have 0° or 180°, and this depends on the input port."}},{"@type":"Question","name":"How do I examine the exported file?","acceptedAnswer":{"@type":"Answer","text":"Open the .s3p or .s4p file in the S-parameter viewer, or in your circuit simulator."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/">Vias</a><a href="../s-parameter-viewer/">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/" aria-current="page">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/">Arrays</a><a href="../rf-cascade-calculator/">Cascade</a><a href="../link-budget-calculator/">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>Wilkinson Divider and Coupler Calculator</h1><p>Get the microstrip dimensions, a layout to scale and the S-parameters for three power dividers, with equal or unequal outputs.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div id="tabs" class="tabs" aria-label="Circuit"></div>
+  <div class="work" id="pane" role="tabpanel">
+    <section class="panel" aria-label="Inputs"><h2>Design</h2><div id="inputs"></div></section>
+    <div class="stack">
+      <div id="status" class="msg" hidden></div>
+      <div id="out" class="stack">
+        <div id="big" class="big"></div>
+        <section class="panel"><h2>Layout, drawn to scale</h2><figure id="draw" class="fig"></figure></section>
+        <section class="panel"><h2>Line dimensions</h2><div class="scroll"><table><thead><tr><th>Line</th><th class="n">Impedance</th><th class="n">Width</th><th class="n">Length</th><th class="n">Electrical</th></tr></thead><tbody id="lines"></tbody></table></div></section>
+        <section class="panel"><div class="phead"><h2>S-parameters</h2><div class="bar"><button class="btn sm" id="x-snp" type="button">Touchstone</button><button class="btn sm" id="x-csv" type="button">CSV</button></div></div><figure id="c-s"></figure></section>
+        <div class="two"><section class="panel"><h2>Output balance</h2><figure id="c-p"></figure></section><section class="panel"><h2>Phase difference of the outputs</h2><figure id="c-ph"></figure></section></div>
+        <section class="panel"><h2>Details</h2><dl id="rows" class="rows"></dl></section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>Which circuit to use</h2>
+    <div class="scroll"><table><thead><tr><th>Circuit</th><th>Output phase</th><th>Usual bandwidth</th><th>Use</th></tr></thead><tbody>
+      <tr><td>Wilkinson divider</td><td>0°</td><td>Wide</td><td>Array feeds, power splitting and combining</td></tr>
+      <tr><td>Branch-line coupler</td><td>90°</td><td>About 10 %</td><td>Circular polarisation, balanced amplifiers</td></tr>
+      <tr><td>Rat-race coupler</td><td>0° or 180°</td><td>About 20 %</td><td>Balanced mixers, monopulse radar</td></tr>
+    </tbody></table></div>
+    <h2>Wilkinson divider formula</h2>
+    <p>For equal outputs, both arms are a quarter wavelength long. The resistor absorbs the difference between the outputs, so they are isolated.</p>
+    <div class="eq">Equal split:    Z_arm = √2 · Z₀ = 70.7 Ω      R = 2 · Z₀ = 100 Ω
+
+Unequal split, K² = P₃/P₂:
+Z₃ = Z₀ · √((1 + K²)/K³)      Z₂ = K² · Z₃      R = Z₀ · (K + 1/K)</div>
+    <h2>Branch-line and rat-race formula</h2>
+    <div class="eq">Branch-line, equal:   main line = Z₀/√2 = 35.4 Ω      branches = Z₀ = 50 Ω
+Rat-race, equal:      ring = √2 · Z₀ = 70.7 Ω         circumference = 1.5 wavelengths</div>
+    <h2>Line impedances for unequal outputs in a 50 Ω system</h2>
+    <div class="scroll"><table><thead><tr><th>Port 2 / port 3</th><th class="n">Wilkinson arms</th><th class="n">Branch-line main / branch</th><th class="n">Rat-race ring</th></tr></thead><tbody><tr><td>0 dB</td><td class="n">70.7 / 70.7 Ω</td><td class="n">35.4 / 50.0 Ω</td><td class="n">70.7 / 70.7 Ω</td></tr><tr><td>1 dB</td><td class="n">63.2 / 79.6 Ω</td><td class="n">37.3 / 56.1 Ω</td><td class="n">67.0 / 75.1 Ω</td></tr><tr><td>2 dB</td><td class="n">56.9 / 90.2 Ω</td><td class="n">39.2 / 62.9 Ω</td><td class="n">63.9 / 80.4 Ω</td></tr><tr><td>3 dB</td><td class="n">51.5 / 102.8 Ω</td><td class="n">40.8 / 70.6 Ω</td><td class="n">61.3 / 86.5 Ω</td></tr><tr><td>6 dB</td><td class="n">39.6 / 157.6 Ω</td><td class="n">44.7 / 99.8 Ω</td><td class="n">55.9 / 111.6 Ω</td></tr></tbody></table></div>
+    <h2>Microstrip widths at 2.4 GHz</h2>
+    <div class="scroll"><table><thead><tr><th>Board</th><th class="n">35.4 Ω</th><th class="n">50 Ω</th><th class="n">70.7 Ω</th></tr></thead><tbody><tr><td>FR-4, 1.6 mm</td><td class="n">5.18 mm</td><td class="n">3.02 mm</td><td class="n">1.57 mm</td></tr><tr><td>RO4003C, 0.508 mm</td><td class="n">1.92 mm</td><td class="n">1.14 mm</td><td class="n">0.604 mm</td></tr><tr><td>RT/duroid 5880, 0.787 mm</td><td class="n">3.90 mm</td><td class="n">2.38 mm</td><td class="n">1.34 mm</td></tr></tbody></table></div>
+    <h2>Limits of the result</h2>
+    <p>The model uses ideal junctions between microstrip lines. At high frequencies, the T-junctions, the bends and the resistor change the centre frequency. Use the dimensions as a start point. Then simulate the layout in an EM simulator.</p>
+    <h2>Questions</h2>
+    <details><summary>Why does a Wilkinson divider need a resistor?</summary><p>The resistor isolates the two outputs and matches them. With equal loads, no current flows in it, so it does not cause loss.</p></details>
+    <details><summary>What is the loss of a Wilkinson divider?</summary><p>Each output gets half of the power, which is −3 dB. This is not a loss. The real loss comes from the copper and the board, and is usually 0.1 to 0.5 dB.</p></details>
+    <details><summary>Which resistor size do I use?</summary><p>Use a small surface-mount part, for example 0402 above 3 GHz. A large part adds length and capacitance. If you combine two sources, examine the power rating.</p></details>
+    <details><summary>How do I get more bandwidth?</summary><p>Use more sections in the Wilkinson divider or the branch-line coupler. This tool designs the one-section type.</p></details>
+    <details><summary>What is the difference between a branch-line and a rat-race coupler?</summary><p>The outputs of a branch-line coupler have a 90° difference. The outputs of a rat-race coupler have 0° or 180°, and this depends on the input port.</p></details>
+    <details><summary>How do I examine the exported file?</summary><p>Open the .s3p or .s4p file in the <a href="../s-parameter-viewer/">S-parameter viewer</a>, or in your circuit simulator.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/rf.js"></script>
+<script src="../assets/field.js"></script>
+<script src="../assets/xsection.js"></script>
+<script src="../assets/coupler.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

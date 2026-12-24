@@ -119,6 +119,31 @@ td.n{font-family:"JetBrains Mono",monospace}
 tr.pick{cursor:pointer}
 tr.pick:hover td,tr[aria-selected=true] td{background:var(--panel2)}
 
+/* files, stages and elements */
+.drop{display:grid;place-items:center;gap:2px;text-align:center;border:2px dashed var(--line2);border-radius:12px;padding:20px 12px;cursor:pointer;background:var(--field)}
+.drop:hover,.drop.over,.drop:focus-within{border-color:var(--accent)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop b{color:var(--accent)}
+.drop span,.files small{font-size:12.5px;color:var(--faint)}
+.files{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.files li{display:flex;align-items:center;gap:10px}
+.files i{flex:none;width:22px;border-top:3px solid var(--fg)}
+.files span{flex:1;min-width:0}
+.files b{display:block;font-size:13.5px;font-weight:600;overflow-wrap:anywhere;line-height:1.35}
+.files small{display:block}
+.cell input[type=checkbox]{min-width:0;width:18px;min-height:18px;height:18px;accent-color:var(--accent)}
+.cell input[type=text]{font-family:Sora,system-ui,sans-serif;min-width:130px}
+.cell input[aria-invalid=true]{border-color:var(--bad)}
+.stages table{min-width:760px}
+.acts,#lines td:first-child{white-space:nowrap}
+.acts .btn{margin-right:4px}
+.share{display:flex;align-items:center;gap:10px;min-width:150px}
+.share i{flex:none;height:10px;border-radius:0 4px 4px 0;background:var(--s1);max-width:55%}
+.share span{font-size:13px;white-space:nowrap}
+.map{display:grid;gap:3px;max-width:900px}
+.map div{aspect-ratio:1;display:grid;place-items:center;background:var(--field);border-radius:5px;max-width:64px;width:100%}
+.map i{width:calc(14% + 74%*var(--a));aspect-ratio:1;border-radius:50%;background:linear-gradient(var(--fg),var(--fg)) 50% 0/2px 50% no-repeat,var(--s1);transform:rotate(var(--p))}
+
 /* article */
 .doc{max-width:76ch;padding:44px 0 20px}
 .doc h2{font-size:1.4rem;letter-spacing:-.01em;margin:42px 0 10px}

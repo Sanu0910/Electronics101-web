@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phased Array Calculator: Beam Steering &amp; Pattern | Electronics 101</title>
+<meta name="description" content="Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.">
+<link rel="canonical" href="https://electronics101.online/tools/phased-array-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="Phased Array Calculator: Beam Steering &amp; Pattern | Electronics 101">
+<meta property="og:description" content="Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.">
+<meta property="og:url" content="https://electronics101.online/tools/phased-array-calculator/">
+<meta property="og:image" content="https://electronics101.online/images/tools/phased-array-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Phased Array Antenna Calculator","url":"https://electronics101.online/tools/phased-array-calculator/","description":"Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Linear and planar arrays up to 64 × 64","Beam steering with phase shifter bits","Taylor, Chebyshev and cosine tapers","Grating lobe check and scan limit","Beam squint","Polar and 3D patterns","Element weights as CSV"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"Phased Array Antenna Calculator","item":"https://electronics101.online/tools/phased-array-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What spacing do I use between the elements?","acceptedAnswer":{"@type":"Answer","text":"Half a wavelength is the usual value. It permits a scan to the horizon with no grating lobe. If the array scans only a small angle, a larger spacing gives more gain."}},{"@type":"Question","name":"How many elements do I need?","acceptedAnswer":{"@type":"Answer","text":"Two times the elements gives about 3 dB more directivity. In a linear array, the beamwidth becomes half as wide."}},{"@type":"Question","name":"Why does the gain decrease when I steer the beam?","acceptedAnswer":{"@type":"Answer","text":"The array looks smaller from the side, and each element radiates less to the side. At 60°, the loss is usually 3 to 5 dB."}},{"@type":"Question","name":"How many phase shifter bits do I need?","acceptedAnswer":{"@type":"Answer","text":"Four to six bits are usual. With few bits, the sidelobes increase and the beam angle has a small error. Select the number of bits to see the effect."}},{"@type":"Question","name":"Does the directivity include loss?","acceptedAnswer":{"@type":"Answer","text":"No. Subtract the loss of the elements, the feed network and the phase shifters to get the gain."}},{"@type":"Question","name":"How do I design the element?","acceptedAnswer":{"@type":"Answer","text":"Use the antenna calculator for a patch or a dipole, and the divider calculator for the feed network."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/">Vias</a><a href="../s-parameter-viewer/">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/" aria-current="page">Arrays</a><a href="../rf-cascade-calculator/">Cascade</a><a href="../link-budget-calculator/">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>Phased Array Antenna Calculator</h1><p>Steer a linear or planar array and see the pattern change. Get the phase and the amplitude for each element.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div class="work">
+    <section class="panel" aria-label="Inputs"><h2>Array and beam</h2><div id="inputs"></div><p style="margin:16px 0 0"><button class="btn pri" id="play" type="button" aria-pressed="false">Sweep the beam</button></p></section>
+    <div class="stack">
+      <div id="big" class="big"></div>
+      <div id="status" class="msg" hidden></div>
+      <section class="panel"><div class="phead"><h2>Pattern in the beam plane</h2><button class="btn sm" id="csv" type="button">Download CSV</button></div><figure id="c-cut"></figure></section>
+      <div class="two"><section class="panel"><h2>Polar pattern, relative to the peak</h2><figure id="polar"></figure></section><section class="panel"><h2>3D pattern</h2><figure id="p3d"></figure></section></div>
+      <section class="panel"><div class="phead"><h2>Elements: size shows amplitude, the hand shows phase</h2><button class="btn sm" id="x-w" type="button">Weights as CSV</button></div><div class="scroll"><div id="map" class="map"></div></div></section>
+      <div class="two"><section class="panel"><h2>All results</h2><dl id="rows" class="rows"></dl></section>
+      <section class="panel"><details open><summary><b>Element table along x</b></summary><div class="scroll" style="max-height:330px;overflow-y:auto"><table><thead><tr><th>Element</th><th class="n">Amplitude</th><th class="n">dB</th><th class="n">Phase</th><th class="n">Delay</th></tr></thead><tbody id="tbl"></tbody></table></div></details></section></div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>How a phased array steers the beam</h2>
+    <p>Each element sends the same signal with a different phase. In one direction, all waves arrive together and add. The phase step between elements sets this direction. No part moves.</p>
+    <div class="eq">Phase step:     Δφ = −360° · (d/λ) · sin θ₀
+Array factor:   AF(θ) = Σ aₙ · exp(j · n · [2π(d/λ) sin θ + Δφ])
+Total pattern:  element pattern × array factor</div>
+    <h2>Number of elements, beamwidth and directivity</h2>
+    <p>The table is for a uniform linear array with half-wavelength spacing and no steering. The elements radiate equally in all directions.</p>
+    <div class="scroll"><table><thead><tr><th>Elements</th><th class="n">Beamwidth</th><th class="n">Directivity</th><th class="n">First sidelobe</th></tr></thead><tbody><tr><td>4</td><td class="n">26.3°</td><td class="n">6.0 dBi</td><td class="n">−11.3 dB</td></tr><tr><td>8</td><td class="n">12.8°</td><td class="n">9.0 dBi</td><td class="n">−12.8 dB</td></tr><tr><td>16</td><td class="n">6.4°</td><td class="n">12.0 dBi</td><td class="n">−13.1 dB</td></tr><tr><td>32</td><td class="n">3.2°</td><td class="n">15.1 dBi</td><td class="n">−13.2 dB</td></tr></tbody></table></div>
+    <h2>Grating lobes and element spacing</h2>
+    <p>A grating lobe is a second main beam in a wrong direction. It occurs when the spacing is too large for the scan angle.</p>
+    <div class="eq">Largest spacing:  d/λ = 1 / (1 + |sin θ₀|)</div>
+    <div class="scroll"><table><thead><tr><th>Scan angle</th><th class="n">Largest spacing</th></tr></thead><tbody><tr><td>±0°</td><td class="n">1.000 λ</td></tr><tr><td>±15°</td><td class="n">0.794 λ</td></tr><tr><td>±30°</td><td class="n">0.667 λ</td></tr><tr><td>±45°</td><td class="n">0.586 λ</td></tr><tr><td>±60°</td><td class="n">0.536 λ</td></tr><tr><td>±90°</td><td class="n">0.500 λ</td></tr></tbody></table></div>
+    <h2>Amplitude taper</h2>
+    <ul>
+      <li><b>Uniform:</b> the narrowest beam and the highest gain, but the first sidelobe is about −13 dB.</li>
+      <li><b>Chebyshev:</b> all sidelobes have the same level. It gives the narrowest beam for that level.</li>
+      <li><b>Taylor:</b> the near sidelobes have the level that you want and the far sidelobes decrease. This is the usual selection for large arrays.</li>
+    </ul>
+    <h2>Beam squint</h2>
+    <p>Phase shifters give the same phase at all frequencies, but the wavelength changes. The beam then moves when the frequency changes. Wide-band arrays use time delay to prevent this. Open “Advanced settings” and change the frequency offset to see it.</p>
+    <h2>Limits of the result</h2>
+    <p>The tool does not include mutual coupling, edge effects or the loss of the feed. In a real array, the element pattern and the match change with the scan angle. Use a full-wave simulator for the final design.</p>
+    <h2>Questions</h2>
+    <details><summary>What spacing do I use between the elements?</summary><p>Half a wavelength is the usual value. It permits a scan to the horizon with no grating lobe. If the array scans only a small angle, a larger spacing gives more gain.</p></details>
+    <details><summary>How many elements do I need?</summary><p>Two times the elements gives about 3 dB more directivity. In a linear array, the beamwidth becomes half as wide.</p></details>
+    <details><summary>Why does the gain decrease when I steer the beam?</summary><p>The array looks smaller from the side, and each element radiates less to the side. At 60°, the loss is usually 3 to 5 dB.</p></details>
+    <details><summary>How many phase shifter bits do I need?</summary><p>Four to six bits are usual. With few bits, the sidelobes increase and the beam angle has a small error. Select the number of bits to see the effect.</p></details>
+    <details><summary>Does the directivity include loss?</summary><p>No. Subtract the loss of the elements, the feed network and the phase shifters to get the gain.</p></details>
+    <details><summary>How do I design the element?</summary><p>Use the <a href="../antenna-calculator/">antenna calculator</a> for a patch or a dipole, and the <a href="../coupler-divider-calculator/">divider calculator</a> for the feed network.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/array.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

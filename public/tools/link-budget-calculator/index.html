@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Budget Calculator: Path Loss, Range &amp; Radar | Electronics 101</title>
+<meta name="description" content="Free link budget calculator. Get free-space path loss, received power, fade margin and maximum range for Wi-Fi, LoRa, 5G and satellite links, and radar range.">
+<link rel="canonical" href="https://electronics101.online/tools/link-budget-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="Link Budget Calculator: Path Loss, Range &amp; Radar | Electronics 101">
+<meta property="og:description" content="Free link budget calculator. Get free-space path loss, received power, fade margin and maximum range for Wi-Fi, LoRa, 5G and satellite links, and radar range.">
+<meta property="og:url" content="https://electronics101.online/tools/link-budget-calculator/">
+<meta property="og:image" content="https://electronics101.online/images/tools/link-budget-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Link Budget Calculator and Radar Range Calculator","url":"https://electronics101.online/tools/link-budget-calculator/","description":"Free link budget calculator. Get free-space path loss, received power, fade margin and maximum range for Wi-Fi, LoRa, 5G and satellite links, and radar range.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Free space, two-ray and path loss exponent models","Received power, margin and largest distance","EIRP, Fresnel zone and Shannon capacity","Radar range equation with pulse integration","Range resolution, unambiguous range and speed","Wi-Fi, LoRa, 5G, satellite and radar examples"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"Link Budget Calculator and Radar Range Calculator","item":"https://electronics101.online/tools/link-budget-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good link margin?","acceptedAnswer":{"@type":"Answer","text":"For a short Wi-Fi or IoT link, 10 dB is a usual start value. For a link that must work almost all the time, use 20 to 40 dB."}},{"@type":"Question","name":"How far does LoRa go?","acceptedAnswer":{"@type":"Answer","text":"In open country, 5 to 15 km is usual. In a city, 1 to 3 km is usual. The antenna height is very important. Select the LoRa example and change the path loss exponent."}},{"@type":"Question","name":"Why do high frequencies have more path loss?","acceptedAnswer":{"@type":"Answer","text":"The space itself does not absorb more power. An antenna with the same gain is smaller at a high frequency, so it receives less power."}},{"@type":"Question","name":"What is EIRP?","acceptedAnswer":{"@type":"Answer","text":"EIRP is the transmitter power minus the cable loss plus the antenna gain. Many countries limit this value. Examine the local rules before you transmit."}},{"@type":"Question","name":"What is the Fresnel zone?","acceptedAnswer":{"@type":"Answer","text":"It is the space around the direct path that the wave uses. Keep at least 60 % of the first zone free of obstacles."}},{"@type":"Question","name":"How do I calculate the receiver noise figure?","acceptedAnswer":{"@type":"Answer","text":"Use the RF cascade calculator. For the antenna gain, use the antenna calculator."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/">Vias</a><a href="../s-parameter-viewer/">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/">Arrays</a><a href="../rf-cascade-calculator/">Cascade</a><a href="../link-budget-calculator/" aria-current="page">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>Link Budget Calculator and Radar Range Calculator</h1><p>Find out if a radio link works, how far it goes, and how far a radar can see a target.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div id="tabs" class="tabs" aria-label="Calculation"></div>
+  <div class="work">
+    <div class="stack">
+      <section class="panel" data-tab="link" aria-label="Examples"><h2>Examples</h2><div class="chips" id="p-link" style="margin:0"></div></section>
+      <section class="panel" data-tab="link" aria-label="Radio link"><h2>Radio link</h2><div id="f-link"></div></section>
+      <section class="panel" data-tab="radar" aria-label="Examples" hidden><h2>Examples</h2><div class="chips" id="p-radar" style="margin:0"></div></section>
+      <section class="panel" data-tab="radar" aria-label="Radar" hidden><h2>Radar and target</h2><div id="f-radar"></div></section>
+    </div>
+    <div>
+      <div id="pane-link" class="stack">
+        <div id="b-link" class="big"></div><div id="m-link" class="msg" hidden></div>
+        <section class="panel"><div class="phead"><h2>Received power and distance</h2><button class="btn sm" id="csv" type="button">Download CSV</button></div><figure id="c-link"></figure></section>
+        <section class="panel"><h2>Level at each step</h2><figure id="c-steps"></figure><div class="scroll"><table><thead><tr><th>Step</th><th class="n">Change</th><th class="n">Level after the step</th></tr></thead><tbody id="steps"></tbody></table></div></section>
+        <section class="panel"><h2>All results</h2><dl id="r-link" class="rows"></dl></section>
+      </div>
+      <div id="pane-radar" class="stack" hidden>
+        <div id="b-radar" class="big"></div><div id="m-radar" class="msg" hidden></div>
+        <section class="panel"><div class="phead"><h2>Signal-to-noise ratio and range</h2><button class="btn sm" id="csv2" type="button">Download CSV</button></div><figure id="c-radar"></figure><p class="cap">The light area is between the blind range and the unambiguous range.</p></section>
+        <section class="panel"><h2>All results</h2><dl id="r-radar" class="rows"></dl></section>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>Link budget formula</h2>
+    <p>A link budget adds all gains and subtracts all losses between the transmitter and the receiver.</p>
+    <div class="eq">Received power = transmitter power + antenna gains − cable losses − path loss
+Link margin = received power − receiver sensitivity
+Free-space path loss (dB) = 32.45 + 20·log₁₀(distance in km) + 20·log₁₀(frequency in MHz)</div>
+    <h2>Free-space path loss table</h2>
+    <div class="scroll"><table><thead><tr><th>Frequency</th><th class="n">10 m</th><th class="n">100 m</th><th class="n">1 km</th><th class="n">10 km</th></tr></thead><tbody><tr><td>868 MHz</td><td class="n">51.2 dB</td><td class="n">71.2 dB</td><td class="n">91.2 dB</td><td class="n">111.2 dB</td></tr><tr><td>2.4 GHz</td><td class="n">60.1 dB</td><td class="n">80.1 dB</td><td class="n">100.1 dB</td><td class="n">120.1 dB</td></tr><tr><td>3.5 GHz</td><td class="n">63.3 dB</td><td class="n">83.3 dB</td><td class="n">103.3 dB</td><td class="n">123.3 dB</td></tr><tr><td>5.8 GHz</td><td class="n">67.7 dB</td><td class="n">87.7 dB</td><td class="n">107.7 dB</td><td class="n">127.7 dB</td></tr><tr><td>28 GHz</td><td class="n">81.4 dB</td><td class="n">101.4 dB</td><td class="n">121.4 dB</td><td class="n">141.4 dB</td></tr></tbody></table></div>
+    <p>Two times the distance adds 6 dB of loss in free space.</p>
+    <h2>Which path model to use</h2>
+    <ul>
+      <li><b>Free space:</b> satellites, and links with a clear path between high antennas.</li>
+      <li><b>Two-ray:</b> open, flat ground with low antennas. Past the break point, two times the distance adds 12 dB.</li>
+      <li><b>Path loss exponent:</b> cities and buildings. Use about 3 for a suburb, 3.5 for a city, and 4 for a building with many walls.</li>
+    </ul>
+    <h2>Fade margin</h2>
+    <p>Rain, movement and obstacles change the received power. A margin of 10 dB is a usual start for a short link. Long microwave links use 20 to 40 dB.</p>
+    <h2>Radar range equation</h2>
+    <p>The radar signal goes to the target and comes back. The echo then decreases with the fourth power of the range. You need 16 times the power for two times the range.</p>
+    <div class="eq">P_echo = P_t · G² · λ² · σ / ((4π)³ · R⁴ · L)
+Range resolution = c / (2B)      Unambiguous range = c / (2 · PRF)</div>
+    <div class="scroll"><table><thead><tr><th>Bandwidth</th><th class="n">Range resolution</th></tr></thead><tbody><tr><td>1 MHz</td><td class="n">149.9 m</td></tr><tr><td>10 MHz</td><td class="n">15.0 m</td></tr><tr><td>150 MHz</td><td class="n">99.9 cm</td></tr><tr><td>1 GHz</td><td class="n">15.0 cm</td></tr><tr><td>4 GHz</td><td class="n">3.7 cm</td></tr></tbody></table></div>
+    <h2>Limits of the result</h2>
+    <p>The models give a mean value. Real links change with time, buildings and weather. Before you install a link, examine the terrain and measure the signal. The radar calculation is for a pulse radar with one antenna. It has no clutter, multipath or target fluctuation, so the real range is usually less.</p>
+    <h2>Questions</h2>
+    <details><summary>What is a good link margin?</summary><p>For a short Wi-Fi or IoT link, 10 dB is a usual start value. For a link that must work almost all the time, use 20 to 40 dB.</p></details>
+    <details><summary>How far does LoRa go?</summary><p>In open country, 5 to 15 km is usual. In a city, 1 to 3 km is usual. The antenna height is very important. Select the LoRa example and change the path loss exponent.</p></details>
+    <details><summary>Why do high frequencies have more path loss?</summary><p>The space itself does not absorb more power. An antenna with the same gain is smaller at a high frequency, so it receives less power.</p></details>
+    <details><summary>What is EIRP?</summary><p>EIRP is the transmitter power minus the cable loss plus the antenna gain. Many countries limit this value. Examine the local rules before you transmit.</p></details>
+    <details><summary>What is the Fresnel zone?</summary><p>It is the space around the direct path that the wave uses. Keep at least 60 % of the first zone free of obstacles.</p></details>
+    <details><summary>How do I calculate the receiver noise figure?</summary><p>Use the <a href="../rf-cascade-calculator/">RF cascade calculator</a>. For the antenna gain, use the <a href="../antenna-calculator/">antenna calculator</a>.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/system.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

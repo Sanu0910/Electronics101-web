@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF Cascade Calculator: Noise Figure, IP3, P1dB | Electronics 101</title>
+<meta name="description" content="Free RF cascade calculator. Add your amplifier, filter, mixer and cable stages to get total gain, noise figure, IP3, P1dB, sensitivity and dynamic range.">
+<link rel="canonical" href="https://electronics101.online/tools/rf-cascade-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Electronics 101">
+<meta property="og:title" content="RF Cascade Calculator: Noise Figure, IP3, P1dB | Electronics 101">
+<meta property="og:description" content="Free RF cascade calculator. Add your amplifier, filter, mixer and cable stages to get total gain, noise figure, IP3, P1dB, sensitivity and dynamic range.">
+<meta property="og:url" content="https://electronics101.online/tools/rf-cascade-calculator/">
+<meta property="og:image" content="https://electronics101.online/images/tools/rf-cascade-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../brand/icon-192.png">
+<link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/tool.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RF Cascade Calculator: Noise Figure, IP3 and Gain","url":"https://electronics101.online/tools/rf-cascade-calculator/","description":"Free RF cascade calculator. Add your amplifier, filter, mixer and cable stages to get total gain, noise figure, IP3, P1dB, sensitivity and dynamic range.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Total gain, noise figure and noise temperature","Input and output IP3, and P1dB","Sensitivity and spurious-free dynamic range","Signal and noise level diagram","Share of each stage in the noise and in the distortion","CSV export and share link"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"RF Cascade Calculator: Noise Figure, IP3 and Gain","item":"https://electronics101.online/tools/rf-cascade-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the noise figure of a passive part?","acceptedAnswer":{"@type":"Answer","text":"At room temperature, it is equal to the loss. A 3 dB attenuator has a noise figure of 3 dB."}},{"@type":"Question","name":"Why does the first amplifier set the noise figure?","acceptedAnswer":{"@type":"Answer","text":"Its gain makes the signal larger before the other stages add their noise. Their noise is then small in comparison."}},{"@type":"Question","name":"How do I change input IP3 to output IP3?","acceptedAnswer":{"@type":"Answer","text":"Add the gain in decibels. An amplifier with an input IP3 of 5 dBm and a gain of 15 dB has an output IP3 of 20 dBm."}},{"@type":"Question","name":"What is the relation between P1dB and IP3?","acceptedAnswer":{"@type":"Answer","text":"For many amplifiers, IP3 is about 10 dB higher than P1dB. This is only a rule of thumb. Use the data sheet if it gives both values."}},{"@type":"Question","name":"What noise temperature do I use at the input?","acceptedAnswer":{"@type":"Answer","text":"Use 290 K for a ground link. An antenna that looks at a clear sky can have 20 to 60 K, so a low noise figure is more important there."}},{"@type":"Question","name":"Can I use this for a transmitter?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter the input power and examine “Distance to P1dB” for each stage. For the radio path after the antenna, use the link budget calculator."}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="../../"><img src="../../brand/logomark.svg" alt="" width="28" height="28">Electronics 101</a>
+  <nav class="tools" aria-label="Tools"><a href="../microstrip-designer/">Microstrip</a><a href="../signal-power-integrity/">SI &amp; PI</a><a href="../via-calculator/">Vias</a><a href="../s-parameter-viewer/">S-parameters</a><a href="../smith-chart/">Smith chart</a><a href="../filter-designer/">Filters</a><a href="../coupler-divider-calculator/">Couplers</a><a href="../antenna-calculator/">Antennas</a><a href="../phased-array-calculator/">Arrays</a><a href="../rf-cascade-calculator/" aria-current="page">Cascade</a><a href="../link-budget-calculator/">Link budget</a><a href="../">All tools</a></nav>
+  <button class="icon" id="theme" type="button" aria-label="Change between the light and dark theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div></header>
+<main class="wrap">
+  <div class="head">
+    <div><h1>RF Cascade Calculator: Noise Figure, IP3 and Gain</h1><p>Build a receiver or transmitter chain stage by stage. See which stage adds the noise and which stage limits the linearity.</p></div>
+    <div class="bar" id="bar"></div>
+  </div>
+<div class="stack">
+    <section class="panel"><div class="phead"><h2>Stages, from the input to the output</h2><button class="btn sm pri" id="add" type="button">Add a stage</button></div>
+      <div class="scroll cell stages"><table><thead><tr><th>Use</th><th>Name</th><th>Gain (dB)</th><th>NF (dB)</th><th>Output IP3 (dBm)</th><th>Output P1dB (dBm)</th><th>Order</th></tr></thead><tbody id="stages"></tbody></table></div>
+      <p class="cap">For a passive part, enter a negative gain. The noise figure is then equal to the loss. An empty IP3 or P1dB means an ideal part.</p>
+      <div class="chips" id="sets"></div></section>
+    <div class="work">
+      <section class="panel" aria-label="Inputs"><h2>Signal</h2><div id="inputs"></div></section>
+      <div class="stack">
+        <div id="status" class="msg" hidden></div>
+        <div id="out" class="stack">
+          <div id="big" class="big"></div>
+          <section class="panel"><div class="phead"><h2>Signal and noise along the chain</h2><button class="btn sm" id="csv" type="button">Download CSV</button></div><figure id="c-lev"></figure></section>
+          <section class="panel"><h2>Which stage is important?</h2><div class="scroll"><table><thead><tr><th>Stage</th><th>Share of the added noise</th><th>Share of the IP3 limit</th><th class="n">Distance to P1dB</th></tr></thead><tbody id="share"></tbody></table></div></section>
+          <div class="two"><section class="panel"><h2>Gain and noise figure</h2><figure id="c-nf"></figure></section><section class="panel"><h2>All results</h2><dl id="rows" class="rows"></dl></section></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
+  <article class="doc">
+<h2>Cascade noise figure: the Friis formula</h2>
+    <p>The gain before a stage divides its noise. For this reason, the first stages have the largest effect. All values in the formula are linear, not decibels.</p>
+    <div class="eq">F = F₁ + (F₂ − 1)/G₁ + (F₃ − 1)/(G₁G₂) + …
+Noise figure = 10 · log₁₀(F)      Tₑ = 290 K · (F − 1)</div>
+    <h2>Example: put the LNA before the cable</h2>
+    <p>A receiver has a cable with 6 dB loss and an LNA with 18 dB gain and 0.8 dB noise figure. The mixer and the IF amplifier come after them.</p>
+    <div class="scroll"><table><thead><tr><th>Order</th><th class="n">Total noise figure</th></tr></thead><tbody><tr><td>LNA, then cable</td><td class="n">2.69 dB</td></tr><tr><td>Cable, then LNA</td><td class="n">7.32 dB</td></tr></tbody></table></div>
+    <p>The parts are the same, but the second order loses 4.6 dB of sensitivity. This is why satellite and mast antennas have the LNA at the antenna.</p>
+    <h2>Cascade IP3 formula</h2>
+    <p>The gain before a stage makes its input signal larger. The last stages then usually limit the linearity.</p>
+    <div class="eq">1/IIP3 = 1/IIP3₁ + G₁/IIP3₂ + G₁G₂/IIP3₃ + …      (values in milliwatts)
+Dynamic range = ⅔ · (IIP3 − noise floor)</div>
+    <p>This is the worst case, because the distortion of all stages adds in phase. The real value can be better.</p>
+    <h2>Noise floor and sensitivity</h2>
+    <div class="eq">Noise floor (dBm) = −174 + 10 · log₁₀(bandwidth in Hz) + noise figure
+Sensitivity = noise floor + signal-to-noise ratio that you need</div>
+    <div class="scroll"><table><thead><tr><th>Bandwidth</th><th class="n">Thermal noise at 290 K</th></tr></thead><tbody><tr><td>1 Hz</td><td class="n">−174.0 dBm</td></tr><tr><td>25 kHz</td><td class="n">−130.0 dBm</td></tr><tr><td>200 kHz</td><td class="n">−121.0 dBm</td></tr><tr><td>20 MHz</td><td class="n">−101.0 dBm</td></tr><tr><td>100 MHz</td><td class="n">−94.0 dBm</td></tr></tbody></table></div>
+    <h2>Limits of the result</h2>
+    <p>The calculation assumes a perfect match between all stages. It does not include image noise, filter shape or out-of-band signals. The total P1dB is an estimate, because real parts compress in different ways. Use a system simulator and a measurement for the final design.</p>
+    <h2>Questions</h2>
+    <details><summary>What is the noise figure of a passive part?</summary><p>At room temperature, it is equal to the loss. A 3 dB attenuator has a noise figure of 3 dB.</p></details>
+    <details><summary>Why does the first amplifier set the noise figure?</summary><p>Its gain makes the signal larger before the other stages add their noise. Their noise is then small in comparison.</p></details>
+    <details><summary>How do I change input IP3 to output IP3?</summary><p>Add the gain in decibels. An amplifier with an input IP3 of 5 dBm and a gain of 15 dB has an output IP3 of 20 dBm.</p></details>
+    <details><summary>What is the relation between P1dB and IP3?</summary><p>For many amplifiers, IP3 is about 10 dB higher than P1dB. This is only a rule of thumb. Use the data sheet if it gives both values.</p></details>
+    <details><summary>What noise temperature do I use at the input?</summary><p>Use 290 K for a ground link. An antenna that looks at a clear sky can have 20 to 60 K, so a low noise figure is more important there.</p></details>
+    <details><summary>Can I use this for a transmitter?</summary><p>Yes. Enter the input power and examine “Distance to P1dB” for each stage. For the radio path after the antenna, use the <a href="../link-budget-calculator/">link budget calculator</a>.</p></details>
+  </article>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Free tool from <a href="../../">Electronics 101</a>. All calculations run in your browser. No data leaves your device.</span>
+  <span><a href="../../courses/">Courses</a> · <a href="../../workshops/">Workshops</a> · <a href="../../contact/">Report a problem</a></span>
+</div></footer>
+<script src="../assets/ui.js"></script>
+<script src="../assets/charts.js"></script>
+<script src="../assets/system.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
