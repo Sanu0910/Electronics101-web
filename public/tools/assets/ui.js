@@ -285,7 +285,7 @@
    Preview without links: add ?support=preview to the address. */
 (function () {
   "use strict";
-  const LINKS = { in: "https://rzp.io/rzp/4eCoMU8a", abroad: "" };
+  const LINKS = { in: "https://rzp.io/rzp/4eCoMU8a", abroad: "https://www.paypal.com/ncp/payment/9NYZ5UK7WCLXG" };
   const preview = new URLSearchParams(location.search).get("support") === "preview";
   const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
   const put = days => { try { localStorage.setItem("e101-support", Date.now() + days * 864e5); } catch { /* private mode */ } };
