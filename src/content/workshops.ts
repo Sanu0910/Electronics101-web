@@ -397,7 +397,7 @@ const airfJan: Workshop = {
   status: "Open",
   /* 25 seats per batch (user, 2026-12-24). Lower seatsLeft by hand as seats sell. */
   seats: 25,
-  seatsLeft: 25,
+  seatsLeft: 24,
   /* Frame 0 of the PR12 January poster. */
   image: "/images/workshop-ai-rf-january.webp",
 };
