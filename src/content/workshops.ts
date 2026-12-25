@@ -17,9 +17,9 @@ const antenna101: Workshop = {
   /** The line the carousel leads with. */
   subtitle: "with Ansys HFSS + SBR+",
   summary:
-    "Five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FI-BI hybrid analysis and SBR+.",
+    "Five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FE-BI hybrid analysis and SBR+.",
   description:
-    "A five-evening intensive for engineers who already model antennas and now need the methods larger problems demand. It covers periodic and Master/Slave boundaries with Floquet ports for unit cells and metasurfaces, phased arrays with mutual coupling and active S-parameters, FI-BI and hybrid FEM–BI for antenna–platform interaction, and SBR+ for electrically large structures and RCS. The through-line is solver choice: not only how to drive HFSS, but which EM method fits which problem. It closes with a mini-project that carries a published paper all the way to an interpreted result.",
+    "A five-evening intensive for engineers who already model antennas and now need the methods larger problems demand. It covers periodic and Master/Slave boundaries with Floquet ports for unit cells and metasurfaces, phased arrays with mutual coupling and active S-parameters, FE-BI and hybrid FEM–BI for antenna–platform interaction, and SBR+ for electrically large structures and RCS. The through-line is solver choice: not only how to drive HFSS, but which EM method fits which problem. It closes with a mini-project that carries a published paper all the way to an interpreted result.",
   /* Five 2-hour evening sessions on consecutive days, 7–9 pm IST. */
   startsAt: "2026-11-21T19:00:00+05:30",
   endsAt: "2026-11-25T21:00:00+05:30",
@@ -33,7 +33,7 @@ const antenna101: Workshop = {
   topics: [
     "Phased Arrays",
     "Unit Cells",
-    "FI-BI",
+    "FE-BI",
     "Hybrid Analysis",
     "SBR+",
     "Beam Steering",
@@ -63,9 +63,9 @@ const antenna101: Workshop = {
     },
     {
       day: 3,
-      title: "FI-BI & Hybrid Analysis",
+      title: "FE-BI & Hybrid Analysis",
       points: [
-        "FI-BI & hybrid FEM–BI concepts",
+        "FE-BI & hybrid FEM–BI concepts",
         "Full-wave vs hybrid: when to use",
         "Antenna–platform interaction",
         "Hybrid workflow in HFSS",
@@ -102,14 +102,14 @@ const antenna101: Workshop = {
   ],
   pitch: {
     title: "Not just how to use HFSS.",
-    body: "Learn which EM method fits which problem: FEM, FI-BI, hybrid or SBR+.",
+    body: "Learn which EM method fits which problem: FEM, FE-BI, hybrid or SBR+.",
   },
   includes: [
     "5 live sessions (10 hours)",
     "Recorded session access",
     "HFSS + SBR+ project files",
     "Unit-cell & phased-array templates",
-    "FI-BI / hybrid-analysis examples",
+    "FE-BI / hybrid-analysis examples",
     "MATLAB / Python source codes",
     "Research-paper reading list",
     "Assignments + final mini-project",
@@ -208,7 +208,7 @@ const antenna101: Workshop = {
     },
     {
       title: "Methods, not menu clicks",
-      body: "Tool tutorials age with the interface. Knowing when FEM, FI-BI, hybrid or SBR+ is the right solver does not.",
+      body: "Tool tutorials age with the interface. Knowing when FEM, FE-BI, hybrid or SBR+ is the right solver does not.",
     },
   ],
   disclaimer:
@@ -233,7 +233,7 @@ const antenna101Slot2: Workshop = {
   },
   title: "Advanced Antenna Design & EM Simulation — Slot 2",
   summary:
-    "The Christmas-week batch: five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FI-BI hybrid analysis and SBR+.",
+    "The Christmas-week batch: five evenings, live and hands-on, taking a research paper through to a high-fidelity EM model — unit cells, phased arrays, FE-BI hybrid analysis and SBR+.",
   /* Five 2-hour evening sessions on consecutive days, 7–9 pm IST. */
   startsAt: "2026-12-24T19:00:00+05:30",
   endsAt: "2026-12-28T21:00:00+05:30",
