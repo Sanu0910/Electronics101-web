@@ -90,7 +90,8 @@ export default function InsiderPopup({ onClose }: { onClose: () => void }) {
   return (
     <div
       className="insider-fade fixed inset-0 z-[100] flex items-end justify-center bg-ink-950/70 p-4 backdrop-blur-sm sm:items-center"
-      onMouseDown={(e) => e.target === e.currentTarget && close()}
+      // Not on the form: a tap outside (e.g. to hide the phone keyboard) must not lose what they typed.
+      onMouseDown={(e) => e.target === e.currentTarget && stage !== "form" && close()}
     >
       <div
         ref={box}
