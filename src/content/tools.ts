@@ -147,9 +147,11 @@ export const tools: Tool[] = [
     slug: "phased-array-calculator",
     title: "Phased Array Calculator",
     summary:
-      "Steer the beam of a linear or planar array and see the pattern change.",
+      "Steer the beam of a linear, planar, circular, hexagonal or custom array and see the waves add.",
     domains: ["Antenna"],
     features: [
+      "Linear, planar, circular, hexagonal and spiral",
+      "Custom element positions",
       "Phase and amplitude for each element",
       "Taylor, Chebyshev and cosine tapers",
       "Grating lobe check and scan limit",

@@ -130,3 +130,31 @@ test("arrays: directivity, beamwidth, tapers, scan and grating lobes", () => {
   near(M({ nx: 32, taper: "taylor", sll: 30 }).sll, -30, 0.05, "Taylor"); near(M({ nx: 16, th: 30 }, 30).at, 30, 0.01, "scan");
   near(P.maxScan(0.6), 41.81, 1e-3); near(P.grating(1, 0.5)[0], -30, 1e-6);
 });
+test("arrays with free positions: directivity, ring, hexagonal and spiral layouts", () => {
+  const ones = o => o.map(() => 1), base = { th: 0, ph: 0, bits: 0, elem: "iso" };
+  assert.ok(Math.abs(P.j0(2.404825558)) < 1e-6 && Math.abs(P.j0(10) + 0.2459357645) < 1e-6);
+  // the same grid as the planar engine, steered, with each element pattern, at a second frequency, and with phase bits
+  const grid = []; for (let j = 0; j < 6; j++) for (let i = 0; i < 8; i++) grid.push([(i - 3.5) * 0.6, (j - 2.5) * 0.6]);
+  for (const q of [{ elem: "iso" }, { elem: "cos" }, { elem: "patch" }, { elem: "patch", r: 1.1 }]) {
+    const a = P.array({ nx: 8, ny: 6, dx: 0.6, dy: 0.6, th: 25, ph: 40, taper: "uniform", bits: 0, ...q }), b = P.free({ ...base, xy: grid, w: ones(grid), th: 25, ph: 40, ...q });
+    for (const [t, f] of [[25, 40], [10, 200], [60, 90]]) near(b.gain(t * Math.PI / 180, f * Math.PI / 180), a.gain(t * Math.PI / 180, f * Math.PI / 180), 0.01, `${q.elem} ${t}`);
+  }
+  // two isotropic elements: D = 2 / (1 + sin(kd)/kd)
+  for (const d of [0.25, 0.7]) { const k = 2 * Math.PI * d; near(P.free({ ...base, xy: [[-d / 2, 0], [d / 2, 0]], w: [1, 1] }).gain(0, 0), 2 / (1 + Math.sin(k) / k), 1e-3); }
+  // ring: the pattern is J0(k R sin t)^2, with a first sidelobe of -7.9 dB
+  const ring = P.layout("ring", 40, 0, 0.5), R = Math.hypot(...ring[0]), a = P.free({ ...base, xy: ring, w: ones(ring) });
+  near(P.nearest(ring), 0.5, 1e-9); for (const t of [0.05, 0.13, 0.3]) near(Math.sqrt(a.gain(t, 0.3) / a.gain(0, 0)), Math.abs(P.j0(2 * Math.PI * R * Math.sin(t))), 1e-3);
+  assert.ok(Math.abs(P.measure(P.cut(a, 0), 0).sll + 7.9) < 0.05); assert.ok(Math.abs(P.otherLobe(a).db + 7.9) < 0.05);
+  // hexagonal: 1 + 3m(m+1) elements, and the first grating lobe appears at d = 2/sqrt(3)
+  for (const m of [1, 3, 8]) for (const k of ["hex", "rings"]) assert.equal(P.layout(k, 0, m, 0.5).length, 1 + 3 * m * (m + 1));
+  const H = d => { const o = P.layout("hex", 0, 4, d); return P.otherLobe(P.free({ ...base, xy: o, w: ones(o) })); };
+  assert.ok(H(1).db < -10); assert.ok(Math.abs(H(1.2).db) < 0.01); near(Math.sin(H(1.2).th * Math.PI / 180), 2 / Math.sqrt(3) / 1.2, 2e-3);
+  // spiral: correct spacing, and no grating lobe at 1.2 wavelengths
+  const sp = P.layout("spiral", 61, 0, 1.2); near(P.nearest(sp), 1.2, 1e-9); assert.ok(P.otherLobe(P.free({ ...base, xy: sp, w: ones(sp) })).db < -5);
+  // the edge taper lowers the sidelobes; edge level is correct
+  const hx = P.layout("hex", 0, 5, 0.5), w = P.radial(hx, 12), S = q => P.measure(P.cut(P.free({ ...base, xy: hx, w: q }), 0), 0).sll;
+  near(Math.min(...w), 10 ** (-12 / 20), 1e-9); assert.ok(S(w) < S(ones(hx)) - 3);
+  // element list
+  const t = P.parse("0,0\n0.5 0 0.5 90\n# note\n\n−0.5, 0", 256); assert.deepEqual([t.xy, t.w, t.add], [[[0, 0], [0.5, 0], [-0.5, 0]], [1, 0.5, 1], [0, 90, 0]]);
+  for (const x of ["", "1", "a,b", "0,0\n0,0", "0,0,-1", "30,0", "0,0,0", "0,0\n1,1\n2,2"]) assert.ok(P.parse(x, 2).error, x);
+});

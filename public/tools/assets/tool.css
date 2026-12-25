@@ -140,6 +140,10 @@ tr.pick:hover td,tr[aria-selected=true] td{background:var(--panel2)}
 .share{display:flex;align-items:center;gap:10px;min-width:150px}
 .share i{flex:none;height:10px;border-radius:0 4px 4px 0;background:var(--s1);max-width:55%}
 .share span{font-size:13px;white-space:nowrap}
+#cx{width:100%;border:1px solid var(--line2);border-radius:9px;background:var(--field);color:var(--fg);padding:9px 12px;font:400 14px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;resize:vertical}
+#cx[aria-invalid=true]{border-color:var(--bad)}
+p.help{font-size:12.5px;color:var(--faint);line-height:1.45}
+#wave canvas{border-radius:9px;background:var(--field)}
 .map{display:grid;gap:3px;max-width:900px}
 .map div{aspect-ratio:1;display:grid;place-items:center;background:var(--field);border-radius:5px;max-width:64px;width:100%}
 .map i{width:calc(14% + 74%*var(--a));aspect-ratio:1;border-radius:50%;background:linear-gradient(var(--fg),var(--fg)) 50% 0/2px 50% no-repeat,var(--s1);transform:rotate(var(--p))}

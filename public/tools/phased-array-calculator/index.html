@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phased Array Calculator: Beam Steering &amp; Pattern | Electronics 101</title>
-<meta name="description" content="Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.">
+<meta name="description" content="Free phased array antenna calculator. Linear, planar, circular, hexagonal or your own shape. Steer the beam and see directivity, sidelobes, grating lobes and the 3D pattern.">
 <link rel="canonical" href="https://electronics101.online/tools/phased-array-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Electronics 101">
 <meta property="og:title" content="Phased Array Calculator: Beam Steering &amp; Pattern | Electronics 101">
-<meta property="og:description" content="Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.">
+<meta property="og:description" content="Free phased array antenna calculator. Linear, planar, circular, hexagonal or your own shape. Steer the beam and see directivity, sidelobes, grating lobes and the 3D pattern.">
 <meta property="og:url" content="https://electronics101.online/tools/phased-array-calculator/">
 <meta property="og:image" content="https://electronics101.online/images/tools/phased-array-calculator.png">
 <meta property="og:image:width" content="1200">
@@ -19,9 +19,9 @@
 <link rel="preload" href="../assets/sora.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{var t=localStorage.getItem("e101-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="stylesheet" href="../assets/tool.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Phased Array Antenna Calculator","url":"https://electronics101.online/tools/phased-array-calculator/","description":"Free phased array antenna calculator. Steer the beam and see the array factor, directivity, beamwidth, sidelobes, grating lobes, taper weights and 3D pattern.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Linear and planar arrays up to 64 × 64","Beam steering with phase shifter bits","Taylor, Chebyshev and cosine tapers","Grating lobe check and scan limit","Beam squint","Polar and 3D patterns","Element weights as CSV"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Phased Array Antenna Calculator","url":"https://electronics101.online/tools/phased-array-calculator/","description":"Free phased array antenna calculator. Linear, planar, circular, hexagonal or your own shape. Steer the beam and see directivity, sidelobes, grating lobes and the 3D pattern.","applicationCategory":"EngineeringApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Linear and planar arrays up to 64 × 64","Circular, concentric, hexagonal and spiral arrays","Custom element positions, amplitude and phase","Moving wave picture of the beam","Beam steering with phase shifter bits","Taylor, Chebyshev and cosine tapers","Grating lobe check and scan limit","Beam squint","Polar and 3D patterns","Element weights as CSV"],"publisher":{"@type":"Organization","name":"Electronics 101","url":"https://electronics101.online/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://electronics101.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://electronics101.online/tools/"},{"@type":"ListItem","position":3,"name":"Phased Array Antenna Calculator","item":"https://electronics101.online/tools/phased-array-calculator/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What spacing do I use between the elements?","acceptedAnswer":{"@type":"Answer","text":"Half a wavelength is the usual value. It permits a scan to the horizon with no grating lobe. If the array scans only a small angle, a larger spacing gives more gain."}},{"@type":"Question","name":"How many elements do I need?","acceptedAnswer":{"@type":"Answer","text":"Two times the elements gives about 3 dB more directivity. In a linear array, the beamwidth becomes half as wide."}},{"@type":"Question","name":"Why does the gain decrease when I steer the beam?","acceptedAnswer":{"@type":"Answer","text":"The array looks smaller from the side, and each element radiates less to the side. At 60°, the loss is usually 3 to 5 dB."}},{"@type":"Question","name":"How many phase shifter bits do I need?","acceptedAnswer":{"@type":"Answer","text":"Four to six bits are usual. With few bits, the sidelobes increase and the beam angle has a small error. Select the number of bits to see the effect."}},{"@type":"Question","name":"Does the directivity include loss?","acceptedAnswer":{"@type":"Answer","text":"No. Subtract the loss of the elements, the feed network and the phase shifters to get the gain."}},{"@type":"Question","name":"How do I design the element?","acceptedAnswer":{"@type":"Answer","text":"Use the antenna calculator for a patch or a dipole, and the divider calculator for the feed network."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which array shapes can I use?","acceptedAnswer":{"@type":"Answer","text":"Linear, rectangular, circular ring, concentric rings, hexagonal and sunflower spiral. With the custom shape, you can put each element where you want it: click on the map, or write the positions."}},{"@type":"Question","name":"What spacing do I use between the elements?","acceptedAnswer":{"@type":"Answer","text":"Half a wavelength is the usual value. It permits a scan to the horizon with no grating lobe. If the array scans only a small angle, a larger spacing gives more gain."}},{"@type":"Question","name":"How many elements do I need?","acceptedAnswer":{"@type":"Answer","text":"Two times the elements gives about 3 dB more directivity. In a linear array, the beamwidth becomes half as wide."}},{"@type":"Question","name":"Why does the gain decrease when I steer the beam?","acceptedAnswer":{"@type":"Answer","text":"The array looks smaller from the side, and each element radiates less to the side. At 60°, the loss is usually 3 to 5 dB."}},{"@type":"Question","name":"How many phase shifter bits do I need?","acceptedAnswer":{"@type":"Answer","text":"Four to six bits are usual. With few bits, the sidelobes increase and the beam angle has a small error. Select the number of bits to see the effect."}},{"@type":"Question","name":"Does the directivity include loss?","acceptedAnswer":{"@type":"Answer","text":"No. Subtract the loss of the elements, the feed network and the phase shifters to get the gain."}},{"@type":"Question","name":"How do I design the element?","acceptedAnswer":{"@type":"Answer","text":"Use the antenna calculator for a patch or a dipole, and the divider calculator for the feed network."}}]}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -31,19 +31,25 @@
 </div></header>
 <main class="wrap">
   <div class="head">
-    <div><h1>Phased Array Antenna Calculator</h1><p>Steer a linear or planar array and see the pattern change. Get the phase and the amplitude for each element.</p></div>
+    <div><h1>Phased Array Antenna Calculator</h1><p>Select a linear, planar, circular, hexagonal or spiral array, or draw your own. Steer the beam, watch the waves add, and get the phase and the amplitude for each element.</p></div>
     <div class="bar" id="bar"></div>
   </div>
 <div class="work">
-    <section class="panel" aria-label="Inputs"><h2>Array and beam</h2><div id="inputs"></div><p style="margin:16px 0 0"><button class="btn pri" id="play" type="button" aria-pressed="false">Sweep the beam</button></p></section>
+    <section class="panel" aria-label="Inputs"><h2>Array and beam</h2><div id="inputs"></div>
+      <div id="custom" class="f" hidden><label class="l" for="cx"><span>Element positions</span><span class="u">wavelengths</span></label>
+        <textarea id="cx" rows="7" spellcheck="false" aria-describedby="cx-help cx-err"></textarea>
+        <div class="chips" id="cx-shapes"></div>
+        <p class="help" id="cx-help">One element in each line: x, y, amplitude, phase in degrees. Amplitude and phase are optional. The maximum is 256 elements.</p>
+        <p class="help" style="color:var(--bad)" id="cx-err" role="alert" hidden></p></div><p style="margin:16px 0 0"><button class="btn pri" id="play" type="button" aria-pressed="false">Sweep the beam</button></p></section>
     <div class="stack">
       <div id="big" class="big"></div>
       <div id="status" class="msg" hidden></div>
+      <section class="panel"><div class="phead"><h2>Live waves: how the beam forms</h2><button class="btn sm" id="wave-b" type="button">Pause</button></div><figure id="wave"></figure><p class="help">This is a cut through the beam plane. The dots at the bottom are the elements. The two colours are wave crests and troughs. The picture is a simple model for learning. The numbers above come from the full calculation.</p></section>
       <section class="panel"><div class="phead"><h2>Pattern in the beam plane</h2><button class="btn sm" id="csv" type="button">Download CSV</button></div><figure id="c-cut"></figure></section>
       <div class="two"><section class="panel"><h2>Polar pattern, relative to the peak</h2><figure id="polar"></figure></section><section class="panel"><h2>3D pattern</h2><figure id="p3d"></figure></section></div>
-      <section class="panel"><div class="phead"><h2>Elements: size shows amplitude, the hand shows phase</h2><button class="btn sm" id="x-w" type="button">Weights as CSV</button></div><div class="scroll"><div id="map" class="map"></div></div></section>
+      <section class="panel"><div class="phead"><h2>Elements: size shows amplitude, colour and hand show phase</h2><span class="bar"><button class="btn sm" id="own" type="button">Edit this shape</button><button class="btn sm" id="x-w" type="button">Weights as CSV</button></span></div><p class="help" id="map-h" hidden>Click an empty place to add an element. Click an element to remove it. New elements go to a 0.25 λ grid.</p><div class="scroll"><div id="map" class="map"></div></div><div id="shape" hidden></div></section>
       <div class="two"><section class="panel"><h2>All results</h2><dl id="rows" class="rows"></dl></section>
-      <section class="panel"><details open><summary><b>Element table along x</b></summary><div class="scroll" style="max-height:330px;overflow-y:auto"><table><thead><tr><th>Element</th><th class="n">Amplitude</th><th class="n">dB</th><th class="n">Phase</th><th class="n">Delay</th></tr></thead><tbody id="tbl"></tbody></table></div></details></section></div>
+      <section class="panel"><details open><summary><b id="tbl-h">Element table along x</b></summary><div class="scroll" style="max-height:330px;overflow-y:auto"><table><thead><tr><th>Element</th><th class="n">Amplitude</th><th class="n">dB</th><th class="n">Phase</th><th class="n">Delay</th></tr></thead><tbody id="tbl"></tbody></table></div></details></section></div>
     </div>
   </div>
   <noscript><p class="msg warn"><b>! Note</b><span>The calculator needs JavaScript. The equations and tables below do not.</span></p></noscript>
@@ -60,6 +66,16 @@ Total pattern:  element pattern × array factor</div>
     <p>A grating lobe is a second main beam in a wrong direction. It occurs when the spacing is too large for the scan angle.</p>
     <div class="eq">Largest spacing:  d/λ = 1 / (1 + |sin θ₀|)</div>
     <div class="scroll"><table><thead><tr><th>Scan angle</th><th class="n">Largest spacing</th></tr></thead><tbody><tr><td>±0°</td><td class="n">1.000 λ</td></tr><tr><td>±15°</td><td class="n">0.794 λ</td></tr><tr><td>±30°</td><td class="n">0.667 λ</td></tr><tr><td>±45°</td><td class="n">0.586 λ</td></tr><tr><td>±60°</td><td class="n">0.536 λ</td></tr><tr><td>±90°</td><td class="n">0.500 λ</td></tr></tbody></table></div>
+    <h2>Array shapes</h2>
+    <p>The table compares shapes with 36 or 37 equal elements, a smallest spacing of about 0.5 λ, a cos θ element and no steering.</p>
+    <div class="scroll"><table><thead><tr><th>Shape</th><th class="n">Elements</th><th class="n">Beamwidth</th><th class="n">Directivity</th><th class="n">Highest sidelobe, all directions</th></tr></thead><tbody><tr><td>Square, 6 × 6</td><td class="n">36</td><td class="n">17.1°</td><td class="n">20.5 dBi</td><td class="n">−12.4 dB</td></tr><tr><td>Circular ring</td><td class="n">36</td><td class="n">7.2°</td><td class="n">20.5 dBi</td><td class="n">−7.9 dB</td></tr><tr><td>Concentric rings</td><td class="n">37</td><td class="n">17.2°</td><td class="n">20.8 dBi</td><td class="n">−17.7 dB</td></tr><tr><td>Hexagonal</td><td class="n">37</td><td class="n">18.5°</td><td class="n">20.1 dBi</td><td class="n">−15.8 dB</td></tr><tr><td>Sunflower spiral</td><td class="n">37</td><td class="n">15.2°</td><td class="n">21.8 dBi</td><td class="n">−16.4 dB</td></tr></tbody></table></div>
+    <ul>
+      <li><b>Circular ring:</b> a narrow beam from few elements, but the sidelobes are high.</li>
+      <li><b>Hexagonal:</b> with no steering, the spacing can be 15 % larger than in a square grid before a grating lobe occurs.</li>
+      <li><b>Sunflower spiral:</b> the positions do not repeat. The energy of a grating lobe then becomes many small sidelobes.</li>
+    </ul>
+    <div class="eq">Any shape:      AF(θ, φ) = Σ aₙ · exp(j · 2π · [xₙ (u − u₀) + yₙ (v − v₀)])
+                u = sin θ cos φ,  v = sin θ sin φ,  x and y in wavelengths</div>
     <h2>Amplitude taper</h2>
     <ul>
       <li><b>Uniform:</b> the narrowest beam and the highest gain, but the first sidelobe is about −13 dB.</li>
@@ -71,6 +87,7 @@ Total pattern:  element pattern × array factor</div>
     <h2>Limits of the result</h2>
     <p>The tool does not include mutual coupling, edge effects or the loss of the feed. In a real array, the element pattern and the match change with the scan angle. Use a full-wave simulator for the final design.</p>
     <h2>Questions</h2>
+    <details><summary>Which array shapes can I use?</summary><p>Linear, rectangular, circular ring, concentric rings, hexagonal and sunflower spiral. With the custom shape, you can put each element where you want it: click on the map, or write the positions.</p></details>
     <details><summary>What spacing do I use between the elements?</summary><p>Half a wavelength is the usual value. It permits a scan to the horizon with no grating lobe. If the array scans only a small angle, a larger spacing gives more gain.</p></details>
     <details><summary>How many elements do I need?</summary><p>Two times the elements gives about 3 dB more directivity. In a linear array, the beamwidth becomes half as wide.</p></details>
     <details><summary>Why does the gain decrease when I steer the beam?</summary><p>The array looks smaller from the side, and each element radiates less to the side. At 60°, the loss is usually 3 to 5 dB.</p></details>
