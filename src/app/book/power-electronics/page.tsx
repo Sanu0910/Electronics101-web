@@ -9,10 +9,12 @@ import { RegionSwitch } from "@/components/ui/RegionSwitch";
 /*
  * Electronics 101 – Power Electronics, complete book (user, 2026-12-24).
  * India: ₹229 on the Razorpay Payment Page. Other countries: US$7.99 through PayPal.
+ * From 2026-12-26: 25 copies at this price (Razorpay + PayPal together), then ₹349 / US$9.99 (user). At 25 sales change LAUNCH, the prices and both links.
  * Every copy is a personalised PDF (name, email, order number on every page).
  */
 const BUY_URL = "https://rzp.io/rzp/MUWVERlY";
 const PAYPAL_URL = "https://www.paypal.com/ncp/payment/UMWAL3E5PLN7W";
+const LAUNCH = <Regional india="Only 25 copies at ₹229. After that, ₹349." abroad="Only 25 copies at US$7.99. After that, US$9.99." />;
 const SAMPLE = "/downloads/power-electronics-chapters-1-2-free.pdf";
 
 export const metadata: Metadata = {
@@ -108,6 +110,7 @@ export default function PowerElectronicsBookPage() {
                 </div>
                 <p className={`${ABROAD} text-5xl font-bold tracking-tight text-accent`}>US$7.99</p>
               </div>
+              <p className="mt-3 text-lg font-semibold">{LAUNCH}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <ButtonLink href={BUY_URL} external size="lg" className={INDIA}>
                   Buy for ₹229
@@ -219,6 +222,7 @@ export default function PowerElectronicsBookPage() {
             <p className="text-2xl font-bold">
               <Regional india="₹229" abroad="US$7.99" /> · complete book
             </p>
+            <p className="mt-2 font-semibold">{LAUNCH}</p>
             <p className="mt-2 text-muted">17 chapters · about 350 pages</p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <ButtonLink href={BUY_URL} external size="lg" className={INDIA}>
