@@ -387,7 +387,7 @@ const airfJan: Workshop = {
   timeTba: true,
   durationLabel: "2 days · timings to be announced",
   endsAt: "2027-01-03T17:00:00+05:30",
-  earlyBirdUntil: "2026-12-26T23:59:00+05:30",
+  earlyBirdUntil: "2026-12-31T23:59:00+05:30",
   /* Same payment links as December (user, 2026-12-22): the Razorpay pages have a slot list with
      2–3 Jan. The PayPal pages still name the December dates, so the note explains it. */
   paymentNote: {
